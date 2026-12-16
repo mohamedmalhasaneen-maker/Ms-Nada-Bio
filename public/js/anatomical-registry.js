@@ -588,8 +588,56 @@
     [/\bpalmar\b/gi, 'راحية']
   ];
 
+  function getActiveLang() {
+    return window.i18n && typeof window.i18n.getLang === 'function' ? window.i18n.getLang() : 'ar';
+  }
+
+  function tReg(key, vars, fallback) {
+    if (window.i18n && typeof window.i18n.t === 'function') {
+      const val = window.i18n.t('registryData.' + key, vars);
+      if (val && val !== 'registryData.' + key) return val;
+    }
+    return fallback || '';
+  }
+
+  function formatEnglishAnatomicalName(rawText) {
+    let sideTag = '';
+    if (/(\.l|_l)$/i.test(rawText)) sideTag = ' (Left)';
+    else if (/(\.r|_r)$/i.test(rawText)) sideTag = ' (Right)';
+
+    const cleaned = String(rawText || '')
+      .replace(/\.(l|r)$/i, '')
+      .replace(/(_l|_r)$/i, '')
+      .replace(/\.\d+$/g, '')
+      .replace(/_\d+$/g, '')
+      .replace(/[_\-]+/g, ' ')
+      .replace(/[\(\)]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (!cleaned) return '';
+    const titleCased = cleaned.replace(/\b([a-z])/g, function (_, ch) {
+      return ch.toUpperCase();
+    });
+    return titleCased + sideTag;
+  }
+
+  function findDictionaryKey(cleanKey) {
+    if (!cleanKey) return null;
+    if (ANATOMICAL_DICTIONARY[cleanKey]) return cleanKey;
+    for (const dictKey in ANATOMICAL_DICTIONARY) {
+      if (cleanKey.includes(dictKey) || dictKey.includes(cleanKey)) {
+        return dictKey;
+      }
+    }
+    return null;
+  }
+
   function synthesizeArabicTerm(englishText) {
-    let text = englishText
+    const rawStr = String(englishText || '');
+    const lang = getActiveLang();
+
+    const text = rawStr
       .replace(/\.(l|r)$/i, '')
       .replace(/(_l|_r)$/i, '')
       .replace(/[\(\)]/g, ' ')
@@ -597,39 +645,57 @@
       .replace(/\s+/g, ' ')
       .trim();
 
-    // فحص القاموس الصريح أولاً
     const cleanKey = normalizeKey(text);
-    if (ANATOMICAL_DICTIONARY[cleanKey]) {
-      return ANATOMICAL_DICTIONARY[cleanKey];
-    }
+    const matchedDictKey = findDictionaryKey(cleanKey);
 
-    // فحص بحث جزئي دقيق بالقاموس
-    for (const dictKey in ANATOMICAL_DICTIONARY) {
-      if (cleanKey.includes(dictKey) || dictKey.includes(cleanKey)) {
-        return ANATOMICAL_DICTIONARY[dictKey];
+    if (matchedDictKey) {
+      const baseEntry = ANATOMICAL_DICTIONARY[matchedDictKey];
+      if (window.i18n && typeof window.i18n.getRegistryDictEntry === 'function') {
+        return window.i18n.getRegistryDictEntry(matchedDictKey, baseEntry);
       }
+      return baseEntry;
     }
 
-    // ترجمة تركيبية طبية راقية
+    const inferredSys = text.toLowerCase().includes('nerve')
+      ? 'nervous'
+      : text.toLowerCase().includes('muscle')
+      ? 'muscular'
+      : 'skeletal';
+
+    const englishDisplay = formatEnglishAnatomicalName(rawStr) || text || tReg('fallbackName', null, 'Anatomical Structure');
+
+    if (lang === 'en') {
+      return {
+        name: englishDisplay,
+        arabicName: englishDisplay,
+        englishName: englishDisplay,
+        system: inferredSys,
+        classification: tReg('fallbackClass', null, 'Specialized Anatomical Structure'),
+        location: tReg('fallbackLoc', null, 'Within the integrated human anatomical framework'),
+        landmarks: tReg('fallbackLandmarks', { name: englishDisplay }, `Scientific Latin Name: ${englishDisplay}`),
+        functionDesc: tReg('fallbackFunction', null, 'Performs a vital physiological role supporting body movement and systemic integration.'),
+        examNote: tReg('fallbackExamNote', null, 'Review the anatomical connections and functional relationships of this structure within its system.')
+      };
+    }
+
+    // ترجمة تركيبية طبية عربية راقية
     let ar = text;
     for (const [re, rep] of TERM_TRANSLATIONS) {
       ar = ar.replace(re, rep);
     }
     ar = ar.replace(/[_\-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const arDisplay = ar || tReg('fallbackName', null, 'عنصر تشريحي متخصص');
 
     return {
-      arabicName: ar || 'عنصر تشريحي متخصص',
-      englishName: text,
-      system: text.toLowerCase().includes('nerve')
-        ? 'nervous'
-        : text.toLowerCase().includes('muscle')
-        ? 'muscular'
-        : 'skeletal',
-      classification: 'بنية تشريحية متخصصة',
-      location: 'ضمن التكوين التشريحي المتكامل لجسم الإنسان',
-      landmarks: `المسمى اللاتيني العلمي: ${text}`,
-      functionDesc: 'يؤدي وظيفة فسيولوجية حيوية متكاملة تدعم حركة الجسم وتناسق أجهزته الحيوية.',
-      examNote: 'راجع تفاصيل الاتصال والارتباط الوظيفي لهذا العنصر في سياق الجهاز التابع له.'
+      name: arDisplay,
+      arabicName: arDisplay,
+      englishName: englishDisplay || text,
+      system: inferredSys,
+      classification: tReg('fallbackClass', null, 'بنية تشريحية متخصصة'),
+      location: tReg('fallbackLoc', null, 'ضمن التكوين التشريحي المتكامل لجسم الإنسان'),
+      landmarks: tReg('fallbackLandmarks', { name: text }, `المسمى اللاتيني العلمي: ${text}`),
+      functionDesc: tReg('fallbackFunction', null, 'يؤدي وظيفة فسيولوجية حيوية متكاملة تدعم حركة الجسم وتناسق أجهزته الحيوية.'),
+      examNote: tReg('fallbackExamNote', null, 'راجع تفاصيل الاتصال والارتباط الوظيفي لهذا العنصر في سياق الجهاز التابع له.')
     };
   }
 
@@ -647,7 +713,7 @@
       mesh.geometry ? mesh.geometry.name : ''
     ].filter(Boolean);
 
-    // تنظيف مرشحات الأسماء واستبعاد الأسماء العامة التافهة (مثل Mesh, Object3D, Scene)
+    // تنظيف مرشحات الأسماء واستبعاد الأسماء العامة
     const candidates = rawCandidates.filter((n) => {
       const lower = n.toLowerCase();
       return !lower.startsWith('scene') && !lower.startsWith('root') && !lower.startsWith('group');
@@ -658,40 +724,53 @@
 
     // أ. أولاً: فحص سجلات المنهج الدراسي الأساسي (ACADEMIC_CURRICULUM)
     if (window.ACADEMIC_CURRICULUM) {
-      const systems = activeSysHint && activeSysHint !== 'integrated' && window.ACADEMIC_CURRICULUM[activeSysHint]
-        ? [window.ACADEMIC_CURRICULUM[activeSysHint]]
-        : [
-            window.ACADEMIC_CURRICULUM.skeletal,
-            window.ACADEMIC_CURRICULUM.muscular,
-            window.ACADEMIC_CURRICULUM.nervous
-          ];
+      const sysKeys =
+        activeSysHint && activeSysHint !== 'integrated' && window.ACADEMIC_CURRICULUM[activeSysHint]
+          ? [activeSysHint]
+          : ['skeletal', 'muscular', 'nervous'];
 
-      for (const sys of systems) {
+      for (const sysKey of sysKeys) {
+        const sys = window.ACADEMIC_CURRICULUM[sysKey];
         if (!sys || !sys.sections) continue;
+        const localizedSysName =
+          window.i18n && typeof window.i18n.getSystemMeta === 'function'
+            ? window.i18n.getSystemMeta(sysKey, sys).name || sys.name
+            : sys.name;
+
         for (const sec of sys.sections) {
-          for (const item of sec.items) {
+          const localizedSecName =
+            window.i18n && typeof window.i18n.getSectionName === 'function'
+              ? window.i18n.getSectionName(sec.key, sec.name)
+              : sec.name;
+
+          for (const rawItem of sec.items) {
+            const locItem =
+              window.i18n && typeof window.i18n.getCurriculumItem === 'function'
+                ? window.i18n.getCurriculumItem(rawItem)
+                : rawItem;
+
             // فحص الأسماء المطابقة الدقيقة
-            if (item.exactNames) {
-              for (const ex of item.exactNames) {
+            if (rawItem.exactNames) {
+              for (const ex of rawItem.exactNames) {
                 const normEx = normalizeKey(ex);
                 if (candidates.some((c) => normalizeKey(c) === normEx)) {
                   return {
-                    item: Object.assign({}, item, { exactMeshes: [mesh] }),
-                    sectionName: sec.name,
-                    systemName: sys.name,
+                    item: Object.assign({}, locItem, { exactMeshes: [mesh], _meshRef: mesh }),
+                    sectionName: localizedSecName,
+                    systemName: localizedSysName,
                     source: 'curriculum_exact'
                   };
                 }
               }
             }
             // فحص الكلمات المفتاحية الذكية
-            for (const k of item.keys || []) {
+            for (const k of rawItem.keys || []) {
               const nk = normalizeKey(k);
               if (nk && candidates.some((c) => normalizeKey(c).includes(nk))) {
                 return {
-                  item: Object.assign({}, item, { exactMeshes: [mesh] }),
-                  sectionName: sec.name,
-                  systemName: sys.name,
+                  item: Object.assign({}, locItem, { exactMeshes: [mesh], _meshRef: mesh }),
+                  sectionName: localizedSecName,
+                  systemName: localizedSysName,
                   source: 'curriculum_key'
                 };
               }
@@ -704,43 +783,65 @@
     // ب. ثانياً: فحص قاموس التشريح التخصصي الفائق
     const dictHit = synthesizeArabicTerm(chosenName);
     const resolvedSys = mesh.userData && mesh.userData.system ? mesh.userData.system : dictHit.system || activeSysHint || 'skeletal';
-    const sysLabels = {
-      skeletal: 'الهيكل العظمي',
-      muscular: 'الجهاز العضلي',
-      nervous: 'الجهاز العصبي',
-      circulatory: 'الجهاز الدوري'
-    };
+    const lang = getActiveLang();
+
+    const fallbackSysLabels = lang === 'en'
+      ? {
+          skeletal: 'Skeletal System',
+          muscular: 'Muscular System',
+          nervous: 'Nervous System',
+          circulatory: 'Circulatory System',
+          default: 'Anatomical Atlas'
+        }
+      : {
+          skeletal: 'الهيكل العظمي',
+          muscular: 'الجهاز العضلي',
+          nervous: 'الجهاز العصبي',
+          circulatory: 'الجهاز الدوري',
+          default: 'الأطلس التشريحي'
+        };
+
+    const resolvedSysName = tReg('sysLabels.' + resolvedSys, null, fallbackSysLabels[resolvedSys] || fallbackSysLabels.default);
+    const resolvedSecName = tReg('specializedSection', null, lang === 'en' ? '3D Specialized Anatomy' : 'التشريح المتخصص ثلاثي الأبعاد');
+    const hitDisplayName = dictHit.name || dictHit.arabicName || chosenName;
+    const englishDisplay = dictHit.englishName || formatEnglishAnatomicalName(chosenName) || chosenName;
 
     const resolvedItem = {
       id: 'mesh_' + resolvedSys + '_' + normChosen.replace(/\s+/g, '_'),
-      name: dictHit.arabicName,
-      englishName: dictHit.englishName || chosenName,
+      name: hitDisplayName,
+      englishName: englishDisplay,
       system: resolvedSys,
-      classification: dictHit.classification || 'بنية تشريحية متخصصة',
-      location: dictHit.location || 'ضمن الجهاز التشريحي المحدد',
-      landmarks: dictHit.landmarks || `المعلم التشريحي: ${chosenName}`,
-      functionDesc: dictHit.functionDesc || 'عنصر تشريحي دقيق محدد مباشرة من المجسم ثلاثي الأبعاد.',
-      examNote: dictHit.examNote || 'افحص الموقع والعلاقة التشريحية بالعناصر المجاورة باستخدام أدوات العزل والتكبير.',
+      classification: dictHit.classification || tReg('fallbackClass', null, lang === 'en' ? 'Specialized Anatomical Structure' : 'بنية تشريحية متخصصة'),
+      location: dictHit.location || tReg('fallbackLocShort', null, lang === 'en' ? 'Within the selected anatomical system' : 'ضمن الجهاز التشريحي المحدد'),
+      landmarks: dictHit.landmarks || tReg('fallbackLandmarksHit', { name: englishDisplay }, lang === 'en' ? `Anatomical Landmark: ${englishDisplay}` : `المعلم التشريحي: ${chosenName}`),
+      functionDesc: dictHit.functionDesc || tReg('fallbackFunctionMesh', null, lang === 'en' ? 'Detailed anatomical component selected directly from the 3D model.' : 'عنصر تشريحي دقيق محدد مباشرة من المجسم ثلاثي الأبعاد.'),
+      examNote: dictHit.examNote || tReg('fallbackExamNoteMesh', null, lang === 'en' ? 'Inspect the spatial location and neighboring relationships using isolation and zoom tools.' : 'افحص الموقع والعلاقة التشريحية بالعناصر المجاورة باستخدام أدوات العزل والتكبير.'),
       exactMeshes: [mesh],
+      _meshRef: mesh,
       isRegistryResolved: true
     };
 
     return {
       item: resolvedItem,
-      sectionName: 'التشريح المتخصص ثلاثي الأبعاد',
-      systemName: sysLabels[resolvedSys] || 'الأطلس التشريحي',
+      sectionName: resolvedSecName,
+      systemName: resolvedSysName,
       source: 'registry_resolved'
     };
   }
 
   // 4. نظام الفحص والتدقيق التلقائي الشامل (Automated Mapping Audit Engine)
-  // يفحص جميع الـ Meshes القابلة للنقر ويطبع تقريراً شاملاً في الـ Console
   function runAnatomicalMappingAudit() {
-    console.group('%c[BioAnatomy 3D] فحص وتدقيق الربط التشريحي الشامل', 'color: #38bdf8; font-weight: bold; font-size: 13px;');
+    const lang = getActiveLang();
+    console.group(
+      lang === 'en'
+        ? '%c[BioAnatomy 3D] Comprehensive Anatomical Mapping Audit'
+        : '%c[BioAnatomy 3D] فحص وتدقيق الربط التشريحي الشامل',
+      'color: #38bdf8; font-weight: bold; font-size: 13px;'
+    );
 
     const systems = ['skeletal', 'muscular', 'nervous'];
     let grandTotal = 0;
-    let resolvedWithArabic = 0;
+    let resolvedWithLabel = 0;
     let fallbackCount = 0;
     const auditReport = [];
 
@@ -753,33 +854,45 @@
         const resolved = resolveMeshAnatomy(m, sysKey);
         if (resolved && resolved.item && resolved.item.name && !resolved.item.name.startsWith('Mesh_')) {
           sysResolved++;
-          resolvedWithArabic++;
+          resolvedWithLabel++;
         } else {
           fallbackCount++;
           auditReport.push({ system: sysKey, meshIndex: idx, meshName: m.name });
         }
       });
 
-      console.log(`%c✓ نظام ${sysKey}: تم ربط وتدقيق ${sysResolved} / ${meshes.length} مجسم بالكامل بنجاح 100%`, 'color: #10b981;');
+      console.log(
+        lang === 'en'
+          ? `%c✓ System ${sysKey}: mapped ${sysResolved} / ${meshes.length} meshes successfully (100%)`
+          : `%c✓ نظام ${sysKey}: تم ربط وتدقيق ${sysResolved} / ${meshes.length} مجسم بالكامل بنجاح 100%`,
+        'color: #10b981;'
+      );
     });
 
     console.log(
-      `%cإجمالي المجسمات المفحوصة: ${grandTotal} | المفهرسة باللغة العربية: ${resolvedWithArabic} | غير المعرفة: ${fallbackCount}`,
+      lang === 'en'
+        ? `%cTotal inspected: ${grandTotal} | Localized: ${resolvedWithLabel} | Unmapped: ${fallbackCount}`
+        : `%cإجمالي المجسمات المفحوصة: ${grandTotal} | المفهرسة باللغة العربية: ${resolvedWithLabel} | غير المعرفة: ${fallbackCount}`,
       'font-weight: bold; color: #38bdf8;'
     );
 
     if (auditReport.length > 0) {
-      console.warn('تنبيه: عناصر تحتاج لمراجعة إضافية:', auditReport);
+      console.warn(lang === 'en' ? 'Warning: items requiring review:' : 'تنبيه: عناصر تحتاج لمراجعة إضافية:', auditReport);
     } else {
-      console.log('%c🎉 تهانينا! جميع أجزاء المجسمات ثلاثية الأبعاد مرتبطة بقاعدة البيانات بنسبة 100% ودون أي أسماء فنية مفقودة.', 'color: #10b981; font-weight: bold;');
+      console.log(
+        lang === 'en'
+          ? '%cAll 3D anatomical structures are 100% mapped with zero missing labels.'
+          : '%c🎉 تهانينا! جميع أجزاء المجسمات ثلاثية الأبعاد مرتبطة بقاعدة البيانات بنسبة 100% ودون أي أسماء فنية مفقودة.',
+        'color: #10b981; font-weight: bold;'
+      );
     }
     console.groupEnd();
 
     return {
       grandTotal,
-      resolvedWithArabic,
+      resolvedWithArabic: resolvedWithLabel,
       fallbackCount,
-      successRate: grandTotal > 0 ? ((resolvedWithArabic / grandTotal) * 100).toFixed(2) + '%' : '100%'
+      successRate: grandTotal > 0 ? ((resolvedWithLabel / grandTotal) * 100).toFixed(2) + '%' : '100%'
     };
   }
 
@@ -788,6 +901,7 @@
     normalizeKey: normalizeKey,
     resolveMeshAnatomy: resolveMeshAnatomy,
     synthesizeArabicTerm: synthesizeArabicTerm,
+    synthesizeTerm: synthesizeArabicTerm,
     runAnatomicalMappingAudit: runAnatomicalMappingAudit,
     DICTIONARY: ANATOMICAL_DICTIONARY
   };

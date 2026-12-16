@@ -2,7 +2,7 @@
 // نظام إدارة التطبيق التقدمي PWA والعمل دون إنترنت (Offline-First Manager)
 // =========================================================================
 (function () {
-  const OFFLINE_CACHE_NAME = 'bio-atlas-offline-v5';
+  const OFFLINE_CACHE_NAME = 'bio-atlas-offline-v6';
   const CRITICAL_OFFLINE_ASSETS = [
     '/',
     '/index.html',
@@ -16,6 +16,9 @@
     '/pwa-512x512.png?v=2',
     '/pwa-maskable-512x512.png?v=2',
     '/logo-atlas.png?v=2',
+    '/locales/ar.json',
+    '/locales/en.json',
+    '/js/i18n.js',
     '/js/curriculum-data.js',
     '/js/encyclopedic-systems.js',
     '/js/anatomical-registry.js',
@@ -33,6 +36,19 @@
     '/models/organs.glb'
   ];
 
+  function tPwa(key, vars, fallback) {
+    if (window.i18n && window.i18n.t) {
+      const val = window.i18n.t(key, vars);
+      if (val && val !== key) return val;
+    }
+    return fallback;
+  }
+
+  function formatPwaNum(n) {
+    if (window.i18n && window.i18n.formatNumber) return window.i18n.formatNumber(n);
+    return String(n);
+  }
+
   // Register Service Worker reliably
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -48,6 +64,7 @@
   }
 
   let deferredPrompt = window.__deferredPWAPrompt || null;
+  let currentModalMode = null;
 
   function isStandaloneMode() {
     return (
@@ -103,22 +120,31 @@
   window.addEventListener('online', updateOfflineBadge);
   window.addEventListener('offline', updateOfflineBadge);
 
-  function openPWAInstallModal(mode) {
-    const modal = document.getElementById('pwa-install-modal');
+  function applyPWAModalHeaderTexts(mode) {
     const titleEl = document.getElementById('pwa-modal-title');
     const subtitleEl = document.getElementById('pwa-modal-subtitle');
+    if (mode === 'ios') {
+      if (titleEl) titleEl.innerText = tPwa('pwa.modalTitleIos', null, 'تثبيت التطبيق على iPhone و iPad');
+      if (subtitleEl) subtitleEl.innerText = tPwa('pwa.modalSubtitleIos', null, 'أضف أطلس الأحياء التفاعلي 3D إلى شاشتك الرئيسية');
+    } else {
+      if (titleEl) titleEl.innerText = tPwa('pwa.modalTitleDefault', null, 'تنزيل وتثبيت أطلس الأحياء 3D');
+      if (subtitleEl) subtitleEl.innerText = tPwa('pwa.modalSubtitleDefault', null, 'استخدام كامل دون إنترنت وبشاشة مستقلة');
+    }
+  }
+
+  function openPWAInstallModal(mode) {
+    const modal = document.getElementById('pwa-install-modal');
     const iosBox = document.getElementById('pwa-guide-ios');
     const androidBox = document.getElementById('pwa-guide-android');
     if (!modal) return;
 
-    if (mode === 'ios') {
-      if (titleEl) titleEl.innerText = 'تثبيت التطبيق على iPhone و iPad';
-      if (subtitleEl) subtitleEl.innerText = 'أضف أطلس الأحياء التفاعلي 3D إلى شاشتك الرئيسية';
+    currentModalMode = mode || 'android';
+    applyPWAModalHeaderTexts(currentModalMode);
+
+    if (currentModalMode === 'ios') {
       if (iosBox) iosBox.classList.remove('hidden');
       if (androidBox) androidBox.classList.add('hidden');
     } else {
-      if (titleEl) titleEl.innerText = 'تنزيل وتثبيت أطلس الأحياء 3D';
-      if (subtitleEl) subtitleEl.innerText = 'استخدام كامل دون إنترنت وبشاشة مستقلة';
       if (iosBox) iosBox.classList.add('hidden');
       if (androidBox) androidBox.classList.remove('hidden');
     }
@@ -130,6 +156,7 @@
   function closePWAInstallModal() {
     const modal = document.getElementById('pwa-install-modal');
     if (modal) modal.classList.add('hidden');
+    currentModalMode = null;
   }
   window.closePWAInstallModal = closePWAInstallModal;
 
@@ -163,7 +190,11 @@
     const statusText = document.getElementById('pwa-offline-status-text');
     const bar = document.getElementById('pwa-offline-progress-bar');
     const pctEl = document.getElementById('pwa-offline-progress-pct');
-    if (!statusText || !('caches' in window)) return;
+    if (!statusText) return;
+    if (!('caches' in window)) {
+      statusText.innerText = tPwa('pwa.offlineAvailable', null, 'التخزين المحلي متاح أثناء التصفح');
+      return;
+    }
     try {
       const cache = await caches.open(OFFLINE_CACHE_NAME);
       const keys = await cache.keys();
@@ -173,14 +204,26 @@
       if (keys.length >= CRITICAL_OFFLINE_ASSETS.length - 2) {
         if (bar) bar.style.width = '100%';
         if (pctEl) pctEl.innerText = '100%';
-        statusText.innerText = `جاهز للعمل دون إنترنت (${keys.length} ملفاً مخزناً محلياً)`;
+        statusText.innerText = tPwa(
+          'pwa.offlineReady',
+          { count: formatPwaNum(keys.length) },
+          `جاهز للعمل دون إنترنت (${keys.length} ملفاً مخزناً محلياً)`
+        );
       } else if (keys.length > 0) {
-        statusText.innerText = `تم تخزين ${keys.length} من ${CRITICAL_OFFLINE_ASSETS.length} ملفاً أساسياً`;
+        statusText.innerText = tPwa(
+          'pwa.offlinePartial',
+          { count: formatPwaNum(keys.length), total: formatPwaNum(CRITICAL_OFFLINE_ASSETS.length) },
+          `تم تخزين ${keys.length} من ${CRITICAL_OFFLINE_ASSETS.length} ملفاً أساسياً`
+        );
       } else {
-        statusText.innerText = 'اضغط لتنزيل جميع المجسمات والملفات للعمل دون إنترنت';
+        statusText.innerText = tPwa(
+          'pwa.offlinePress',
+          null,
+          'اضغط لتنزيل جميع المجسمات والملفات للعمل دون إنترنت'
+        );
       }
     } catch (_) {
-      statusText.innerText = 'التخزين المحلي متاح أثناء التصفح';
+      statusText.innerText = tPwa('pwa.offlineAvailable', null, 'التخزين المحلي متاح أثناء التصفح');
     }
   }
 
@@ -191,7 +234,7 @@
     const statusText = document.getElementById('pwa-offline-status-text');
 
     if (!('caches' in window)) {
-      if (statusText) statusText.innerText = 'المتصفح لا يدعم Cache Storage في هذا الوضع.';
+      if (statusText) statusText.innerText = tPwa('pwa.offlineUnsupported', null, 'المتصفح لا يدعم Cache Storage في هذا الوضع.');
       return;
     }
 
@@ -218,15 +261,29 @@
         const pct = Math.round((completed / total) * 100);
         if (bar) bar.style.width = `${pct}%`;
         if (pctEl) pctEl.innerText = `${pct}%`;
-        if (statusText) statusText.innerText = `جاري الحفظ المحلي... (${completed} / ${total})`;
+        if (statusText) {
+          statusText.innerText = tPwa(
+            'pwa.offlineDownloading',
+            { completed: formatPwaNum(completed), total: formatPwaNum(total) },
+            `جاري الحفظ المحلي... (${completed} / ${total})`
+          );
+        }
       }
 
       if (statusText) {
-        statusText.innerText = 'اكتمل التنزيل! يعمل الأطلس ومجسماته 3D الآن بدون إنترنت.';
+        statusText.innerText = tPwa(
+          'pwa.offlineComplete',
+          null,
+          'اكتمل التنزيل! يعمل الأطلس ومجسماته 3D الآن بدون إنترنت.'
+        );
       }
     } catch (err) {
       if (statusText) {
-        statusText.innerText = 'تعذر إكمال التنزيل، تحقق من اتصال الإنترنت وحاول مجدداً.';
+        statusText.innerText = tPwa(
+          'pwa.offlineError',
+          null,
+          'تعذر إكمال التنزيل، تحقق من اتصال الإنترنت وحاول مجدداً.'
+        );
       }
     } finally {
       if (btn) {
@@ -236,6 +293,14 @@
     }
   }
   window.precacheAllForOffline = precacheAllForOffline;
+
+  window.addEventListener('languageChanged', () => {
+    const modal = document.getElementById('pwa-install-modal');
+    if (modal && !modal.classList.contains('hidden')) {
+      applyPWAModalHeaderTexts(currentModalMode || (isIOSDevice() ? 'ios' : 'android'));
+    }
+    refreshOfflineCacheSummary();
+  });
 
   document.addEventListener('DOMContentLoaded', () => {
     updateInstallButtonState();

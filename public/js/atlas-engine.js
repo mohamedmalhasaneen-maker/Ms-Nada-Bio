@@ -5,6 +5,54 @@
   const ACADEMIC_CURRICULUM = window.ACADEMIC_CURRICULUM || {};
   const QUIZ_QUESTIONS = window.QUIZ_QUESTIONS || [];
 
+  function getLang() {
+    return window.i18n && typeof window.i18n.getLang === "function" ? window.i18n.getLang() : "ar";
+  }
+
+  function tAtlas(path, vars, fallback) {
+    if (window.i18n && typeof window.i18n.t === "function") {
+      const val = window.i18n.t(path, vars);
+      if (val !== undefined && val !== path) return val;
+    }
+    return fallback !== undefined ? fallback : path;
+  }
+
+  function fmtNum(n) {
+    if (window.i18n && typeof window.i18n.formatNumber === "function") {
+      return window.i18n.formatNumber(n);
+    }
+    return String(n);
+  }
+
+  function getSystemLabel(sysKey) {
+    if (sysKey === "skeletal") return tAtlas("layers.skeletal", null, getLang() === "en" ? "Skeletal System" : "الهيكل العظمي");
+    if (sysKey === "muscular") return tAtlas("layers.muscular", null, getLang() === "en" ? "Muscular System" : "الجهاز العضلي");
+    if (sysKey === "nervous") return tAtlas("layers.nervous", null, getLang() === "en" ? "Nervous System" : "الجهاز العصبي");
+    return tAtlas("header.sysBadgeIntegrated", null, getLang() === "en" ? "Integrated View" : "العرض المتكامل");
+  }
+
+  function getUnitLabel(sysKey) {
+    if (sysKey === "muscular") return tAtlas("sidebar.unitMuscle", null, getLang() === "en" ? "muscles" : "عضلة");
+    if (sysKey === "nervous") return tAtlas("sidebar.unitNerve", null, getLang() === "en" ? "nerves" : "عصب");
+    return tAtlas("sidebar.unitBone", null, getLang() === "en" ? "bones" : "عظمة");
+  }
+
+  function getLocalizedSystemObj(sysKey) {
+    const raw = ACADEMIC_CURRICULUM[sysKey];
+    if (!raw) return null;
+    if (window.i18n && typeof window.i18n.getLocalizedCurriculumSystem === "function") {
+      return window.i18n.getLocalizedCurriculumSystem(sysKey, raw);
+    }
+    return raw;
+  }
+
+  function getLocalizedQuizQuestions() {
+    if (window.i18n && typeof window.i18n.getQuizQuestions === "function") {
+      return window.i18n.getQuizQuestions(QUIZ_QUESTIONS);
+    }
+    return QUIZ_QUESTIONS;
+  }
+
   // --- 1. تهيئة المشهد والكاميرا والإضاءة الاحترافية ---
   const canvasContainer = document.getElementById("canvas-container");
   const scene = new THREE.Scene();
@@ -34,10 +82,10 @@
   // معالجة فقدان واستعادة سياق WebGL على الهواتف
   renderer.domElement.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
-    setInteractionStatus("تم إيقاف WebGL مؤقتاً لتوفير الذاكرة...", "warn");
+    setInteractionStatus(tAtlas("status.webglLost", null, "تم إيقاف WebGL مؤقتاً لتوفير الذاكرة..."), "warn");
   });
   renderer.domElement.addEventListener("webglcontextrestored", () => {
-    setInteractionStatus("تمت استعادة محرك العرض ثلاثي الأبعاد", "ready");
+    setInteractionStatus(tAtlas("status.webglRestored", null, "تمت استعادة محرك العرض ثلاثي الأبعاد"), "ready");
   });
 
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -310,12 +358,6 @@
     ]
   };
 
-  const SYSTEM_LABELS_AR = {
-    skeletal: "الهيكل العظمي",
-    muscular: "الجهاز العضلي",
-    nervous: "الجهاز العصبي"
-  };
-
   let activeSystem = "skeletal";
   let currentSelectedItem = null;
   let currentSelectedMeta = { sectionName: "", systemName: "" };
@@ -327,6 +369,8 @@
   let sidebarSystemFilter = "active";
   let sideToggleRight = true;
   let isMobileSheetMinimized = false;
+  let activeCardTab = "overview";
+  let isQuizShowingSummary = false;
 
   window.getCurrentSelectedItem = () => currentSelectedItem;
 
@@ -361,23 +405,27 @@
       if (textEl) {
         textEl.innerText =
           st.status === "loaded"
-            ? "جاهز 100%"
+            ? tAtlas("status.modelStatusReady", null, "جاهز 100%")
             : st.status === "loading"
-            ? `جارِ التحميل ${st.progress}%`
+            ? tAtlas("status.modelStatusLoading", { pct: fmtNum(st.progress) }, `جارِ التحميل ${st.progress}%`)
             : st.status === "error"
-            ? "إعادة المحاولة"
-            : "في الانتظار";
+            ? tAtlas("status.modelStatusRetry", null, "إعادة المحاولة")
+            : tAtlas("status.modelStatusWaiting", null, "في الانتظار");
       }
     });
 
     const globalBadge = document.getElementById("header-models-status");
     if (globalBadge) {
       if (loadedCount === 3) {
-        globalBadge.innerText = "المجسمات الثلاثية جاهزة (3/3)";
+        globalBadge.innerText = tAtlas("status.modelsReadyAll", null, "المجسمات الثلاثية جاهزة (3/3)");
         globalBadge.dataset.ready = "true";
       } else {
         const avg = Math.round(totalPct / 3);
-        globalBadge.innerText = `تحميل النماذج (${loadedCount}/3 • ${avg}%)`;
+        globalBadge.innerText = tAtlas(
+          "status.modelsLoadingProgress",
+          { loaded: fmtNum(loadedCount), avg: fmtNum(avg) },
+          `تحميل النماذج (${loadedCount}/3 • ${avg}%)`
+        );
         globalBadge.dataset.ready = "false";
       }
     }
@@ -436,7 +484,11 @@
 
     const loadingStatus = document.getElementById("loading-status");
     if (loadingStatus && sysKey === "skeletal") {
-      loadingStatus.innerText = `جاري تجهيز مجسم ${SYSTEM_LABELS_AR[sysKey]} الواقعي...`;
+      loadingStatus.innerText = tAtlas(
+        "status.preparingSkeleton",
+        { system: getSystemLabel(sysKey) },
+        `جاري تجهيز مجسم ${getSystemLabel(sysKey)} الواقعي...`
+      );
     }
 
     gltfLoader.load(
@@ -516,7 +568,13 @@
   function showModelErrorBanner(sysKey) {
     const errBox = document.getElementById("model-error-toast");
     const errText = document.getElementById("model-error-text");
-    if (errText) errText.innerText = `تعذر تحميل مجسم ${SYSTEM_LABELS_AR[sysKey]}. تحقق من الاتصال ثم أعد المحاولة.`;
+    if (errText) {
+      errText.innerText = tAtlas(
+        "status.modelLoadError",
+        { system: getSystemLabel(sysKey) },
+        `تعذر تحميل مجسم ${getSystemLabel(sysKey)}. تحقق من الاتصال ثم أعد المحاولة.`
+      );
+    }
     if (errBox) errBox.classList.remove("hidden");
   }
 
@@ -549,7 +607,7 @@
     loadSystemModel("skeletal", 0, () => {
       if (loadingPercentage) loadingPercentage.innerText = "100%";
       if (loadingBar) loadingBar.style.width = "100%";
-      if (loadingStatus) loadingStatus.innerText = "اكتمل تجهيز الهيكل العظمي التفاعلي!";
+      if (loadingStatus) loadingStatus.innerText = tAtlas("status.skeletonReady", null, "اكتمل تجهيز الهيكل العظمي التفاعلي!");
 
       if (loadingOverlay) {
         setTimeout(() => {
@@ -561,7 +619,7 @@
       }
 
       switchSystem("skeletal");
-      setInteractionStatus("وضع الاستكشاف الحر • اسحب للتدوير أو انقر على أي عنصر تشريحي", "ready");
+      setInteractionStatus(tAtlas("status.freeExplore", null, "وضع الاستكشاف الحر • اسحب للتدوير أو انقر على أي عنصر تشريحي"), "ready");
 
       // تحميل كسول في الخلفية لباقي الأجهزة لمنع أي انتظار عند التبديل
       const scheduleBg = window.requestIdleCallback || ((fn) => setTimeout(fn, 350));
@@ -574,7 +632,7 @@
   }
 
   // --- 5. الصفحة الرئيسية والانتقال السلس للعارض ---
-  let isHeroOpen = true;
+  let isHeroOpen = false;
 
   function enterAtlasWorkspace(targetSystem) {
     const hero = document.getElementById("hero-overview-panel");
@@ -622,11 +680,25 @@
     if (modelLoadState[sysKey].status === "loaded") {
       if (afterLoad) afterLoad();
     } else {
-      setInteractionStatus(`جاري تجهيز مجسم ${SYSTEM_LABELS_AR[sysKey]}...`, "active");
+      setInteractionStatus(tAtlas("status.preparingModel", { system: getSystemLabel(sysKey) }, `جاري تجهيز مجسم ${getSystemLabel(sysKey)}...`), "active");
       loadSystemModel(sysKey, 0, () => {
         if (afterLoad) afterLoad();
-        setInteractionStatus(`تم عرض ${SYSTEM_LABELS_AR[sysKey]} بنجاح`, "ready");
+        setInteractionStatus(tAtlas("status.displayedSystem", { system: getSystemLabel(sysKey) }, `تم عرض ${getSystemLabel(sysKey)} بنجاح`), "ready");
       });
+    }
+  }
+
+  function updateActiveSystemBadge() {
+    const badge = document.getElementById("current-system-badge");
+    if (!badge) return;
+    if (activeSystem === "skeletal") {
+      badge.innerText = tAtlas("header.sysBadgeSkeletal", null, "الهيكل العظمي • 206 عظمة");
+    } else if (activeSystem === "muscular") {
+      badge.innerText = tAtlas("header.sysBadgeMuscular", null, "الجهاز العضلي • 600+ عضلة");
+    } else if (activeSystem === "nervous") {
+      badge.innerText = tAtlas("header.sysBadgeNervous", null, "الجهاز العصبي • 43 زوجاً");
+    } else {
+      badge.innerText = tAtlas("header.sysBadgeIntegrated", null, "العرض المتكامل • 3 أجهزة");
     }
   }
 
@@ -643,18 +715,7 @@
       btn.classList.toggle("is-active", isActive);
     });
 
-    const badge = document.getElementById("current-system-badge");
-    if (badge) {
-      if (systemKey === "skeletal") {
-        badge.innerText = "الهيكل العظمي • 206 عظمة";
-      } else if (systemKey === "muscular") {
-        badge.innerText = "الجهاز العضلي • 600+ عضلة";
-      } else if (systemKey === "nervous") {
-        badge.innerText = "الجهاز العصبي • 43 زوجاً";
-      } else {
-        badge.innerText = "العرض المتكامل • 3 أجهزة";
-      }
-    }
+    updateActiveSystemBadge();
 
     // إظهار شريط تفكيك العظام فقط مع الهيكل العظمي أو المتكامل
     const explodeTrigger = document.getElementById("btn-open-explode");
@@ -818,7 +879,10 @@
     });
 
     if (pct > 0) {
-      setInteractionStatus(`وضع تفكيك الهيكل العظمي نشط (${pct}%) • الترتيب التشريحي محفوظ`, "active");
+      setInteractionStatus(
+        tAtlas("status.explodeActive", { pct: fmtNum(pct) }, `وضع تفكيك الهيكل العظمي نشط (${pct}%) • الترتيب التشريحي محفوظ`),
+        "active"
+      );
     }
   }
 
@@ -863,7 +927,7 @@
       onUpdate: () => applyExplodeRatio(explodeTweenObj.ratio),
       onComplete: () => {
         if (targetRatio === 0) {
-          setInteractionStatus("تمت إعادة تجميع الهيكل العظمي بالكامل", "ready");
+          setInteractionStatus(tAtlas("status.explodeReset", null, "تمت إعادة تجميع الهيكل العظمي بالكامل"), "ready");
         }
       }
     });
@@ -919,7 +983,7 @@
     if (!itemId) return null;
     const sysKeys = ["skeletal", "muscular", "nervous"];
     for (const sk of sysKeys) {
-      const sys = ACADEMIC_CURRICULUM[sk];
+      const sys = getLocalizedSystemObj(sk);
       if (!sys || !Array.isArray(sys.sections)) continue;
       for (const sec of sys.sections) {
         if (!Array.isArray(sec.items)) continue;
@@ -951,10 +1015,17 @@
         : item.isDynamicMesh && Array.isArray(item.exactMeshes)
         ? item.exactMeshes.map((m) => m && m.name).filter(Boolean)
         : [];
+    const rawMeshName =
+      exactMeshNames[0] ||
+      (item._meshRef && item._meshRef.name) ||
+      item.englishName ||
+      "";
 
     return {
       id: item.id,
       name: item.name,
+      englishName: item.englishName || "",
+      rawMeshName: rawMeshName,
       count: item.count || 1,
       system: sysKey,
       keys: Array.isArray(item.keys) ? item.keys.slice() : [],
@@ -963,10 +1034,11 @@
       isHandPhalanx: Boolean(item.isHandPhalanx),
       isFootPhalanx: Boolean(item.isFootPhalanx),
       isDynamicMesh: Boolean(item.isDynamicMesh),
+      isRegistryResolved: Boolean(item.isRegistryResolved),
       functionDesc: item.functionDesc || "",
       examNote: item.examNote || "",
-      sectionName: (meta && meta.sectionName) || "القسم المنهجي",
-      systemName: (meta && meta.systemName) || SYSTEM_LABELS_AR[sysKey] || "الأطلس التشريحي",
+      sectionName: (meta && meta.sectionName) || tAtlas("card.defaultSection", null, "القسم المنهجي"),
+      systemName: (meta && meta.systemName) || getSystemLabel(sysKey),
       savedAt: Date.now()
     };
   }
@@ -982,12 +1054,55 @@
         savedAt: savedEntry.savedAt || 0
       };
     }
+
     const sysKey = savedEntry.system || "skeletal";
-    const sysObj = ACADEMIC_CURRICULUM[sysKey];
+    const sysObj = getLocalizedSystemObj(sysKey) || ACADEMIC_CURRICULUM[sysKey];
+
+    // Re-resolve dynamic / registry mesh entries cleanly in active language
+    if (window.ANATOMICAL_REGISTRY && typeof window.ANATOMICAL_REGISTRY.synthesizeArabicTerm === "function") {
+      const lookupName =
+        savedEntry.rawMeshName ||
+        (Array.isArray(savedEntry.exactNames) && savedEntry.exactNames[0]) ||
+        savedEntry.englishName ||
+        savedEntry.id.replace(/^mesh_[a-z]+_/, "").replace(/_/g, " ");
+
+      if (lookupName) {
+        const hit = window.ANATOMICAL_REGISTRY.synthesizeArabicTerm(lookupName);
+        if (hit && (hit.name || hit.arabicName)) {
+          return {
+            item: {
+              id: savedEntry.id,
+              name: hit.name || hit.arabicName || savedEntry.name,
+              englishName: hit.englishName || savedEntry.englishName || lookupName,
+              count: savedEntry.count || 1,
+              system: sysKey,
+              keys: Array.isArray(savedEntry.keys) ? savedEntry.keys : [],
+              exactNames: Array.isArray(savedEntry.exactNames) ? savedEntry.exactNames : [],
+              boneId: savedEntry.boneId || null,
+              isHandPhalanx: Boolean(savedEntry.isHandPhalanx),
+              isFootPhalanx: Boolean(savedEntry.isFootPhalanx),
+              isDynamicMesh: Boolean(savedEntry.isDynamicMesh),
+              isRegistryResolved: true,
+              classification: hit.classification || "",
+              location: hit.location || "",
+              landmarks: hit.landmarks || "",
+              functionDesc: hit.functionDesc || savedEntry.functionDesc || "",
+              examNote: hit.examNote || savedEntry.examNote || ""
+            },
+            sectionName: tAtlas("registryData.specializedSection", null, tAtlas("card.bookmarkDirect", null, "تحديد تشريحي مباشر")),
+            systemName: (sysObj && sysObj.name) || getSystemLabel(sysKey),
+            sysAccent: (sysObj && sysObj.accent) || "#38bdf8",
+            savedAt: savedEntry.savedAt || 0
+          };
+        }
+      }
+    }
+
     return {
       item: {
         id: savedEntry.id,
-        name: savedEntry.name,
+        name: getLang() === "en" && savedEntry.englishName ? savedEntry.englishName : savedEntry.name,
+        englishName: savedEntry.englishName || "",
         count: savedEntry.count || 1,
         system: sysKey,
         keys: Array.isArray(savedEntry.keys) ? savedEntry.keys : [],
@@ -999,8 +1114,8 @@
         functionDesc: savedEntry.functionDesc || "",
         examNote: savedEntry.examNote || ""
       },
-      sectionName: savedEntry.sectionName || "تحديد تشريحي مباشر",
-      systemName: savedEntry.systemName || (sysObj && sysObj.name) || SYSTEM_LABELS_AR[sysKey] || "الأطلس التشريحي",
+      sectionName: tAtlas("card.bookmarkDirect", null, "تحديد تشريحي مباشر"),
+      systemName: (sysObj && sysObj.name) || getSystemLabel(sysKey),
       sysAccent: (sysObj && sysObj.accent) || "#38bdf8",
       savedAt: savedEntry.savedAt || 0
     };
@@ -1017,7 +1132,7 @@
     const countEl = document.getElementById("sidebar-favorites-count");
     const tabIcon = document.getElementById("sidebar-fav-tab-icon");
     if (countEl) {
-      countEl.innerText = `${count} عنصر`;
+      countEl.innerText = tAtlas("sidebar.countItem", { count: fmtNum(count) }, `${count} عنصر`);
     }
     if (tabIcon) {
       const shouldFill = count > 0 || sidebarSystemFilter === "favorites";
@@ -1033,8 +1148,14 @@
     const bookmarked = Boolean(currentSelectedItem && isItemBookmarked(currentSelectedItem.id));
     btn.classList.toggle("is-bookmarked", bookmarked);
     btn.setAttribute("aria-pressed", bookmarked ? "true" : "false");
-    btn.setAttribute("data-tip", bookmarked ? "إزالة من المفضلة" : "حفظ في المفضلة");
-    btn.setAttribute("aria-label", bookmarked ? "إزالة العنصر التشريحي من المفضلة" : "حفظ العنصر التشريحي في المفضلة");
+    btn.setAttribute(
+      "data-tip",
+      bookmarked ? tAtlas("sidebar.removeFavTip", null, "إزالة من المفضلة") : tAtlas("sidebar.saveFavTip", null, "حفظ في المفضلة")
+    );
+    btn.setAttribute(
+      "aria-label",
+      bookmarked ? tAtlas("card.removeFavAriaCard", null, "إزالة العنصر التشريحي من المفضلة") : tAtlas("card.saveFavAriaCard", null, "حفظ العنصر التشريحي في المفضلة")
+    );
     icon.setAttribute("fill", bookmarked ? "currentColor" : "none");
 
     if (animatePop && typeof gsap !== "undefined") {
@@ -1062,7 +1183,9 @@
     renderCurriculumSidebar(getSearchInputValue());
 
     setInteractionStatus(
-      added ? `تم حفظ «${item.name}» في قائمة المفضلة` : `تمت إزالة «${item.name}» من المفضلة`,
+      added
+        ? tAtlas("status.bookmarked", { name: item.name }, `تم حفظ «${item.name}» في قائمة المفضلة`)
+        : tAtlas("status.removedBookmark", { name: item.name }, `تمت إزالة «${item.name}» من المفضلة`),
       added ? "active" : "ready"
     );
   }
@@ -1076,12 +1199,14 @@
   function removeBookmarkById(itemId) {
     const target = bookmarksList.find((entry) => entry.id === itemId);
     if (!target) return;
+    const resolvedTarget = resolveBookmarkEntry(target);
+    const displayName = (resolvedTarget && resolvedTarget.item && resolvedTarget.item.name) || target.name;
     bookmarksList = bookmarksList.filter((entry) => entry.id !== itemId);
     saveBookmarksToStorage();
     updateFavoritesBadgesUI();
     updateCardBookmarkButtonUI(false);
     renderCurriculumSidebar(getSearchInputValue());
-    setInteractionStatus(`تمت إزالة «${target.name}» من المفضلة`, "ready");
+    setInteractionStatus(tAtlas("status.removedBookmark", { name: displayName }, `تمت إزالة «${displayName}» من المفضلة`), "ready");
   }
   window.removeBookmarkById = removeBookmarkById;
 
@@ -1116,7 +1241,7 @@
     updateFavoritesBadgesUI();
     updateCardBookmarkButtonUI(false);
     renderCurriculumSidebar(getSearchInputValue());
-    setInteractionStatus("تم إفراغ قائمة العناصر المفضلة", "ready");
+    setInteractionStatus(tAtlas("status.clearedBookmarks", null, "تم إفراغ قائمة العناصر المفضلة"), "ready");
   }
   window.clearAllBookmarks = clearAllBookmarks;
 
@@ -1150,7 +1275,7 @@
   window.clearCurriculumSearch = clearCurriculumSearch;
 
   function renderFavoritesListInSidebar(q, treeContainer, subFilterContainer, sidebarTitle, sidebarDot, countLabel) {
-    if (sidebarTitle) sidebarTitle.innerText = "العناصر التشريحية المفضلة";
+    if (sidebarTitle) sidebarTitle.innerText = tAtlas("sidebar.favoritesTitle", null, "العناصر التشريحية المفضلة");
     if (sidebarDot) sidebarDot.style.backgroundColor = "#fb7185";
 
     const resolvedAll = bookmarksList.map((entry) => resolveBookmarkEntry(entry));
@@ -1167,10 +1292,10 @@
         subFilterContainer.innerHTML = "";
       } else {
         const subFilters = [
-          { key: "all", label: `الكل (${sysCounts.all})` },
-          { key: "skeletal", label: `العظمي (${sysCounts.skeletal})` },
-          { key: "muscular", label: `العضلي (${sysCounts.muscular})` },
-          { key: "nervous", label: `العصبي (${sysCounts.nervous})` }
+          { key: "all", label: tAtlas("sidebar.allChipCount", { n: fmtNum(sysCounts.all) }, `الكل (${sysCounts.all})`) },
+          { key: "skeletal", label: tAtlas("sidebar.skeletalChipCount", { n: fmtNum(sysCounts.skeletal) }, `العظمي (${sysCounts.skeletal})`) },
+          { key: "muscular", label: tAtlas("sidebar.muscularChipCount", { n: fmtNum(sysCounts.muscular) }, `العضلي (${sysCounts.muscular})`) },
+          { key: "nervous", label: tAtlas("sidebar.nervousChipCount", { n: fmtNum(sysCounts.nervous) }, `العصبي (${sysCounts.nervous})`) }
         ];
         let chipsHtml = subFilters
           .filter((sf) => sf.key === "all" || sysCounts[sf.key] > 0)
@@ -1186,7 +1311,7 @@
           confirmClearBookmarksPending
             ? "!text-rose-100 !bg-rose-600/40 !border-rose-400"
             : "!text-rose-300/90 !border-rose-500/35 hover:!bg-rose-500/20"
-        }">${confirmClearBookmarksPending ? "تأكيد مسح الكل؟" : "مسح الكل"}</button>`;
+        }">${confirmClearBookmarksPending ? tAtlas("sidebar.confirmClearAll", null, "تأكيد مسح الكل؟") : tAtlas("sidebar.clearAll", null, "مسح الكل")}</button>`;
 
         subFilterContainer.innerHTML = chipsHtml;
       }
@@ -1200,6 +1325,7 @@
       const it = entry.item;
       return (
         it.name.toLowerCase().includes(q) ||
+        (it.englishName && it.englishName.toLowerCase().includes(q)) ||
         (entry.sectionName && entry.sectionName.toLowerCase().includes(q)) ||
         (it.functionDesc && it.functionDesc.toLowerCase().includes(q)) ||
         (it.examNote && it.examNote.toLowerCase().includes(q))
@@ -1207,7 +1333,7 @@
     });
 
     if (countLabel) {
-      countLabel.innerText = `${filteredFavorites.length} في المفضلة`;
+      countLabel.innerText = tAtlas("sidebar.countItemFav", { count: fmtNum(filteredFavorites.length) }, `${filteredFavorites.length} في المفضلة`);
     }
 
     if (resolvedAll.length === 0) {
@@ -1217,13 +1343,13 @@
             ${createHeartSvgMarkup(false, "w-6 h-6")}
           </div>
           <div class="space-y-1">
-            <p class="text-xs font-extrabold text-slate-200">قائمة المفضلة فارغة حالياً</p>
+            <p class="text-xs font-extrabold text-slate-200">${tAtlas("sidebar.favEmptyTitle", null, "قائمة المفضلة فارغة حالياً")}</p>
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              انقر على زر القلب داخل بطاقة المعلومات التشريحية أو بجوار أي عنصر لحفظ العظام والعضلات والأعصاب المهمة للمراجعة السريعة.
+              ${tAtlas("sidebar.favEmptyDesc", null, "انقر على زر القلب داخل بطاقة المعلومات التشريحية أو بجوار أي عنصر لحفظ العظام والعضلات والأعصاب المهمة للمراجعة السريعة.")}
             </p>
           </div>
           <button type="button" onclick="setSidebarSystemFilter('active')" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-xs font-bold border border-sky-400/40 transition-colors">
-            استكشاف الفهرس المنهجي
+            ${tAtlas("sidebar.exploreIndexBtn", null, "استكشاف الفهرس المنهجي")}
           </button>
         </div>
       `;
@@ -1233,9 +1359,9 @@
     if (filteredFavorites.length === 0) {
       treeContainer.innerHTML = `
         <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
-          <p class="text-xs font-bold text-slate-300">لا توجد عناصر مفضلة مطابقة للبحث أو التصفية</p>
+          <p class="text-xs font-bold text-slate-300">${tAtlas("sidebar.favNoMatch", null, "لا توجد عناصر مفضلة مطابقة للبحث أو التصفية")}</p>
           <button type="button" onclick="filterBySubGroup('all'); clearCurriculumSearch();" class="mt-2 px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-200 text-xs font-bold border border-rose-400/40">
-            إظهار كل المفضلة
+            ${tAtlas("sidebar.showAllFavBtn", null, "إظهار كل المفضلة")}
           </button>
         </div>
       `;
@@ -1250,8 +1376,8 @@
       flatRenderedItems.push({ item, sectionName, systemName });
 
       const isSelected = Boolean(currentSelectedItem && currentSelectedItem.id === item.id);
-      const unitLabel = item.system === "skeletal" ? "عظمة" : item.system === "muscular" ? "عضلة" : "عصب";
-      const sysShortLabel = SYSTEM_LABELS_AR[item.system] || systemName;
+      const unitLabel = getUnitLabel(item.system);
+      const sysShortLabel = getSystemLabel(item.system) || systemName;
 
       const row = document.createElement("div");
       row.id = `tree-item-${item.id}`;
@@ -1261,7 +1387,7 @@
 
       const selectBtn = document.createElement("button");
       selectBtn.type = "button";
-      selectBtn.className = "flex-1 min-w-0 py-2.5 pr-3.5 pl-1 text-right flex items-center justify-between gap-2";
+      selectBtn.className = "flex-1 min-w-0 py-2.5 ps-3.5 pe-1 text-start flex items-center justify-between gap-2";
       selectBtn.onclick = () => {
         if (item.system && activeSystem !== "integrated" && item.system !== activeSystem) {
           switchSystem(item.system);
@@ -1283,16 +1409,16 @@
           </div>
         </div>
         <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-950/90 text-sky-300/90 border border-slate-800 shrink-0 tabular-nums">
-          ${item.count || 1} ${unitLabel}
+          ${fmtNum(item.count || 1)} ${unitLabel}
         </span>
       `;
 
       const removeFavBtn = document.createElement("button");
       removeFavBtn.type = "button";
       removeFavBtn.className =
-        "bookmark-heart-btn is-bookmarked w-7 h-7 ml-2.5 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0";
-      removeFavBtn.setAttribute("data-tip", "إزالة من المفضلة");
-      removeFavBtn.setAttribute("aria-label", `إزالة ${item.name} من المفضلة`);
+        "bookmark-heart-btn is-bookmarked w-7 h-7 me-2.5 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0";
+      removeFavBtn.setAttribute("data-tip", tAtlas("sidebar.removeFavTip", null, "إزالة من المفضلة"));
+      removeFavBtn.setAttribute("aria-label", tAtlas("sidebar.removeFavAria", { name: item.name }, `إزالة ${item.name} من المفضلة`));
       removeFavBtn.innerHTML = createHeartSvgMarkup(true, "w-3.5 h-3.5");
       removeFavBtn.onclick = (e) => {
         e.stopPropagation();
@@ -1340,24 +1466,24 @@
     let targetSystems = [];
     if (effectiveFilter === "all") {
       targetSystems = [
-        ACADEMIC_CURRICULUM.skeletal,
-        ACADEMIC_CURRICULUM.muscular,
-        ACADEMIC_CURRICULUM.nervous
+        getLocalizedSystemObj("skeletal"),
+        getLocalizedSystemObj("muscular"),
+        getLocalizedSystemObj("nervous")
       ].filter(Boolean);
-      if (sidebarTitle) sidebarTitle.innerText = "جميع الأجهزة التشريحية";
+      if (sidebarTitle) sidebarTitle.innerText = tAtlas("sidebar.allSystemsTitle", null, "جميع الأجهزة التشريحية");
       if (sidebarDot) sidebarDot.style.backgroundColor = "#38bdf8";
       if (subFilterContainer) {
-        subFilterContainer.innerHTML = `<button type="button" onclick="filterBySubGroup('all')" class="chip-btn is-active">جميع الأقسام المنهجية</button>`;
+        subFilterContainer.innerHTML = `<button type="button" onclick="filterBySubGroup('all')" class="chip-btn is-active">${tAtlas("sidebar.allSectionsChip", null, "جميع الأقسام المنهجية")}</button>`;
       }
     } else {
-      const sys = ACADEMIC_CURRICULUM[effectiveFilter];
+      const sys = getLocalizedSystemObj(effectiveFilter);
       if (!sys) return;
       targetSystems = [sys];
       if (sidebarTitle) sidebarTitle.innerText = sys.name;
       if (sidebarDot) sidebarDot.style.backgroundColor = sys.accent;
 
       if (subFilterContainer) {
-        let html = `<button type="button" onclick="filterBySubGroup('all')" class="chip-btn ${currentSubFilter === "all" ? "is-active" : ""}">الكل</button>`;
+        let html = `<button type="button" onclick="filterBySubGroup('all')" class="chip-btn ${currentSubFilter === "all" ? "is-active" : ""}">${tAtlas("sidebar.allChip", null, "الكل")}</button>`;
         sys.sections.forEach((sec) => {
           const shortTitle = sec.name.split("(")[0].trim();
           const activeCls = currentSubFilter === sec.key ? "is-active" : "";
@@ -1379,6 +1505,7 @@
           if (!q) return true;
           return (
             item.name.toLowerCase().includes(q) ||
+            (item.englishName && item.englishName.toLowerCase().includes(q)) ||
             (item.functionDesc && item.functionDesc.toLowerCase().includes(q)) ||
             (item.examNote && item.examNote.toLowerCase().includes(q))
           );
@@ -1392,14 +1519,14 @@
         const secHeader = document.createElement("button");
         secHeader.type = "button";
         secHeader.className =
-          "w-full px-3.5 py-2.5 bg-slate-900/95 border-b border-slate-800/80 flex items-center justify-between text-right hover:bg-slate-800/60 transition-colors";
+          "w-full px-3.5 py-2.5 bg-slate-900/95 border-b border-slate-800/80 flex items-center justify-between text-start hover:bg-slate-800/60 transition-colors";
         secHeader.innerHTML = `
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${sys.accent}"></span>
             <span class="font-bold text-xs text-slate-100 truncate">${sec.name}</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span class="text-[10px] font-mono text-slate-400 bg-slate-800/90 px-1.5 py-0.5 rounded tabular-nums">${filteredItems.length}</span>
+            <span class="text-[10px] font-mono text-slate-400 bg-slate-800/90 px-1.5 py-0.5 rounded tabular-nums">${fmtNum(filteredItems.length)}</span>
             <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
@@ -1424,7 +1551,7 @@
 
           const itemBtn = document.createElement("button");
           itemBtn.type = "button";
-          itemBtn.className = "flex-1 min-w-0 py-2.5 pr-3.5 pl-1 text-right flex items-center justify-between gap-2";
+          itemBtn.className = "flex-1 min-w-0 py-2.5 ps-3.5 pe-1 text-start flex items-center justify-between gap-2";
           itemBtn.onclick = () => {
             if (item.system && activeSystem !== "integrated" && item.system !== activeSystem) {
               switchSystem(item.system);
@@ -1435,7 +1562,7 @@
             }
           };
 
-          const unitLabel = item.system === "skeletal" ? "عظمة" : item.system === "muscular" ? "عضلة" : "عصب";
+          const unitLabel = getUnitLabel(item.system);
 
           itemBtn.innerHTML = `
             <div class="flex items-start gap-2.5 min-w-0">
@@ -1452,17 +1579,22 @@
               </div>
             </div>
             <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-950/90 text-sky-300/90 border border-slate-800 shrink-0 tabular-nums">
-              ${item.count} ${unitLabel}
+              ${fmtNum(item.count)} ${unitLabel}
             </span>
           `;
 
           const favBtn = document.createElement("button");
           favBtn.type = "button";
-          favBtn.className = `bookmark-heart-btn w-7 h-7 ml-2.5 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0 ${
+          favBtn.className = `bookmark-heart-btn w-7 h-7 me-2.5 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0 ${
             bookmarked ? "is-bookmarked" : ""
           }`;
-          favBtn.setAttribute("data-tip", bookmarked ? "إزالة من المفضلة" : "حفظ في المفضلة");
-          favBtn.setAttribute("aria-label", bookmarked ? `إزالة ${item.name} من المفضلة` : `حفظ ${item.name} في المفضلة`);
+          favBtn.setAttribute("data-tip", bookmarked ? tAtlas("sidebar.removeFavTip", null, "إزالة من المفضلة") : tAtlas("sidebar.saveFavTip", null, "حفظ في المفضلة"));
+          favBtn.setAttribute(
+            "aria-label",
+            bookmarked
+              ? tAtlas("sidebar.removeFavAria", { name: item.name }, `إزالة ${item.name} من المفضلة`)
+              : tAtlas("sidebar.saveFavAria", { name: item.name }, `حفظ ${item.name} في المفضلة`)
+          );
           favBtn.setAttribute("aria-pressed", bookmarked ? "true" : "false");
           favBtn.innerHTML = createHeartSvgMarkup(bookmarked, "w-3.5 h-3.5");
           favBtn.onclick = (e) => {
@@ -1478,7 +1610,9 @@
         secHeader.onclick = () => {
           const isHidden = itemsList.classList.toggle("hidden");
           const icon = secHeader.querySelector("svg");
-          if (icon) icon.style.transform = isHidden ? "rotate(90deg)" : "rotate(0deg)";
+          if (icon) {
+            icon.style.transform = isHidden ? (getLang() === "ar" ? "rotate(90deg)" : "rotate(-90deg)") : "rotate(0deg)";
+          }
         };
 
         sectionCard.appendChild(secHeader);
@@ -1488,15 +1622,15 @@
     });
 
     if (countLabel) {
-      countLabel.innerText = `${totalMatches} عنصر تشريحي`;
+      countLabel.innerText = tAtlas("sidebar.countItemAnatomy", { count: fmtNum(totalMatches) }, `${totalMatches} عنصر تشريحي`);
     }
 
     if (totalMatches === 0) {
       treeContainer.innerHTML = `
         <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
-          <p class="text-xs font-bold text-slate-300">لا توجد عناصر مطابقة لعبارة البحث</p>
-          <p class="text-[11px] text-slate-500">جرّب البحث باسم العظمة أو العضلة أو العصب (مثل: الفخذ، الأطلس، الحائر، الوركي).</p>
-          <button type="button" onclick="clearCurriculumSearch()" class="mt-2 px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/40">إظهار جميع العناصر</button>
+          <p class="text-xs font-bold text-slate-300">${tAtlas("sidebar.searchNoMatch", null, "لا توجد عناصر مطابقة لعبارة البحث")}</p>
+          <p class="text-[11px] text-slate-500">${tAtlas("sidebar.searchNoMatchHint", null, "جرّب البحث باسم العظمة أو العضلة أو العصب.")}</p>
+          <button type="button" onclick="clearCurriculumSearch()" class="mt-2 px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/40">${tAtlas("sidebar.showAllItemsBtn", null, "إظهار جميع العناصر")}</button>
         </div>
       `;
     }
@@ -1583,33 +1717,40 @@
     currentHighlightedMeshes = [];
   }
 
-  function selectItem(item, sectionName, systemName, focusCamera) {
+  function selectItem(item, sectionName, systemName, focusCamera, preserveTab) {
     if (!item) return;
 
     const targetSys = item.system || (activeSystem === "integrated" ? "skeletal" : activeSystem);
     ensureSystemLoaded(targetSys, () => {
-      const resolvedSystemName =
-        systemName ||
-        (item.system === "muscular"
-          ? "الجهاز العضلي"
-          : item.system === "nervous"
-          ? "الجهاز العصبي"
-          : "الجهاز الهيكلي");
-      const resolvedSectionName = sectionName || "القسم المنهجي";
+      const resolvedSystemName = systemName || getSystemLabel(item.system || "skeletal");
+      const resolvedSectionName = sectionName || tAtlas("card.defaultSection", null, "القسم المنهجي");
 
       currentSelectedItem = item;
       currentSelectedMeta = {
         sectionName: resolvedSectionName,
         systemName: resolvedSystemName
       };
-      isIsolatedMode = false;
 
       const isolateBtnText = document.getElementById("isolate-btn-text");
-      if (isolateBtnText) isolateBtnText.innerText = "عزل العنصر";
+      const isolateBtn = document.getElementById("btn-card-isolate");
 
-      resetAllMaterials();
+      if (!preserveTab) {
+        isIsolatedMode = false;
+        if (isolateBtnText) isolateBtnText.innerText = tAtlas("card.isolateItem", null, "عزل العنصر");
+        if (isolateBtn) isolateBtn.classList.remove("is-active");
+      } else {
+        if (isolateBtnText) {
+          isolateBtnText.innerText = isIsolatedMode
+            ? tAtlas("card.unisolateItem", null, "إلغاء العزل")
+            : tAtlas("card.isolateItem", null, "عزل العنصر");
+        }
+      }
 
-      const targetMeshes = getItemMeshes(item);
+      if (!preserveTab) {
+        resetAllMaterials();
+      }
+
+      const targetMeshes = preserveTab && currentHighlightedMeshes.length ? currentHighlightedMeshes : getItemMeshes(item);
       currentHighlightedMeshes = targetMeshes;
 
       const allActiveMeshes =
@@ -1617,7 +1758,7 @@
           ? [...allMeshesBySystem.skeletal, ...allMeshesBySystem.muscular, ...allMeshesBySystem.nervous]
           : allMeshesBySystem[activeSystem] || [];
 
-      if (targetMeshes.length > 0) {
+      if (targetMeshes.length > 0 && !preserveTab) {
         dimmedMaterial.wireframe = isMainWireframe;
         highlightMaterial.wireframe = isMainWireframe;
 
@@ -1667,13 +1808,13 @@
       if (cardSysBadge) cardSysBadge.innerText = resolvedSystemName;
       if (cardGroupName) cardGroupName.innerText = resolvedSectionName;
       if (cardCountBadge) {
-        const unit = item.system === "muscular" ? "عضلة" : item.system === "nervous" ? "عصب" : "عظمة";
-        cardCountBadge.innerText = `${item.count || 1} ${unit}`;
+        const unit = getUnitLabel(item.system);
+        cardCountBadge.innerText = `${fmtNum(item.count || 1)} ${unit}`;
       }
-      if (cardItemClass) cardItemClass.innerText = item.classification || item.muscleType || "عنصر تشريحي";
+      if (cardItemClass) cardItemClass.innerText = item.classification || item.muscleType || tAtlas("card.defaultClass", null, "عنصر تشريحي");
       if (cardItemLoc) cardItemLoc.innerText = item.location || resolvedSectionName;
       if (cardFunction) {
-        cardFunction.innerText = item.functionDesc || "الوظيفة الحيوية والتكامل التشريحي وفق منهج الأحياء.";
+        cardFunction.innerText = item.functionDesc || tAtlas("card.defaultFunction", null, "الوظيفة الحيوية والتكامل التشريحي وفق منهج الأحياء.");
       }
       if (cardItemRole) {
         cardItemRole.innerText = item.role || item.actions || "";
@@ -1683,23 +1824,46 @@
       }
 
       if (cardLandmarksText) {
-        cardLandmarksText.innerText = item.landmarks || item.structure || "معالم تشريحية دقيقة وفق أطلس التشريح البشري المعتمد.";
+        cardLandmarksText.innerText = item.landmarks || item.structure || tAtlas("card.defaultLandmarks", null, "معالم تشريحية دقيقة وفق أطلس التشريح البشري المعتمد.");
       }
       if (cardRelationsLabel && cardRelationsText) {
         if (item.system === "muscular") {
-          cardRelationsLabel.innerText = "المنشأ، الارتكاز، التعصيب والمفاصل:";
-          cardRelationsText.innerText = `المنشأ: ${item.origin || "-"} | الارتكاز: ${item.insertion || "-"} | العصب: ${item.innervation || "-"} | المفاصل: ${item.jointsCrossed || "-"}`;
+          cardRelationsLabel.innerText = tAtlas("card.relMuscularLabel", null, "المنشأ، الارتكاز، التعصيب والمفاصل:");
+          cardRelationsText.innerText = tAtlas(
+            "card.relMuscularTemplate",
+            {
+              origin: item.origin || "-",
+              insertion: item.insertion || "-",
+              innervation: item.innervation || "-",
+              joints: item.jointsCrossed || "-"
+            },
+            `المنشأ: ${item.origin || "-"} | الارتكاز: ${item.insertion || "-"} | العصب: ${item.innervation || "-"} | المفاصل: ${item.jointsCrossed || "-"}`
+          );
         } else if (item.system === "nervous") {
-          cardRelationsLabel.innerText = "المسارات والتفرعات والجهاز الذاتي:";
-          cardRelationsText.innerText = `${item.cranialSpinalDetails || "-"} | التأثير الذاتي: ${item.autonomicRelations || "-"}`;
+          cardRelationsLabel.innerText = tAtlas("card.relNervousLabel", null, "المسارات والتفرعات والجهاز الذاتي:");
+          cardRelationsText.innerText = tAtlas(
+            "card.relNervousTemplate",
+            {
+              details: item.cranialSpinalDetails || "-",
+              autonomic: item.autonomicRelations || "-"
+            },
+            `${item.cranialSpinalDetails || "-"} | التأثير الذاتي: ${item.autonomicRelations || "-"}`
+          );
         } else {
-          cardRelationsLabel.innerText = "المفاصل والعظام المرتبطة والعضلات:";
-          cardRelationsText.innerText = `${item.articulations || "-"} | العضلات المرتبطة: ${item.muscleAttachments || "-"}`;
+          cardRelationsLabel.innerText = tAtlas("card.relSkeletalLabel", null, "المفاصل والعظام المرتبطة والعضلات:");
+          cardRelationsText.innerText = tAtlas(
+            "card.relSkeletalTemplate",
+            {
+              articulations: item.articulations || "-",
+              muscles: item.muscleAttachments || "-"
+            },
+            `${item.articulations || "-"} | العضلات المرتبطة: ${item.muscleAttachments || "-"}`
+          );
         }
       }
 
       if (cardExamNote) {
-        cardExamNote.innerText = item.examNote || "راجع تفاصيل الاتصال والتمفصل وتنسيق السيالات العصبية في المنهج.";
+        cardExamNote.innerText = item.examNote || tAtlas("card.defaultExamNote", null, "راجع تفاصيل الاتصال والتمفصل وتنسيق السيالات العصبية في المنهج.");
       }
       if (cardCurriculumImportance) {
         cardCurriculumImportance.innerText = item.curriculumImportance || "";
@@ -1713,29 +1877,35 @@
         extractBtn.classList.toggle("hidden", !isSkeletalItem);
       }
 
-      setCardTab('overview');
+      setCardTab(preserveTab ? activeCardTab : "overview");
 
       updateCardBookmarkButtonUI(false);
 
       if (itemInfoCard) {
         itemInfoCard.classList.remove("hidden");
-        setMobileCardMinimized(false);
+        if (!preserveTab) setMobileCardMinimized(false);
       }
 
-      setInteractionStatus(`محدد حالياً: ${item.name}`, "active");
+      setInteractionStatus(
+        isIsolatedMode && preserveTab
+          ? tAtlas("status.isolatedItem", { name: item.name }, `وضع العزل التشريحي النشط: ${item.name}`)
+          : tAtlas("status.selectedItem", { name: item.name }, `محدد حالياً: ${item.name}`),
+        "active"
+      );
 
       // تمييز العنصر في الفهرس
       document.querySelectorAll(".index-item-card").forEach((el) => el.classList.remove("is-selected"));
       const activeTreeEl = document.getElementById(`tree-item-${item.id}`);
       if (activeTreeEl) {
         activeTreeEl.classList.add("is-selected");
-        activeTreeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (!preserveTab) activeTreeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     });
   }
   window.selectItem = selectItem;
 
   function setCardTab(tabName) {
+    activeCardTab = tabName;
     const tabs = ["overview", "landmarks", "exam"];
     tabs.forEach((t) => {
       const btn = document.getElementById(`tab-btn-${t}`);
@@ -1771,7 +1941,7 @@
     if (itemInfoCard) itemInfoCard.classList.add("hidden");
 
     const isolateBtnText = document.getElementById("isolate-btn-text");
-    if (isolateBtnText) isolateBtnText.innerText = "عزل العنصر";
+    if (isolateBtnText) isolateBtnText.innerText = tAtlas("card.isolateItem", null, "عزل العنصر");
 
     hideSelectionParticles();
 
@@ -1797,7 +1967,7 @@
         onUpdate: () => controls.update()
       });
       highlightActiveCameraBtn("front");
-      setInteractionStatus("وضع الاستكشاف الحر • المجسم في الوضع القياسي", "ready");
+      setInteractionStatus(tAtlas("status.freeExploreDefault", null, "وضع الاستكشاف الحر • المجسم في الوضع القياسي"), "ready");
     }
 
     document.querySelectorAll(".index-item-card").forEach((el) => el.classList.remove("is-selected"));
@@ -1814,7 +1984,7 @@
     updateCardBookmarkButtonUI(false);
     hideSelectionParticles();
     document.querySelectorAll(".index-item-card").forEach((el) => el.classList.remove("is-selected"));
-    setInteractionStatus("وضع الاستكشاف الحر • اسحب للتدوير أو انقر على أي عنصر", "ready");
+    setInteractionStatus(tAtlas("status.freeExploreHint", null, "وضع الاستكشاف الحر • اسحب للتدوير أو انقر على أي عنصر"), "ready");
   }
   window.closeInfoCard = closeInfoCard;
 
@@ -1840,7 +2010,7 @@
     currentHighlightedMeshes.forEach((m) => box.expandByObject(m));
 
     if (isIsolatedMode) {
-      if (isolateBtnText) isolateBtnText.innerText = "إلغاء العزل";
+      if (isolateBtnText) isolateBtnText.innerText = tAtlas("card.unisolateItem", null, "إلغاء العزل");
       if (isolateBtn) isolateBtn.classList.add("is-active");
       allActiveMeshes.forEach((mesh) => {
         mesh.visible = currentHighlightedMeshes.includes(mesh);
@@ -1852,9 +2022,12 @@
         true
       );
       focusOnMeshes(currentHighlightedMeshes);
-      setInteractionStatus(`وضع العزل التشريحي النشط: ${currentSelectedItem.name}`, "active");
+      setInteractionStatus(
+        tAtlas("status.isolatedItem", { name: currentSelectedItem.name }, `وضع العزل التشريحي النشط: ${currentSelectedItem.name}`),
+        "active"
+      );
     } else {
-      if (isolateBtnText) isolateBtnText.innerText = "عزل العنصر";
+      if (isolateBtnText) isolateBtnText.innerText = tAtlas("card.isolateItem", null, "عزل العنصر");
       if (isolateBtn) isolateBtn.classList.remove("is-active");
       allActiveMeshes.forEach((mesh) => {
         mesh.visible = true;
@@ -1866,7 +2039,10 @@
         currentSelectedItem.system || activeSystem,
         false
       );
-      setInteractionStatus(`محدد حالياً: ${currentSelectedItem.name}`, "active");
+      setInteractionStatus(
+        tAtlas("status.selectedItem", { name: currentSelectedItem.name }, `محدد حالياً: ${currentSelectedItem.name}`),
+        "active"
+      );
     }
   }
   window.toggleIsolateMode = toggleIsolateMode;
@@ -1952,22 +2128,20 @@
 
     // 2. مطابقة احتياطية على منهج الأحياء الأساسي
     const normMesh = mesh.userData.normName || normalizeMeshLookupKey(mesh.name || "");
-    const systems =
-      activeSystem === "integrated"
-        ? [ACADEMIC_CURRICULUM.skeletal, ACADEMIC_CURRICULUM.muscular, ACADEMIC_CURRICULUM.nervous]
-        : [ACADEMIC_CURRICULUM[activeSystem]];
+    const sysKeys = activeSystem === "integrated" ? ["skeletal", "muscular", "nervous"] : [activeSystem];
 
     let bestMatch = null;
     let highestScore = 0;
 
-    for (const sys of systems) {
-      if (!sys) continue;
+    for (const sk of sysKeys) {
+      const sys = getLocalizedSystemObj(sk);
+      if (!sys || !sys.sections) continue;
       for (const sec of sys.sections) {
         for (const item of sec.items) {
           if (item.exactNames) {
             for (const ex of item.exactNames) {
               if (normalizeMeshLookupKey(ex) === normMesh) {
-                return { item, section: sec, system: sys };
+                return { item: Object.assign({}, item, { _meshRef: mesh }), section: sec, system: sys };
               }
             }
           }
@@ -1979,7 +2153,7 @@
               else if (normMesh.startsWith(nk) || normMesh.endsWith(nk)) score += 20;
               if (score > highestScore) {
                 highestScore = score;
-                bestMatch = { item, section: sec, system: sys };
+                bestMatch = { item: Object.assign({}, item, { _meshRef: mesh }), section: sec, system: sys };
               }
             }
           }
@@ -2115,24 +2289,26 @@
     switch (angle) {
       case "front":
         targetPos = new THREE.Vector3(target.x, target.y + 0.05, target.z + dist);
-        statusLabel = "زاوية العرض الأمامي (Anterior View)";
+        statusLabel = tAtlas("status.camFront", null, "زاوية العرض الأمامي (Anterior View)");
         break;
       case "back":
         targetPos = new THREE.Vector3(target.x, target.y + 0.05, target.z - dist);
-        statusLabel = "زاوية العرض الخلفي (Posterior View)";
+        statusLabel = tAtlas("status.camBack", null, "زاوية العرض الخلفي (Posterior View)");
         break;
       case "side":
         sideToggleRight = !sideToggleRight;
         targetPos = new THREE.Vector3(target.x + (sideToggleRight ? dist : -dist), target.y + 0.05, target.z);
-        statusLabel = sideToggleRight ? "زاوية العرض الجانبي الأيمن (Lateral R)" : "زاوية العرض الجانبي الأيسر (Lateral L)";
+        statusLabel = sideToggleRight
+          ? tAtlas("status.camSideR", null, "زاوية العرض الجانبي الأيمن (Lateral R)")
+          : tAtlas("status.camSideL", null, "زاوية العرض الجانبي الأيسر (Lateral L)");
         break;
       case "top":
         targetPos = new THREE.Vector3(target.x, target.y + dist, target.z + 0.08);
-        statusLabel = "زاوية العرض العلوي (Superior View)";
+        statusLabel = tAtlas("status.camTop", null, "زاوية العرض العلوي (Superior View)");
         break;
       default:
         targetPos = DEFAULT_CAM_POS.clone();
-        statusLabel = "الزاوية القياسية";
+        statusLabel = tAtlas("status.camDefault", null, "الزاوية القياسية");
     }
 
     highlightActiveCameraBtn(angle);
@@ -2172,7 +2348,9 @@
     const btn = document.getElementById("btn-autorotate");
     if (btn) btn.classList.toggle("is-active", isAutoRotating);
     setInteractionStatus(
-      isAutoRotating ? "الدوران التلقائي 360° مفعل" : "تم إيقاف الدوران التلقائي",
+      isAutoRotating
+        ? tAtlas("status.autoRotateOn", null, "الدوران التلقائي 360° مفعل")
+        : tAtlas("status.autoRotateOff", null, "تم إيقاف الدوران التلقائي"),
       isAutoRotating ? "active" : "ready"
     );
   }
@@ -2194,7 +2372,9 @@
     });
 
     setInteractionStatus(
-      isMainWireframe ? "وضع الهيكل الشبكي الهندسي (Wireframe) مفعل" : "وضع الإظهار التشريحي الواقعي مفعل",
+      isMainWireframe
+        ? tAtlas("status.wireframeOn", null, "وضع الهيكل الشبكي الهندسي (Wireframe) مفعل")
+        : tAtlas("status.wireframeOff", null, "وضع الإظهار التشريحي الواقعي مفعل"),
       isMainWireframe ? "active" : "ready"
     );
   }
@@ -2230,9 +2410,11 @@
   let userAnswers = [];
 
   function openQuizModal() {
+    const questions = getLocalizedQuizQuestions();
     currentQuestionIdx = 0;
     quizScore = 0;
-    userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+    userAnswers = new Array(questions.length).fill(null);
+    isQuizShowingSummary = false;
 
     const modal = document.getElementById("quiz-modal");
     const bodyView = document.getElementById("quiz-question-view");
@@ -2255,7 +2437,8 @@
     const dotsEl = document.getElementById("quiz-step-dots");
     if (!dotsEl) return;
     dotsEl.innerHTML = "";
-    QUIZ_QUESTIONS.forEach((q, idx) => {
+    const questions = getLocalizedQuizQuestions();
+    questions.forEach((q, idx) => {
       const ans = userAnswers[idx];
       const dot = document.createElement("button");
       dot.type = "button";
@@ -2266,15 +2449,17 @@
       else if (ans === q.correctIndex) cls += "w-2.5 bg-emerald-400 ";
       else cls += "w-2.5 bg-rose-400 ";
       dot.className = cls;
-      dot.setAttribute("aria-label", `السؤال ${idx + 1}`);
+      dot.setAttribute("aria-label", tAtlas("quiz.questionAria", { n: fmtNum(idx + 1) }, `السؤال ${idx + 1}`));
       dotsEl.appendChild(dot);
     });
   }
 
   function loadQuizQuestion(idx) {
-    if (!QUIZ_QUESTIONS.length) return;
+    const questions = getLocalizedQuizQuestions();
+    if (!questions.length) return;
+    isQuizShowingSummary = false;
     currentQuestionIdx = idx;
-    const q = QUIZ_QUESTIONS[idx];
+    const q = questions[idx];
     const savedAns = userAnswers[idx];
 
     const numEl = document.getElementById("quiz-question-num");
@@ -2285,14 +2470,23 @@
     const prevBtn = document.getElementById("btn-quiz-prev");
     const nextBtn = document.getElementById("btn-quiz-next");
 
-    if (numEl) numEl.innerText = `السؤال ${idx + 1} من ${QUIZ_QUESTIONS.length}`;
+    if (numEl) {
+      numEl.innerText = tAtlas(
+        "quiz.questionNum",
+        { current: fmtNum(idx + 1), total: fmtNum(questions.length) },
+        `السؤال ${idx + 1} من ${questions.length}`
+      );
+    }
     if (topicEl) topicEl.innerText = q.topic;
     if (textEl) textEl.innerText = q.question;
-    if (scoreEl) scoreEl.innerText = `${quizScore} / ${QUIZ_QUESTIONS.length}`;
-    if (progressEl) progressEl.style.width = `${Math.round(((idx + 1) / QUIZ_QUESTIONS.length) * 100)}%`;
+    if (scoreEl) scoreEl.innerText = `${fmtNum(quizScore)} / ${fmtNum(questions.length)}`;
+    if (progressEl) progressEl.style.width = `${Math.round(((idx + 1) / questions.length) * 100)}%`;
     if (prevBtn) prevBtn.disabled = idx === 0;
     if (nextBtn) {
-      nextBtn.innerText = idx === QUIZ_QUESTIONS.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي ←";
+      nextBtn.innerText =
+        idx === questions.length - 1
+          ? tAtlas("quiz.finishBtn", null, "عرض النتيجة النهائية")
+          : tAtlas("quiz.nextBtn", null, "السؤال التالي ←");
     }
 
     renderQuizStepDots();
@@ -2302,12 +2496,14 @@
     if (!optsContainer) return;
     optsContainer.innerHTML = "";
 
-    const letters = ["أ", "ب", "ج", "د"];
+    const locLetters = tAtlas("quiz.letters", null, ["أ", "ب", "ج", "د"]);
+    const letters = Array.isArray(locLetters) ? locLetters : ["أ", "ب", "ج", "د"];
+
     q.options.forEach((opt, optIdx) => {
       const optBtn = document.createElement("button");
       optBtn.type = "button";
       optBtn.className =
-        "w-full p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-right hover:border-sky-400/60 hover:bg-slate-800/80 transition-all text-slate-100 flex items-center justify-between gap-3";
+        "w-full p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-start hover:border-sky-400/60 hover:bg-slate-800/80 transition-all text-slate-100 flex items-center justify-between gap-3";
       optBtn.innerHTML = `
         <div class="flex items-center gap-3">
           <span class="w-7 h-7 rounded-lg bg-slate-950 border border-slate-700 text-sky-300 font-bold text-xs flex items-center justify-center shrink-0">${letters[optIdx] || optIdx + 1}</span>
@@ -2327,7 +2523,9 @@
   }
 
   function applyQuizAnswerStyles(selectedIdx, animateEffect) {
-    const q = QUIZ_QUESTIONS[currentQuestionIdx];
+    const questions = getLocalizedQuizQuestions();
+    const q = questions[currentQuestionIdx];
+    if (!q) return;
     const isCorrect = selectedIdx === q.correctIndex;
     const optsContainer = document.getElementById("quiz-options");
     const feedback = document.getElementById("quiz-feedback");
@@ -2337,15 +2535,15 @@
         const iconSpan = btn.querySelector(".quiz-state-icon");
         if (i === q.correctIndex) {
           btn.className =
-            "w-full p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-400/80 text-emerald-100 text-right font-bold flex items-center justify-between gap-3 shadow-[0_0_20px_rgba(16,185,129,0.15)]";
-          if (iconSpan) iconSpan.innerText = "✓ صحيحة";
+            "w-full p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-400/80 text-emerald-100 text-start font-bold flex items-center justify-between gap-3 shadow-[0_0_20px_rgba(16,185,129,0.15)]";
+          if (iconSpan) iconSpan.innerText = tAtlas("quiz.correctBadge", null, "✓ صحيحة");
         } else if (i === selectedIdx && !isCorrect) {
           btn.className =
-            "w-full p-3.5 rounded-xl bg-rose-950/60 border border-rose-400/80 text-rose-100 text-right font-bold flex items-center justify-between gap-3";
-          if (iconSpan) iconSpan.innerText = "✕ خاطئة";
+            "w-full p-3.5 rounded-xl bg-rose-950/60 border border-rose-400/80 text-rose-100 text-start font-bold flex items-center justify-between gap-3";
+          if (iconSpan) iconSpan.innerText = tAtlas("quiz.wrongBadge", null, "✕ خاطئة");
         } else {
           btn.className =
-            "w-full p-3.5 rounded-xl bg-slate-950/40 border border-slate-800/40 text-slate-500 text-right flex items-center justify-between gap-3 opacity-70";
+            "w-full p-3.5 rounded-xl bg-slate-950/40 border border-slate-800/40 text-slate-500 text-start flex items-center justify-between gap-3 opacity-70";
           if (iconSpan) iconSpan.innerText = "";
         }
       });
@@ -2359,7 +2557,11 @@
       }`;
       feedback.innerHTML = `
         <div class="font-bold mb-1 flex items-center gap-2">
-          <span>${isCorrect ? "✓ إجابة علمية صحيحة وممتازة!" : "✕ إجابة غير دقيقة — راجع التفسير العلمي:"}</span>
+          <span>${
+            isCorrect
+              ? tAtlas("quiz.feedbackCorrect", null, "✓ إجابة علمية صحيحة وممتازة!")
+              : tAtlas("quiz.feedbackWrong", null, "✕ إجابة غير دقيقة — راجع التفسير العلمي:")
+          }</span>
         </div>
         <p class="text-slate-200/95 leading-relaxed">${q.explanation}</p>
       `;
@@ -2374,13 +2576,14 @@
     if (userAnswers[currentQuestionIdx] !== null) return;
     userAnswers[currentQuestionIdx] = selectedIdx;
 
-    const q = QUIZ_QUESTIONS[currentQuestionIdx];
-    if (selectedIdx === q.correctIndex) {
+    const questions = getLocalizedQuizQuestions();
+    const q = questions[currentQuestionIdx];
+    if (q && selectedIdx === q.correctIndex) {
       quizScore++;
     }
 
     const scoreEl = document.getElementById("quiz-score");
-    if (scoreEl) scoreEl.innerText = `${quizScore} / ${QUIZ_QUESTIONS.length}`;
+    if (scoreEl) scoreEl.innerText = `${fmtNum(quizScore)} / ${fmtNum(questions.length)}`;
 
     applyQuizAnswerStyles(selectedIdx, true);
     renderQuizStepDots();
@@ -2395,7 +2598,8 @@
   window.prevQuizQuestion = prevQuizQuestion;
 
   function nextQuizQuestion() {
-    if (currentQuestionIdx < QUIZ_QUESTIONS.length - 1) {
+    const questions = getLocalizedQuizQuestions();
+    if (currentQuestionIdx < questions.length - 1) {
       loadQuizQuestion(currentQuestionIdx + 1);
     } else {
       showQuizSummary();
@@ -2404,6 +2608,8 @@
   window.nextQuizQuestion = nextQuizQuestion;
 
   function showQuizSummary() {
+    isQuizShowingSummary = true;
+    const questions = getLocalizedQuizQuestions();
     const bodyView = document.getElementById("quiz-question-view");
     const summaryView = document.getElementById("quiz-summary-view");
     const finalScoreEl = document.getElementById("quiz-final-score");
@@ -2412,15 +2618,15 @@
     if (bodyView) bodyView.classList.add("hidden");
     if (summaryView) summaryView.classList.remove("hidden");
 
-    const pct = Math.round((quizScore / (QUIZ_QUESTIONS.length || 1)) * 100);
-    if (finalScoreEl) finalScoreEl.innerText = `${quizScore} / ${QUIZ_QUESTIONS.length} (${pct}%)`;
+    const pct = Math.round((quizScore / (questions.length || 1)) * 100);
+    if (finalScoreEl) finalScoreEl.innerText = `${fmtNum(quizScore)} / ${fmtNum(questions.length)} (${fmtNum(pct)}%)`;
     if (finalMsgEl) {
       finalMsgEl.innerText =
         pct >= 80
-          ? "مستوى متميز! إتقان رائع لتفاصيل الدعامة والحركة والتنسيق العصبي."
+          ? tAtlas("quiz.msgHigh", null, "مستوى متميز! إتقان رائع لتفاصيل الدعامة والحركة والتنسيق العصبي.")
           : pct >= 60
-          ? "مستوى جيد جداً! راجع التلميحات الامتحانية في البطاقات التشريحية للوصول للدرجة النهائية."
-          : "فرصة رائعة للمراجعة! استكشف المجسمات ثلاثية الأبعاد والتلميحات الامتحانية ثم أعد الاختبار.";
+          ? tAtlas("quiz.msgMid", null, "مستوى جيد جداً! راجع التلميحات الامتحانية في البطاقات التشريحية للوصول للدرجة النهائية.")
+          : tAtlas("quiz.msgLow", null, "فرصة رائعة للمراجعة! استكشف المجسمات ثلاثية الأبعاد والتلميحات الامتحانية ثم أعد الاختبار.");
     }
   }
 
@@ -2441,35 +2647,48 @@
   window.closeSystemsEncyclopedia = closeSystemsEncyclopedia;
 
   function showEncyclopediaSystem(sysKey) {
-    activeEncyclopediaSys = sysKey;
+    const normKey =
+      window.i18n && typeof window.i18n.normalizeEncyclopediaKey === "function"
+        ? window.i18n.normalizeEncyclopediaKey(sysKey)
+        : sysKey === "lymphatic"
+        ? "lymphatic_immune"
+        : sysKey;
+
+    activeEncyclopediaSys = normKey;
     document.querySelectorAll(".encyclopedia-sys-tab").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.getAttribute("data-encyclopedia-sys") === sysKey);
+      const btnKey = btn.getAttribute("data-encyclopedia-sys");
+      btn.classList.toggle("is-active", btnKey === normKey || btnKey === sysKey);
     });
 
     const content = document.getElementById("systems-encyclopedia-content");
     if (!content) return;
 
-    const sysData = window.SYSTEMS_ENCYCLOPEDIA && window.SYSTEMS_ENCYCLOPEDIA[sysKey];
+    const rawSysData = window.SYSTEMS_ENCYCLOPEDIA && window.SYSTEMS_ENCYCLOPEDIA[normKey];
+    const sysData =
+      rawSysData && window.i18n && typeof window.i18n.getEncyclopediaSystem === "function"
+        ? window.i18n.getEncyclopediaSystem(normKey, rawSysData)
+        : rawSysData;
+
     if (!sysData) {
-      content.innerHTML = `<div class="p-4 text-center text-slate-400">لا تتوفر بيانات لهذا الجهاز حالياً.</div>`;
+      content.innerHTML = `<div class="p-4 text-center text-slate-400">${tAtlas("encyclopedia.noData", null, "لا تتوفر بيانات لهذا الجهاز حالياً.")}</div>`;
       return;
     }
 
     let html = `<div class="space-y-4">`;
     html += `
-      <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-center justify-between text-right shadow-lg ring-1 ring-white/5">
+      <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-center justify-between text-start shadow-lg ring-1 ring-white/5">
         <div>
           <h4 class="text-sm sm:text-base font-extrabold text-white">${sysData.name}</h4>
-          <p class="text-[11px] text-slate-300">يحتوي هذا القسم على دراسة ${sysData.organs.length} أعضاء وتراكيب حيوية رئيسية</p>
+          <p class="text-[11px] text-slate-300">${tAtlas("encyclopedia.sectionSummary", { count: fmtNum(sysData.organs.length) }, `يحتوي هذا القسم على دراسة ${sysData.organs.length} أعضاء وتراكيب حيوية رئيسية`)}</p>
         </div>
-        <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold" style="background: ${sysData.accent}20; color: ${sysData.accent}; border: 1px solid ${sysData.accent}40">${sysData.organs.length} أعضاء</span>
+        <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold shrink-0" style="background: ${sysData.accent}20; color: ${sysData.accent}; border: 1px solid ${sysData.accent}40">${tAtlas("encyclopedia.organsBadge", { count: fmtNum(sysData.organs.length) }, `${sysData.organs.length} أعضاء`)}</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
     `;
 
     sysData.organs.forEach((organ) => {
       html += `
-        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-emerald-500/40 transition-all space-y-2.5 shadow-md flex flex-col justify-between">
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-emerald-500/40 transition-all space-y-2.5 shadow-md flex flex-col justify-between text-start">
           <div class="space-y-2">
             <div class="flex items-start justify-between gap-2 border-b border-slate-800/80 pb-2">
               <div>
@@ -2479,16 +2698,16 @@
             </div>
 
             <div class="text-[11px] space-y-1.5 text-slate-300">
-              <div><span class="font-bold text-slate-400">الموقع: </span>${organ.location}</div>
-              <div><span class="font-bold text-slate-400">التصنيف: </span>${organ.classification}</div>
-              <div><span class="font-bold text-sky-300">التركيب والمعالم: </span>${organ.structure} ${organ.landmarks ? "• " + organ.landmarks : ""}</div>
-              <div><span class="font-bold text-emerald-300">الوظائف الحيوية: </span>${organ.primaryFunction} ${organ.secondaryFunction ? organ.secondaryFunction : ""}</div>
-              <div><span class="font-bold text-indigo-300">العلاقات والاتصالات: </span>${organ.relations}</div>
+              <div><span class="font-bold text-slate-400">${tAtlas("encyclopedia.labelLocation", null, "الموقع: ")}</span>${organ.location}</div>
+              <div><span class="font-bold text-slate-400">${tAtlas("encyclopedia.labelClassification", null, "التصنيف: ")}</span>${organ.classification}</div>
+              <div><span class="font-bold text-sky-300">${tAtlas("encyclopedia.labelStructure", null, "التركيب والمعالم: ")}</span>${organ.structure} ${organ.landmarks ? "• " + organ.landmarks : ""}</div>
+              <div><span class="font-bold text-emerald-300">${tAtlas("encyclopedia.labelFunctions", null, "الوظائف الحيوية: ")}</span>${organ.primaryFunction} ${organ.secondaryFunction ? organ.secondaryFunction : ""}</div>
+              <div><span class="font-bold text-indigo-300">${tAtlas("encyclopedia.labelRelations", null, "العلاقات والاتصالات: ")}</span>${organ.relations}</div>
             </div>
           </div>
 
           <div class="p-2.5 rounded-xl bg-amber-950/25 border border-amber-500/30 text-[11px] text-amber-100">
-            <span class="font-bold text-amber-300 block mb-0.5">التلميح الامتحاني (ثانوية عامة):</span>
+            <span class="font-bold text-amber-300 block mb-0.5">${tAtlas("encyclopedia.labelExamNote", null, "التلميح الامتحاني (ثانوية عامة):")}</span>
             ${organ.examNote}
           </div>
         </div>
@@ -2501,6 +2720,75 @@
   window.showEncyclopediaSystem = showEncyclopediaSystem;
 
   window.allMeshesBySystem = allMeshesBySystem;
+
+  // --- مزامنة تبديل اللغة الفوري لجميع عناصر الواجهة والبيانات ثلاثية الأبعاد ---
+  window.addEventListener("languageChanged", () => {
+    updateActiveSystemBadge();
+    updateModelStatusUI();
+    renderCurriculumSidebar(getSearchInputValue());
+
+    const loadingPctEl = document.getElementById("loading-percentage");
+    const loadingStatusEl = document.getElementById("loading-status");
+    if (loadingOverlayIsVisible()) {
+      if (modelLoadState.skeletal.status === "loaded") {
+        if (loadingStatusEl) loadingStatusEl.innerText = tAtlas("status.skeletonReady", null, "اكتمل تجهيز الهيكل العظمي التفاعلي!");
+      } else if (loadingStatusEl) {
+        loadingStatusEl.innerText = tAtlas("loading.status", null, "جاري استيراد المجسمات التشريحية الواقعية...");
+      }
+      if (loadingPctEl && modelLoadState.skeletal.status === "loaded") loadingPctEl.innerText = "100%";
+    }
+
+    const errToast = document.getElementById("model-error-toast");
+    if (errToast && !errToast.classList.contains("hidden")) {
+      const failedSys = ["skeletal", "muscular", "nervous"].find((k) => modelLoadState[k].status === "error") || activeSystem;
+      showModelErrorBanner(failedSys);
+    }
+
+    const itemInfoCard = document.getElementById("item-info-card");
+    if (itemInfoCard && !itemInfoCard.classList.contains("hidden") && currentSelectedItem) {
+      let refreshedEntry = findCurriculumEntryById(currentSelectedItem.id);
+      if (!refreshedEntry && currentSelectedItem._meshRef && window.ANATOMICAL_REGISTRY) {
+        const res = window.ANATOMICAL_REGISTRY.resolveMeshAnatomy(currentSelectedItem._meshRef, activeSystem);
+        if (res && res.item) {
+          refreshedEntry = { item: res.item, sectionName: res.sectionName, systemName: res.systemName };
+        }
+      }
+      if (!refreshedEntry && currentSelectedItem.id) {
+        const savedBm = bookmarksList.find((b) => b.id === currentSelectedItem.id);
+        if (savedBm) refreshedEntry = resolveBookmarkEntry(savedBm);
+      }
+
+      if (refreshedEntry && refreshedEntry.item) {
+        const preservedItem = Object.assign({}, refreshedEntry.item, {
+          exactMeshes: currentSelectedItem.exactMeshes || refreshedEntry.item.exactMeshes,
+          _meshRef: currentSelectedItem._meshRef || refreshedEntry.item._meshRef
+        });
+        selectItem(preservedItem, refreshedEntry.sectionName, refreshedEntry.systemName, false, true);
+      } else {
+        selectItem(currentSelectedItem, currentSelectedMeta.sectionName, currentSelectedMeta.systemName, false, true);
+      }
+    } else if (currentExplodeRatio > 0) {
+      updateExplodeUI(currentExplodeRatio);
+    } else {
+      setInteractionStatus(tAtlas("status.freeExplore", null, "وضع الاستكشاف الحر • اسحب للتدوير أو انقر على أي عنصر تشريحي"), "ready");
+    }
+
+    const quizModal = document.getElementById("quiz-modal");
+    if (quizModal && !quizModal.classList.contains("hidden")) {
+      if (isQuizShowingSummary) showQuizSummary();
+      else loadQuizQuestion(currentQuestionIdx);
+    }
+
+    const encModal = document.getElementById("systems-encyclopedia-modal");
+    if (encModal && !encModal.classList.contains("hidden")) {
+      showEncyclopediaSystem(activeEncyclopediaSys);
+    }
+  });
+
+  function loadingOverlayIsVisible() {
+    const el = document.getElementById("loading-overlay");
+    return Boolean(el && el.style.display !== "none");
+  }
 
   // --- 15. التجاوب وحلقة العرض الرئيسية (Render Loop) ---
   window.addEventListener("resize", () => {

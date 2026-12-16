@@ -1,0 +1,2412 @@
+{
+  "meta": {
+    "title": "Interactive 3D Biology Atlas | Skeletal, Muscular & Nervous Systems",
+    "description": "Interactive 3D Biology Atlas for high school biology students: explore the Human Skeletal System (206 bones), Muscular System, and Nervous System with realistic, curriculum-aligned 3D anatomical models.",
+    "ogSiteName": "Interactive 3D Biology Atlas",
+    "ogTitle": "Interactive 3D Biology Atlas | Skeletal, Muscular & Nervous Systems",
+    "ogDescription": "Comprehensive interactive 3D anatomy platform for high school biology • Ms. Nada Badawy.",
+    "ogImageAlt": "Official logo of Interactive 3D Biology Atlas",
+    "appleTitle": "3D Biology Atlas"
+  },
+  "lang": {
+    "code": "en",
+    "dir": "ltr",
+    "switchButtonLabel": "العربية 🇪🇬",
+    "switchTooltip": "Switch to Arabic"
+  },
+  "header": {
+    "title": "Interactive 3D Biology Atlas",
+    "subtitle": "High School Biology • Ms. Nada Badawy",
+    "logoTooltip": "Show Overview & Atlas Statistics",
+    "navAria": "Anatomical Systems",
+    "sysBadgeSkeletal": "Skeletal System • 206 Bones",
+    "sysBadgeMuscular": "Muscular System • 600+ Muscles",
+    "sysBadgeNervous": "Nervous System • 43 Pairs",
+    "sysBadgeIntegrated": "Integrated View • 3 Systems",
+    "skeletalShort": "Skeletal",
+    "muscularShort": "Muscular",
+    "nervousShort": "Nervous",
+    "nervousCountBadge": "43 Pairs",
+    "downloadApp": "Download App",
+    "downloadAppTip": "Install App & Use Offline",
+    "appInstalled": "App Installed",
+    "installedShort": "Installed",
+    "curriculumIndex": "Curriculum Index",
+    "curriculumIndexTip": "Open/Close Curriculum Index",
+    "fullscreen": "Fullscreen",
+    "fullscreenTip": "Toggle Fullscreen Mode"
+  },
+  "status": {
+    "initEnv": "Initializing 3D anatomical workspace...",
+    "loadingModels": "Loading models...",
+    "modelsReadyAll": "All 3D Models Ready (3/3)",
+    "modelsLoadingProgress": "Loading Models ({loaded}/3 • {avg}%)",
+    "offlineBadge": "Offline Mode",
+    "modelErrorFallback": "Failed to load one of the 3D models.",
+    "modelLoadError": "Failed to load {system} model. Check your connection and try again.",
+    "retry": "Retry",
+    "webglLost": "WebGL context paused to free memory...",
+    "webglRestored": "3D rendering engine restored",
+    "preparingModel": "Preparing {system} 3D model...",
+    "displayedSystem": "Displayed {system} successfully",
+    "preparingSkeleton": "Preparing realistic {system} 3D model...",
+    "skeletonReady": "Interactive skeletal system ready!",
+    "freeExplore": "Free Exploration Mode • Drag to rotate or click any anatomical structure",
+    "freeExploreDefault": "Free Exploration Mode • Model at default view",
+    "freeExploreHint": "Free Exploration Mode • Drag to rotate or click any structure",
+    "selectedItem": "Currently selected: {name}",
+    "isolatedItem": "Anatomical Isolation Active: {name}",
+    "bookmarked": "Saved \"{name}\" to Favorites",
+    "removedBookmark": "Removed \"{name}\" from Favorites",
+    "clearedBookmarks": "Cleared Favorites list",
+    "explodeActive": "Skeletal Exploded View Active ({pct}%) • Anatomical order preserved",
+    "explodeReset": "Skeletal system reassembled completely",
+    "autoRotateOn": "360° Auto-Rotation enabled",
+    "autoRotateOff": "Auto-Rotation disabled",
+    "wireframeOn": "Geometric Wireframe mode enabled",
+    "wireframeOff": "Realistic anatomical shading enabled",
+    "camFront": "Anterior View",
+    "camBack": "Posterior View",
+    "camSideR": "Lateral View (Right)",
+    "camSideL": "Lateral View (Left)",
+    "camTop": "Superior View",
+    "camDefault": "Standard View",
+    "modelStatusReady": "Ready 100%",
+    "modelStatusLoading": "Loading {pct}%",
+    "modelStatusRetry": "Retry",
+    "modelStatusWaiting": "Queued"
+  },
+  "hero": {
+    "ariaLabel": "Anatomical Atlas Overview",
+    "badge": "High School Biology • Ms. Nada Badawy",
+    "title": "Interactive 3D Biology Atlas",
+    "subtitle": "An interactive 3D anatomy platform with realistic medical models to explore support, movement, and neural coordination in full alignment with the biology curriculum.",
+    "closeAria": "Close Welcome Panel",
+    "closeTip": "Enter Full 3D Model Viewer",
+    "skeletalTitle": "Human Skeletal System",
+    "skeletalMeta": "80 Axial Bones • 126 Appendicular Bones",
+    "skeletalUnit": "bones",
+    "muscularTitle": "Musculoskeletal System",
+    "muscularMeta": "Head, Trunk, Limb Muscles & Tendons",
+    "muscularUnit": "muscles",
+    "nervousTitle": "Central & Peripheral Nervous System",
+    "nervousMeta": "31 Spinal Nerve Pairs • 12 Cranial Pairs",
+    "nervousUnit": "nerve pairs",
+    "encyclopediaTitle": "Vital & Internal Systems Encyclopedia",
+    "encyclopediaMeta": "Circulatory, Respiratory, Digestive, Urinary, Endocrine & Immune",
+    "encyclopediaCountUnit": "major systems",
+    "encyclopediaBadge": "Verified scientific reference & detailed notes",
+    "openEncyclopedia": "Open Encyclopedia →",
+    "explore3D": "Explore 3D →",
+    "loadingInit": "Loading...",
+    "smartInit": "Smart Preload",
+    "startInspection": "Start Interactive Anatomical Inspection",
+    "curriculumIndexBtn": "Curriculum Index"
+  },
+  "controls": {
+    "toolbarAria": "3D Model Viewer Controls",
+    "viewAngles": "View Angles",
+    "front": "Front",
+    "frontTip": "Anterior View",
+    "back": "Back",
+    "backTip": "Posterior View",
+    "side": "Side",
+    "sideTip": "Lateral View (Right / Left)",
+    "top": "Top",
+    "topTip": "Superior View",
+    "zoomInAria": "Zoom In",
+    "zoomInTip": "Zoom In Model",
+    "zoomOutAria": "Zoom Out",
+    "zoomOutTip": "Zoom Out Model",
+    "autoRotateAria": "Auto Rotate",
+    "autoRotateTip": "360° Auto-Rotation",
+    "wireframeAria": "Wireframe",
+    "wireframeTip": "Geometric Wireframe Mode",
+    "explode": "Explode",
+    "explodeAria": "Explode Skeleton",
+    "explodeTip": "Skeletal Exploded View System",
+    "resetAria": "Reset View",
+    "resetTip": "Reset Scene & Reassemble Model"
+  },
+  "layers": {
+    "title": "Integrated View Layers",
+    "countBadge": "3 Layers",
+    "skeletal": "Skeletal System",
+    "muscular": "Muscular System",
+    "nervous": "Nervous System"
+  },
+  "explode": {
+    "title": "Skeletal Exploded View Controller",
+    "closeAria": "Close Exploded View Bar",
+    "sliderAria": "Skeletal separation percentage",
+    "presetAssembled": "Assembled (0%)",
+    "presetVertebrae": "Spine Spacing",
+    "presetFull": "Full Explode"
+  },
+  "sidebar": {
+    "ariaLabel": "Curriculum Content Index",
+    "closeAria": "Close Index",
+    "filterActive": "Active",
+    "filterSkeletal": "Skeletal",
+    "filterMuscular": "Muscular",
+    "filterNervous": "Nervous",
+    "filterAll": "All",
+    "favoritesBtn": "Favorites List",
+    "favoritesBtnAria": "Show Bookmarked Anatomical Items",
+    "favoritesTitle": "Favorite Anatomical Items",
+    "allSystemsTitle": "All Anatomical Systems",
+    "allSectionsChip": "All Curriculum Sections",
+    "allChip": "All",
+    "searchPlaceholder": "Search bone, vertebra, muscle, nerve, or exam tip...",
+    "clearBtn": "Clear",
+    "countItem": "{count} items",
+    "countItemFav": "{count} saved",
+    "countItemAnatomy": "{count} structures",
+    "unitBone": "bones",
+    "unitMuscle": "muscles",
+    "unitNerve": "nerves",
+    "favEmptyTitle": "Your Favorites list is currently empty",
+    "favEmptyDesc": "Click the heart icon inside any anatomical info card or next to any item to bookmark key bones, muscles, and nerves for quick review.",
+    "exploreIndexBtn": "Explore Curriculum Index",
+    "favNoMatch": "No bookmarked items match your search or filter",
+    "showAllFavBtn": "Show All Favorites",
+    "confirmClearAll": "Confirm Clear All?",
+    "clearAll": "Clear All",
+    "searchNoMatch": "No anatomical items match your search",
+    "searchNoMatchHint": "Try searching for a bone, muscle, or nerve name (e.g., Femur, Atlas, Vagus, Sciatic).",
+    "showAllItemsBtn": "Show All Items",
+    "allChipCount": "All ({n})",
+    "skeletalChipCount": "Skeletal ({n})",
+    "muscularChipCount": "Muscular ({n})",
+    "nervousChipCount": "Nervous ({n})",
+    "saveFavTip": "Save to Favorites",
+    "removeFavTip": "Remove from Favorites",
+    "saveFavAria": "Save {name} to Favorites",
+    "removeFavAria": "Remove {name} from Favorites"
+  },
+  "card": {
+    "defaultSystem": "Skeletal System",
+    "defaultSection": "Curriculum Section",
+    "prevArrow": "←",
+    "nextArrow": "→",
+    "prevAria": "Previous",
+    "prevTip": "Previous Anatomical Item",
+    "nextAria": "Next",
+    "nextTip": "Next Anatomical Item",
+    "sheetAria": "Minimize Card",
+    "sheetTip": "Collapse / Expand Card to View Model",
+    "closeAria": "Close",
+    "closeTip": "Close Card & Clear Selection",
+    "tabOverview": "Overview & Function",
+    "tabLandmarks": "Landmarks & Structure",
+    "tabExam": "Exam Secrets",
+    "roleLabel": "Biomechanical & Structural Role: ",
+    "landmarksLabel": "Anatomical Landmarks & Components:",
+    "examHeading": "Exam Insights & High-Yield Notes",
+    "curriculumImportanceLabel": "Curriculum Importance: ",
+    "isolateItem": "Isolate Item",
+    "unisolateItem": "Unisolate",
+    "isolateTip": "Isolate this structure in the 3D scene",
+    "focusCamera": "Focus Camera",
+    "focusCameraTip": "Zoom and focus camera on structure",
+    "reGroup": "Reassemble",
+    "reGroupTip": "Reassemble complete anatomical model",
+    "defaultClass": "Anatomical Structure",
+    "defaultFunction": "Vital physiological function and anatomical integration aligned with the biology curriculum.",
+    "defaultLandmarks": "Detailed anatomical landmarks based on standard human anatomy references.",
+    "defaultExamNote": "Review articulations, attachments, and neural coordination details in this system.",
+    "relMuscularLabel": "Origin, Insertion, Innervation & Joints:",
+    "relMuscularTemplate": "Origin: {origin} | Insertion: {insertion} | Innervation: {innervation} | Joints: {joints}",
+    "relNervousLabel": "Pathways, Branches & Autonomic Relations:",
+    "relNervousTemplate": "{details} | Autonomic Role: {autonomic}",
+    "relSkeletalLabel": "Articulations, Joints & Muscle Attachments:",
+    "relSkeletalTemplate": "{articulations} | Muscle Attachments: {muscles}",
+    "bookmarkDirect": "Direct 3D Selection",
+    "saveFavAriaCard": "Save anatomical item to Favorites",
+    "removeFavAriaCard": "Remove anatomical item from Favorites"
+  },
+  "loading": {
+    "title": "Interactive 3D Biology Atlas",
+    "subtitle": "High School Biology • Ms. Nada Badawy",
+    "status": "Importing realistic 3D anatomical models..."
+  },
+  "boneStudio": {
+    "categoryVertebra": "Vertebral Column • Extracted Vertebra Study",
+    "categoryBone": "Skeletal System • Extracted Bone Study",
+    "prev": "Previous",
+    "prevTip": "Previous Bone or Vertebra",
+    "next": "Next",
+    "nextTip": "Next Bone or Vertebra",
+    "close": "Close ✕",
+    "filterAll": "All",
+    "filterVertebrae": "Vertebrae",
+    "filterBones": "Bones",
+    "optgroupVertebrae": "── Vertebral Column (33 Vertebrae) ──",
+    "optgroupBones": "── Axial & Appendicular Bones ──",
+    "rotate360": "Rotate 360°",
+    "rotate360Tip": "Continuous 360° Auto-Rotation",
+    "wireframe": "Wireframe",
+    "wireframeTip": "Show Geometric Wireframe Structure",
+    "resetCam": "Reset View",
+    "resetCamTip": "Reset Bone Orientation & Camera",
+    "selectedLandmarkHeading": "Selected Anatomical Landmark (Click glowing pins or buttons):",
+    "interactiveLandmarksHeading": "Interactive Anatomical Landmarks:",
+    "articulationHeading": "Articulation & Anatomical Connections:",
+    "examTriviaHeading": "High-Yield Exam Note:"
+  },
+  "quiz": {
+    "title": "Biology Question Bank & Challenges",
+    "subtitle": "Applied Curriculum Review • Ms. Nada Badawy",
+    "scoreLabel": "Score: ",
+    "closeAria": "Close Quiz",
+    "questionNum": "Question {current} of {total}",
+    "questionAria": "Question {n}",
+    "prevBtn": "← Previous",
+    "nextBtn": "Next Question →",
+    "finishBtn": "Show Final Result",
+    "letters": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "correctBadge": "✓ Correct",
+    "wrongBadge": "✕ Incorrect",
+    "feedbackCorrect": "✓ Excellent & Scientifically Accurate Answer!",
+    "feedbackWrong": "✕ Not Quite — Review the Scientific Explanation:",
+    "completedTitle": "Anatomical Biology Challenge Completed!",
+    "msgHigh": "Outstanding performance! You have mastered support, locomotion, and neural coordination.",
+    "msgMid": "Very good! Review the high-yield exam insights in the anatomical cards to achieve a perfect score.",
+    "msgLow": "Great opportunity to review! Explore the 3D models and exam insights, then retake the challenge.",
+    "retryBtn": "Retake Quiz",
+    "backBtn": "Back to 3D Atlas"
+  },
+  "encyclopedia": {
+    "title": "Vital Systems Anatomy Encyclopedia",
+    "subtitle": "Comprehensive Scientific Reference • Ms. Nada Badawy",
+    "closeAria": "Close Encyclopedia",
+    "tabCirculatory": "Circulatory & Heart",
+    "tabRespiratory": "Respiratory & Lungs",
+    "tabDigestive": "Digestive & Liver",
+    "tabUrinary": "Urinary & Kidneys",
+    "tabEndocrine": "Endocrine Glands",
+    "tabLymphatic": "Immune & Lymphatic",
+    "noData": "No data is currently available for this system.",
+    "sectionSummary": "This section covers the detailed study of {count} major vital organs and structures",
+    "organsBadge": "{count} Organs",
+    "labelLocation": "Location: ",
+    "labelClassification": "Classification: ",
+    "labelStructure": "Structure & Landmarks: ",
+    "labelFunctions": "Vital Functions: ",
+    "labelRelations": "Relations & Connections: ",
+    "labelExamNote": "High-Yield Exam Insight:"
+  },
+  "pwa": {
+    "logoAlt": "Interactive 3D Biology Atlas",
+    "modalTitleIos": "Install App on iPhone & iPad",
+    "modalSubtitleIos": "Add Interactive 3D Biology Atlas to your Home Screen",
+    "modalTitleDefault": "Download & Install 3D Biology Atlas",
+    "modalSubtitleDefault": "Full offline access with standalone app experience",
+    "closeAria": "Close",
+    "iosStepsHeading": "Installation steps on iPhone & iPad (Safari):",
+    "iosStep1Html": "Tap the <span class=\"text-white font-bold\">Share</span> button at the bottom of your screen.",
+    "iosStep2Html": "Scroll down and choose <span class=\"text-white font-bold\">\"Add to Home Screen\"</span>.",
+    "iosStep3Html": "Tap <span class=\"text-sky-300 font-bold\">Add</span> to place the app with its official icon on your Home Screen.",
+    "androidStepsHeading": "Quick installation steps on Android & Desktop:",
+    "androidStep1Html": "• <span class=\"text-white font-bold\">On Android (Chrome):</span> Open the browser menu (⋮) and tap <span class=\"text-sky-300 font-bold\">\"Install app\"</span> or <span class=\"text-sky-300 font-bold\">\"Add to Home screen\"</span>.",
+    "androidStep2Html": "• <span class=\"text-white font-bold\">On Desktop (Chrome / Edge):</span> Click the install icon in the browser's top address bar.",
+    "offlineHeading": "Offline Storage Status",
+    "offlineDefaultStatus": "Click to download all 3D models and assets for offline use",
+    "offlineReady": "Ready for offline use ({count} files cached locally)",
+    "offlinePartial": "Cached {count} of {total} core assets",
+    "offlinePress": "Click to download all 3D models and assets for offline use",
+    "offlineAvailable": "Offline caching is available while browsing",
+    "offlineUnsupported": "Your browser does not support Cache Storage in this mode.",
+    "offlineDownloading": "Saving locally... ({completed} / {total})",
+    "offlineComplete": "Download complete! The 3D Atlas and all models now work offline.",
+    "offlineError": "Could not complete download. Check your internet connection and try again.",
+    "precacheBtn": "Download & Cache All 3D Models Offline",
+    "closeBtn": "Close"
+  },
+  "curriculum": {
+    "systems": {
+      "skeletal": {
+        "name": "Human Skeletal System (206 Bones)",
+        "shortName": "Skeletal System",
+        "badge": "206 Bones"
+      },
+      "muscular": {
+        "name": "Muscular System (600+ Muscles)",
+        "shortName": "Muscular System",
+        "badge": "600+ Muscles"
+      },
+      "nervous": {
+        "name": "Nervous System (Central & Peripheral)",
+        "shortName": "Nervous System",
+        "badge": "31+12 Nerves"
+      }
+    },
+    "sections": {
+      "skull": "Skull & Facial Bones (29 Bones)",
+      "vertebrae": "Vertebral Column & Individual Vertebrae (33 Vertebrae / 26 Bones)",
+      "thorax": "Thoracic Cage, Sternum & Ribs (37 Bones)",
+      "upper_limb": "Pectoral Girdle & Upper Limbs (64 Bones)",
+      "lower_limb": "Pelvic Girdle & Lower Limbs (62 Bones)",
+      "head_neck": "Head, Neck & Facial Muscles",
+      "trunk_core": "Trunk, Chest & Abdominal Muscles",
+      "upper_limb_muscles": "Upper Limb Muscles (Arm & Hand)",
+      "lower_limb_muscles": "Lower Limb Muscles (Thigh, Leg & Foot)",
+      "cns": "Central Nervous System (CNS)",
+      "pns": "Peripheral Nervous System (PNS)"
+    },
+    "items": {
+      "skull_frontal": {
+        "name": "Frontal Bone",
+        "englishName": "Os Frontale • Cranial Vault",
+        "classification": "Single Flat Cranial Bone",
+        "location": "Anterior cranium, forming the forehead, orbital roofs, and nasal bridge roof.",
+        "landmarks": "Frontal eminence, supraorbital margin, supraorbital notch, frontal air sinus.",
+        "articulations": "Articulates with the parietal bones (coronal suture), sphenoid, ethmoid, nasal, and zygomatic bones.",
+        "muscleAttachments": "Epicranius (frontalis) muscle and orbicularis oculi muscle.",
+        "role": "Protects the frontal lobe of the cerebrum and centers of executive thought and voluntary motor control; forms the orbital roof and facial forehead contour.",
+        "curriculumImportance": "A primary bone of the neurocranium (cranial vault); its serrated margins articulate via fibrous sutures that ossify with age.",
+        "functionDesc": "A single bone forming the anterior skull, forehead, and orbital roofs, protecting the cerebral frontal lobe and centers of cognition and willpower.",
+        "examNote": "Articulates with the two parietal bones along the coronal suture via serrated, interlocking margins that transform from fibrous tissue into bone with age."
+      },
+      "skull_parietal": {
+        "name": "Parietal Bones (Pair)",
+        "englishName": "Ossa Parietalia • Cranial Roof",
+        "classification": "Paired Symmetrical Flat Bones",
+        "location": "Superior and lateral walls of the skull, forming the roof of the cranial vault.",
+        "landmarks": "Sagittal suture (midline), coronal suture (anterior), lambdoid suture (posterior), superior temporal line.",
+        "articulations": "Articulate with each other at the sagittal suture, and with the frontal (coronal), occipital (lambdoid), and temporal bones.",
+        "muscleAttachments": "Temporal fascia and fibers of the temporalis muscle (jaw elevator).",
+        "role": "Protects the parietal lobes of the brain, somatosensory perception centers, and shields against superior cranial impacts.",
+        "curriculumImportance": "A classic curriculum model of fixed, immovable fibrous cranial sutures uniting the cranial vault bones.",
+        "functionDesc": "Two symmetrical flat bones forming the roof and upper sides of the cranium to protect the brain and somatosensory centers from trauma.",
+        "examNote": "Meet at the midline along the serrated sagittal suture, forming an immovable fibrous joint that completely ossifies by adulthood."
+      },
+      "skull_occipital": {
+        "name": "Occipital Bone",
+        "englishName": "Os Occipitale • Posterior Cranial Base",
+        "classification": "Single Concave Flat / Irregular Cranial Bone",
+        "location": "Posterior wall and inferior base of the cranial vault.",
+        "landmarks": "Foramen magnum, occipital condyles, external occipital protuberance.",
+        "articulations": "Articulates inferiorly with the first cervical vertebra (Atlas C1) via synovial atlanto-occipital joints, and with the parietal and temporal bones.",
+        "muscleAttachments": "Trapezius muscle and posterior cervical extensor muscles of the head and neck.",
+        "role": "Protects the cerebellum, brainstem, and visual cortex, while enabling passage of the spinal cord to the brain through the foramen magnum.",
+        "curriculumImportance": "The foramen magnum and occipital condyles are high-yield anatomical landmarks in the Support and Movement unit.",
+        "functionDesc": "Forms the posterior wall and base of the skull; its floor features the foramen magnum for spinal cord connection and two condyles articulating with the atlas.",
+        "examNote": "Features two articular occipital condyles that fit into the concave superior facets of the first cervical vertebra (Atlas C1), and its base is pierced by the large foramen magnum."
+      },
+      "skull_temporal": {
+        "name": "Temporal Bones (Pair)",
+        "englishName": "Ossa Temporalia • Lateral Skull Base",
+        "classification": "Paired Complex Irregular Bones",
+        "location": "Lateral walls and base of the skull beneath the parietal bones and anterior to the occipital bone.",
+        "landmarks": "External acoustic meatus, mastoid process, styloid process, mandibular (glenoid) fossa.",
+        "articulations": "Articulate with the mandible (temporomandibular joint - TMJ), parietal, sphenoid, occipital, and zygomatic bones.",
+        "muscleAttachments": "Temporalis muscle, sternocleidomastoid (SCM), and muscles of the skull base and tongue.",
+        "role": "Houses and protects the delicate organs of hearing and equilibrium (cochlea and vestibule) and anchors the movable jaw joint.",
+        "curriculumImportance": "Contains the mandibular fossa for the only freely movable synovial joint in the cranium (the temporomandibular joint).",
+        "functionDesc": "Located on either side of the skull, housing the auditory canal, middle ear ossicles, semicircular balance canals, and the movable jaw socket.",
+        "examNote": "Feature the mastoid process, styloid process, and mandibular fossa where the mandible articulates via a synovial joint enabling mastication."
+      },
+      "skull_sphenoid_ethmoid": {
+        "name": "Sphenoid & Ethmoid Bones",
+        "englishName": "Os Sphenoidale & Os Ethmoidale",
+        "classification": "Deep Pneumatic Irregular Cranial Base Bones",
+        "location": "Deep skull base behind the eye orbits and superior to the nasal cavity.",
+        "landmarks": "Sella turcica (houses the pituitary gland), cribriform plate, sphenoidal and ethmoidal paranasal sinuses.",
+        "articulations": "The sphenoid acts as the keystone articulating with all cranial bones; the ethmoid articulates with the sphenoid, nasal bones, and nasal septum.",
+        "muscleAttachments": "Medial and lateral pterygoid muscles for side-to-side grinding movements of the mandible.",
+        "role": "The sella turcica shields the master pituitary gland, while the cribriform plate separates the nasal cavity from the olfactory bulb.",
+        "curriculumImportance": "A crucial anatomical link between the skeletal system and the endocrine coordination chapter (housing the pituitary gland).",
+        "functionDesc": "Two deep skull-base bones: the sphenoid locks cranial bones together like a keystone and cradles the pituitary gland, while the ethmoid separates nose and brain.",
+        "examNote": "The sphenoid bone contains the Sella Turcica (Turkish saddle), the bony recess where the pituitary gland (master endocrine gland) sits safely."
+      },
+      "skull_mandible": {
+        "name": "Mandible (Lower Jaw)",
+        "englishName": "Mandibula • Movable Facial Bone",
+        "classification": "Single Strong Irregular Facial Bone",
+        "location": "Anteroinferior region of the face and jaws.",
+        "landmarks": "Mandibular body, rami, condylar process, coronoid process, mental foramen, lower alveolar sockets.",
+        "articulations": "Articulates bilaterally with the temporal bones via freely movable synovial temporomandibular joints (TMJ).",
+        "muscleAttachments": "Masseter, temporalis, pterygoid muscles, and muscles of the floor of the mouth and tongue.",
+        "role": "Chewing and grinding food, supporting speech articulation, and anchoring the sixteen lower teeth.",
+        "curriculumImportance": "The only movable bone in the skull; its synovial joint is reinforced by ligaments and a fibrocartilaginous articular disc.",
+        "functionDesc": "The sole movable bone of the skull; holds the lower teeth and moves vertically and laterally for mastication and speech.",
+        "examNote": "Classic exam question: All skull bones are united by immovable fibrous sutures except the mandible, which forms a movable synovial joint with the temporal bone."
+      },
+      "skull_maxilla": {
+        "name": "Maxilla (Upper Jaw Bones - Pair)",
+        "englishName": "Maxillae • Fixed Facial Skeleton",
+        "classification": "Paired Fused Pneumatic Irregular Facial Bones",
+        "location": "Midface, forming the roof of the mouth, floors of both orbits, and lateral nasal walls.",
+        "landmarks": "Alveolar arch for upper teeth, large maxillary air sinus, palatine process, infraorbital foramen.",
+        "articulations": "Fused at the midline and articulate with the frontal, zygomatic, nasal, lacrimal, and palatine bones.",
+        "muscleAttachments": "Facial expression muscles elevating the upper lip and the buccinator cheek muscle.",
+        "role": "Anchors the upper teeth, forms the hard palate and orbital floors, and lightens skull weight via maxillary sinuses.",
+        "curriculumImportance": "Unlike the mandible, the maxillary bones are fixed, immovable, and fused solidly with the facial skeleton.",
+        "functionDesc": "Two fixed facial bones forming the hard palate, orbital floors, maxillary sinuses, and sockets for the upper teeth.",
+        "examNote": "The upper jaw (maxilla) is completely fixed and immovable, fused rigidly to surrounding facial bones, and contains the largest paranasal air sinus."
+      },
+      "skull_zygomatic": {
+        "name": "Zygomatic Bones (Cheek Bones)",
+        "englishName": "Ossa Zygomatica • Cheek Prominences",
+        "classification": "Paired Thick Quadrangular Flat Facial Bones",
+        "location": "Lateral facial prominences inferior and lateral to the eye orbits (cheekbones).",
+        "landmarks": "Zygomatic arch, lateral orbital rim, frontal and temporal processes.",
+        "articulations": "Articulate with the frontal bone, maxilla, temporal bone, and sphenoid bone.",
+        "muscleAttachments": "Masseter muscle (mastication) and zygomaticus major and minor muscles for smiling and facial expression.",
+        "role": "Forms the cheek prominence, shields the eyeball from lateral impacts, and anchors powerful chewing muscles.",
+        "curriculumImportance": "Part of the 14-bone facial (anterior) division of the skull in the high school biology curriculum.",
+        "functionDesc": "Form the cheek prominences and outer orbital walls, connecting to the zygomatic arch as a sturdy anchor for chewing muscles.",
+        "examNote": "Key origin and attachment site for the masseter and smiling muscles, giving the human face its characteristic contour."
+      },
+      "skull_nasal_lacrimal": {
+        "name": "Nasal, Lacrimal, Palatine & Vomer Bones",
+        "englishName": "Ossa Nasalia, Lacrimalia, Palatina, Vomer & Conchae",
+        "classification": "Delicate Thin Laminar Facial Bones",
+        "location": "Nasal bridge, medial orbital corners, nasal septum, and posterior hard palate.",
+        "landmarks": "Bony nasal bridge, lacrimal fossa, vomer (nasal septum), curved inferior nasal conchae.",
+        "articulations": "Articulate with the maxilla, frontal, ethmoid, and sphenoid bones to frame respiratory and tear passages.",
+        "muscleAttachments": "Fine nasal muscles (nasalis) dilating and compressing the nostrils.",
+        "role": "Supports the upper nasal airway, drains lacrimal fluid into the nasal cavity, and divides and warms inspired air.",
+        "curriculumImportance": "The vomer bisects the nasal cavity, while the nasal and lacrimal bones belong to the 14 facial bones.",
+        "functionDesc": "Delicate bones framing the nasal respiratory airway, supporting tear ducts and hard palate, and warming inhaled air.",
+        "examNote": "The vomer forms the posterior-inferior nasal septum dividing the nasal cavity into two passages, and the paired nasal bones form the upper bony bridge."
+      },
+      "auditory_ossicles_hyoid": {
+        "name": "Auditory Ossicles & Hyoid Bone",
+        "englishName": "Malleus, Incus, Stapes (6 Ossicles) & Os Hyoideum",
+        "classification": "Smallest Body Bones (Ear Ossicles) + Single U-Shaped Non-Articulating Bone (Hyoid)",
+        "location": "Ossicles reside inside the middle ear cavity (temporal bone); the hyoid sits in the upper neck beneath the mandible above the larynx.",
+        "landmarks": "Handle of malleus, body of incus, oval footplate of stapes; greater and lesser horns (cornua) of the hyoid bone.",
+        "articulations": "Malleus, incus, and stapes articulate sequentially via microscopic synovial joints; the hyoid bone does not articulate directly with any other bone.",
+        "muscleAttachments": "Suprahyoid and infrahyoid tongue/pharynx muscles attach to the hyoid; stapedius and tensor tympani act on ear ossicles.",
+        "role": "Amplifies and transmits sound vibrations from the eardrum to the inner ear (ossicles), and anchors the tongue and larynx during swallowing and speech (hyoid).",
+        "curriculumImportance": "The stapes is the smallest bone in the human body; the hyoid is the only suspended bone that does not articulate with any other bone.",
+        "functionDesc": "Six auditory ossicles (malleus, incus, stapes) mechanically amplify sound, while the U-shaped hyoid bone supports the tongue and larynx.",
+        "examNote": "The stapes is the smallest bone in the human body, and the hyoid is the only bone that articulates with no other bone, suspended solely by muscles and ligaments."
+      },
+      "vert_c1_item": {
+        "name": "First Cervical Vertebra - Atlas (C1)",
+        "englishName": "Atlas • Vertebra Cervicalis I (C1)",
+        "classification": "Atypical Ring-Shaped Cervical Vertebra (No Body or Spinous Process)",
+        "location": "Summit of the vertebral column directly beneath the skull base in the upper neck.",
+        "landmarks": "Anterior and posterior arches, lateral masses, concave superior articular facets, wide vertebral foramen.",
+        "articulations": "Articulates superiorly with the occipital condyles (synovial atlanto-occipital joint) and inferiorly with the axis (C2).",
+        "muscleAttachments": "Suboccipital muscles and rectus capitis posterior minor.",
+        "role": "Supports the skull and permits vertical nodding movements of the head ('Yes' motion).",
+        "curriculumImportance": "An atypical articulated cervical vertebra distinguished by lacking both a vertebral body (centrum) and a spinous process.",
+        "functionDesc": "A bony ring lacking a vertebral body and spinous process, bearing two concave superior facets that cradle the skull condyles for nodding ('Yes').",
+        "examNote": "The atlanto-occipital joint is a synovial joint allowing forward/backward nodding, with no intervertebral fibrocartilage disc between the skull and C1."
+      },
+      "vert_c2_item": {
+        "name": "Second Cervical Vertebra - Axis (C2)",
+        "englishName": "Axis • Vertebra Cervicalis II (C2)",
+        "classification": "Atypical Cervical Vertebra with Vertical Pivot Process",
+        "location": "Upper neck directly inferior to the Atlas (C1).",
+        "landmarks": "Odontoid process (Dens), wide bifid spinous process, superior articular facets.",
+        "articulations": "Articulates with C1 via the median atlanto-axial pivot joint and with C3 via an intervertebral disc.",
+        "muscleAttachments": "Oblique and rectus suboccipital muscles and deep cervical rotators.",
+        "role": "Acts as the bony pivot around which the Atlas and skull rotate together side-to-side ('No' motion).",
+        "curriculumImportance": "The atlanto-axial joint between C1 and C2 is the textbook curriculum example of a synovial pivot joint.",
+        "functionDesc": "Distinguished by a vertical tooth-like peg (odontoid process / dens) around which the Atlas rotates for horizontal head shaking ('No').",
+        "examNote": "The atlanto-axial joint between C1 and C2 is a synovial pivot joint granting the head roughly 50 degrees of lateral rotation to each side."
+      },
+      "vert_c3_c7_item": {
+        "name": "Typical Cervical Vertebrae (C3 - C7)",
+        "englishName": "Vertebrae Cervicales Typicae (C3 - C7)",
+        "classification": "Medium-Sized Articulated Vertebrae with Anterior Convex Curve",
+        "location": "Neck region extending from mid-neck to the base of the neck.",
+        "landmarks": "Transverse foramina (foramina transversaria), short bifid spinous processes, small oval body.",
+        "articulations": "Articulate via fibrocartilaginous intervertebral discs and synovial zygapophyseal facet joints.",
+        "muscleAttachments": "Trapezius, levator scapulae, scalene muscles, and cervical extensors.",
+        "role": "Provides maximal neck flexibility in all planes while shielding the vertebral arteries supplying the brain.",
+        "curriculumImportance": "Cervical vertebrae are medium-sized (larger than coccygeal, smaller than thoracic), totaling 7 articulated vertebrae.",
+        "functionDesc": "Seven articulated medium-sized neck vertebrae featuring transverse foramina for the vertebral arteries and wide cervical mobility.",
+        "examNote": "C7 (vertebra prominens) possesses a long, prominent non-bifid spinous process easily palpable at the base of the neck."
+      },
+      "vert_t1_t4_item": {
+        "name": "Upper Thoracic Vertebrae (T1 - T4)",
+        "englishName": "Vertebrae Thoracicae Superiores (T1 - T4)",
+        "classification": "Articulated Thoracic Vertebrae with Anterior Concave Curve",
+        "location": "Upper back aligned with the superior thoracic aperture.",
+        "landmarks": "Costal articular facets on vertebral bodies and transverse processes; downward-sloping spinous processes.",
+        "articulations": "Articulate with the first four rib pairs and vertically via intervertebral discs and facet joints.",
+        "muscleAttachments": "Erector spinae, rhomboid, and trapezius muscles.",
+        "role": "Anchors the upper rib cage to protect the lung apices, great vessels, and thoracic spinal cord.",
+        "curriculumImportance": "Rib pair number = thoracic vertebra number; vertebral column index = rib pair number + 7 cervical vertebrae.",
+        "functionDesc": "Articulated thoracic vertebrae connecting to the upper rib pairs, featuring downward-angled spinous processes to shield the spinal cord.",
+        "examNote": "Golden exam rule: To find the overall vertebral column number attached to a rib, add 7 (cervical vertebrae) to the rib number."
+      },
+      "vert_t5_t9_item": {
+        "name": "Mid Thoracic Vertebrae (T5 - T9)",
+        "englishName": "Vertebrae Thoracicae Mediae (T5 - T9)",
+        "classification": "Medium-to-Large Articulated Thoracic Vertebrae",
+        "location": "Mid-back posterior to the heart and central lung fields.",
+        "landmarks": "Heart-shaped vertebral body, full and demifacet costal surfaces, overlapping roof-tile spinous processes.",
+        "articulations": "Articulate with the heads and tubercles of ribs 5 through 9 and adjacent vertebrae.",
+        "muscleAttachments": "Posterior intercostal, serratus posterior, and semispinalis thoracis muscles.",
+        "role": "Shields the aorta, heart, and lung bases while accommodating rhythmic respiratory expansion.",
+        "curriculumImportance": "In curriculum size order, thoracic vertebrae are larger than cervical vertebrae and smaller than lumbar vertebrae.",
+        "functionDesc": "Mid-thoracic vertebrae connecting to the central true ribs, stabilizing trunk posture and the thoracic cage.",
+        "examNote": "Their steeply overlapping spinous processes prevent excessive backward hyperextension and guard the thoracic spinal canal."
+      },
+      "vert_t10_item": {
+        "name": "17th Median Vertebra of the Spine (T10)",
+        "englishName": "Vertebra Thoracica X • Median Spine Landmark",
+        "classification": "Transitional Median Articulated Thoracic Vertebra",
+        "location": "Exact midpoint of the human vertebral column, below the mid-chest above the diaphragm.",
+        "landmarks": "Single full costal facet on each side of the vertebral body; relatively straight spinous process.",
+        "articulations": "Articulates with the 10th pair of ribs and with T9 and T11 via intervertebral discs.",
+        "muscleAttachments": "Lower diaphragmatic crura and deep spinal stabilizing muscles.",
+        "role": "Acts as the mechanical midpoint fulcrum of the spine and anchors the last pair of false ribs.",
+        "curriculumImportance": "Vertebra #17 (T10) is the exact middle vertebra of the 33-vertebra column: 16 vertebrae lie above it and 16 below it.",
+        "functionDesc": "The 10th thoracic vertebra sitting at the exact midpoint of the spinal column (16 vertebrae superior, 16 vertebrae inferior).",
+        "examNote": "Very frequent exam question: Which vertebra sits at the exact middle of the vertebral column? Vertebra #17 (T10), preceded by 16 and followed by 16 vertebrae."
+      },
+      "vert_t11_t12_item": {
+        "name": "Vertebrae #18 & #19 (T11 & T12 - Floating Ribs)",
+        "englishName": "Vertebrae Thoracicae XI & XII (Floating Rib Anchors)",
+        "classification": "Transitional Articulated Lower Thoracic Vertebrae",
+        "location": "Lower thoracic back posterior to the kidneys, just above the abdominal cavity.",
+        "landmarks": "Larger lumbar-like vertebral bodies; absence of transverse costal facets for floating ribs.",
+        "articulations": "Articulate posteriorly with floating rib pairs 11 and 12 (heads only) and inferiorly with L1.",
+        "muscleAttachments": "Diaphragm crura and quadratus lumborum muscle.",
+        "role": "Anchors the floating ribs that protect the kidneys posteriorly while keeping the abdominal wall free to expand.",
+        "curriculumImportance": "Vertebrae #18 and #19 connect to the 11th and 12th floating ribs, which never reach the sternum.",
+        "functionDesc": "The 11th and 12th thoracic vertebrae connecting to the short floating rib pairs (11 & 12) that do not attach anteriorly to the sternum.",
+        "examNote": "Floating ribs attach only posteriorly to vertebrae #18 and #19 without reaching the sternum, allowing free abdominal expansion during breathing, digestion, and pregnancy."
+      },
+      "vert_l1_l4_item": {
+        "name": "Upper Lumbar Vertebrae (L1 - L4)",
+        "englishName": "Vertebrae Lumbales Superiores (L1 - L4)",
+        "classification": "Largest Articulated Vertebrae with Anterior Convex Curve",
+        "location": "Lower back facing the abdominal cavity (vertebrae #20, #21, #22, and #23).",
+        "landmarks": "Massive kidney-shaped body, thick rectangular spinous processes, long slender transverse processes.",
+        "articulations": "Articulate via the thickest intervertebral fibrocartilage discs in the body for shock absorption.",
+        "muscleAttachments": "Psoas major, deep abdominal wall muscles, and erector spinae.",
+        "role": "Supports the bulk of head, upper limb, and trunk weight and absorbs vertical compressive forces.",
+        "curriculumImportance": "Lumbar vertebrae are articulated, face the abdominal cavity, are the largest vertebrae, and are most prone to disc herniation.",
+        "functionDesc": "Massive articulated lower-back vertebrae facing the abdominal cavity, bearing upper-body weight and daily mechanical load.",
+        "examNote": "Lumbar vertebrae are the largest in the entire spine and possess the thickest cartilaginous cushions to withstand axial compression."
+      },
+      "vert_l5_item": {
+        "name": "Vertebra #24 - Largest Vertebra (L5)",
+        "englishName": "Vertebra Lumbalis V • Largest Articulated Vertebra",
+        "classification": "Largest Articulated Vertebra in the Entire Spinal Column",
+        "location": "Base of the lower back directly above the sacrum, linking trunk to pelvic girdle.",
+        "landmarks": "Massive wedge-shaped body, widest and strongest transverse processes.",
+        "articulations": "Articulates superiorly with L4 and inferiorly with the sacral promontory via the lumbosacral joint.",
+        "muscleAttachments": "Strong iliolumbar ligaments, erector spinae, and pelvic stabilizers.",
+        "role": "Transfers total upper-body weight from the axial skeleton into the pelvic girdle and lower limbs.",
+        "curriculumImportance": "Vertebra #24 (L5) is the final articulated vertebra and the largest single vertebra before the fused sacral segment.",
+        "functionDesc": "The final and largest articulated vertebra in the spine, built with a massive centrum to transmit trunk weight onto the sacrum.",
+        "examNote": "Descending size ranking of vertebrae: Lumbar (largest is #24) > Thoracic > Cervical > Fused Coccygeal (smallest)."
+      },
+      "sacrum_bone": {
+        "name": "Sacrum (5 Fused Vertebrae = 1 Bone)",
+        "englishName": "Os Sacrum • Posterior Pelvic Wall",
+        "classification": "Wide Flat Triangular Bone Formed by Fusion of 5 Vertebrae",
+        "location": "Posterior pelvis wedged between the two hip (iliac) bones (vertebrae #25 to #29).",
+        "landmarks": "Sacral canal, anterior and posterior sacral foramina for nerves, sacral alae, auricular surface.",
+        "articulations": "Articulates superiorly with L5 (#24), laterally with both ilia (sacroiliac joints), and inferiorly with the coccyx.",
+        "muscleAttachments": "Gluteus maximus, piriformis, and sacrospinous/sacrotuberous pelvic ligaments.",
+        "role": "Transmits mechanical trunk load completely into the pelvic ring and lower limbs for upright bipedal posture.",
+        "curriculumImportance": "The 5 sacral vertebrae are fused and counted as 1 bone, which explains why the spine has 33 vertebrae but only 26 bones.",
+        "functionDesc": "Five wide, flat fused sacral vertebrae forming the posterior pelvic wall and transferring upper-body weight to the legs.",
+        "examNote": "The spine contains 33 vertebrae yet only 26 bones because the 5 sacral vertebrae fuse into 1 bone and the 4 coccygeal vertebrae fuse into 1 bone."
+      },
+      "coccyx_bone": {
+        "name": "Coccyx (4 Fused Vertebrae = 1 Bone)",
+        "englishName": "Os Coccygis • Tailbone",
+        "classification": "Small Triangular Bone Formed by Fusion of 4 Rudimentary Vertebrae",
+        "location": "Inferior terminal tip of the vertebral column below the sacrum (vertebrae #30 to #33).",
+        "landmarks": "Small coccygeal cornua, rudimentary fused segments lacking a neural canal or spinous processes.",
+        "articulations": "Articulates with the apex of the sacrum via a slightly movable sacrococcygeal cartilaginous joint.",
+        "muscleAttachments": "Pelvic floor muscles, levator ani, and anococcygeal ligament.",
+        "role": "Anchors and supports pelvic floor organs and sphincter musculature during sitting.",
+        "curriculumImportance": "The coccygeal vertebrae are the smallest, rudimentary fused vertebrae, counted together as 1 bone.",
+        "functionDesc": "Four tiny fused rudimentary vertebrae at the inferior tip of the spine anchoring pelvic floor muscles.",
+        "examNote": "Very small rudimentary vertebrae containing no spinal cord; they fuse together to count as a single bone in the skeleton."
+      },
+      "sternum_bone": {
+        "name": "Sternum (Breastbone)",
+        "englishName": "Sternum • Anterior Thoracic Shield",
+        "classification": "Single Ventral Flat Bone Divided into Three Parts",
+        "location": "Midline of the anterior chest wall directly anterior to the heart.",
+        "landmarks": "Manubrium, sternal angle (Angle of Louis), body of sternum, cartilaginous xiphoid process, jugular notch.",
+        "articulations": "Articulates with both clavicles superiorly, directly with costal cartilages 1–7, and indirectly with ribs 8–10 via the 7th cartilage.",
+        "muscleAttachments": "Pectoralis major, sternocleidomastoid, and rectus abdominis.",
+        "role": "Shields the heart and great vessels (aorta and pulmonary trunk) while anchoring the rib cage during breathing.",
+        "curriculumImportance": "A flat ventral bone with a pointed cartilaginous lower end; 22 bones articulate with it (2 clavicles + 20 ribs).",
+        "functionDesc": "Flat bone tapered inferiorly with a cartilaginous xiphoid tip; 22 bones attach anteriorly (2 clavicles and the first 10 rib pairs).",
+        "examNote": "High-yield question: How many bones connect to the sternum? 22 bones (2 clavicles + 20 ribs: 7 true pairs directly + 3 false pairs indirectly). Its lower xiphoid part is cartilage."
+      },
+      "true_ribs": {
+        "name": "True Ribs (Pairs 1 - 7)",
+        "englishName": "Costae Verae • Vertebrosternal Ribs",
+        "classification": "Curved Flat Elastic Bones Directly Attached to Sternum",
+        "location": "Upper and middle thoracic cage from the 1st through 7th rib pairs.",
+        "landmarks": "Head, neck, tubercle, costal angle, subcostal groove (neurovascular bundle), hyaline costal cartilage.",
+        "articulations": "Connect posteriorly to thoracic vertebrae T1–T7 (bodies and transverse processes) and anteriorly directly to the sternum via individual cartilages.",
+        "muscleAttachments": "External and internal intercostal muscles, pectoralis minor, and serratus anterior.",
+        "role": "Protects the heart and lungs and elevates anteriorly and laterally during inhalation to expand thoracic volume.",
+        "curriculumImportance": "A rib is a curved bone sloping downward, attaching posteriorly to a vertebra's body and transverse process to expand chest volume.",
+        "functionDesc": "Seven pairs of curved ribs connecting directly to the sternum via their own costal cartilages to protect viscera and drive breathing.",
+        "examNote": "Rib mechanics: During inspiration ribs swing forward and laterally to enlarge the chest cavity; they connect to spinal vertebrae #8 through #14."
+      },
+      "false_ribs": {
+        "name": "False Ribs (Pairs 8, 9 & 10)",
+        "englishName": "Costae Spuriae • Vertebrochondral Ribs",
+        "classification": "Curved Flat Bones with Indirect Anterior Sternal Attachment",
+        "location": "Lower thoracic cage (rib pairs 8, 9, and 10).",
+        "landmarks": "Heads, tubercles, and fused costal cartilages forming the shared costal margin.",
+        "articulations": "Connect posteriorly to T8, T9, and T10 (vertebrae #15, #16, and #17) and anteriorly to the cartilage of the 7th rib.",
+        "muscleAttachments": "External and internal abdominal obliques and the diaphragm.",
+        "role": "Protects the liver, stomach, spleen, and upper abdomen while permitting flexibility for deep breathing and trunk twisting.",
+        "curriculumImportance": "Called false ribs because their costal cartilages merge into the 7th rib's cartilage instead of reaching the sternum directly.",
+        "functionDesc": "Three pairs of ribs uniting indirectly with the sternum via the 7th costal cartilage to guard the upper abdomen.",
+        "examNote": "Attach posteriorly to thoracic vertebrae T8–T10 (spine vertebrae #15, #16, and #17; remember #17 is the median vertebra)."
+      },
+      "floating_ribs": {
+        "name": "Floating Ribs (Pairs 11 & 12)",
+        "englishName": "Costae Fluctuantes • Free-Ended Ribs",
+        "classification": "Short Free-Ended Vertebral Ribs",
+        "location": "Lower posterior flank shielding the kidneys, level with spine vertebrae #18 and #19.",
+        "landmarks": "Short pointed ribs lacking tubercles and ending in free cartilaginous tips within the abdominal wall.",
+        "articulations": "Articulate posteriorly only with T11 and T12 (vertebrae #18 and #19); never connect to the sternum.",
+        "muscleAttachments": "Quadratus lumborum, diaphragm, and lateral abdominal muscles.",
+        "role": "Shields the kidneys posteriorly while giving the abdominal cavity complete freedom to expand during breathing, digestion, and pregnancy.",
+        "curriculumImportance": "Floating ribs are short, free anteriorly, and connect posteriorly to vertebrae #18 and #19 (T11 & T12).",
+        "functionDesc": "Two short pairs of ribs attaching posteriorly to vertebrae #18 and #19 with free anterior ends to allow abdominal expansion.",
+        "examNote": "Why don't floating ribs attach to the sternum? To allow the abdominal cavity to expand freely during breathing, meals, and pregnancy while still guarding the kidneys."
+      },
+      "clavicle_bone": {
+        "name": "Clavicle (Collarbone)",
+        "englishName": "Clavicula • Ventral Pectoral Strut",
+        "classification": "S-Shaped Ventral Long Slender Bone",
+        "location": "Upper anterior chest spanning horizontally between the neck base and shoulder.",
+        "landmarks": "Rounded medial sternal end, flattened lateral acromial end, conoid tubercle, subclavian groove.",
+        "articulations": "Articulates medially with the sternal manubrium (sternoclavicular joint) and laterally with the scapular acromion (acromioclavicular joint).",
+        "muscleAttachments": "Trapezius, deltoid, pectoralis major, and sternocleidomastoid.",
+        "role": "The only bone directly linking the upper appendicular skeleton to the axial skeleton, holding the arm away from the trunk for wide motion.",
+        "curriculumImportance": "A thin ventral bone joining the sternum medially and the acromion of the scapula laterally; the most commonly fractured bone.",
+        "functionDesc": "A slender S-shaped ventral bone bracing the upper limb against the sternum and holding the shoulder outward for wide arm swing.",
+        "examNote": "Exact curriculum description: a thin ventral bone articulating anteriorly with the sternum and laterally with the acromion of the scapula. Each pectoral half = 1 clavicle + 1 scapula."
+      },
+      "scapula_bone": {
+        "name": "Scapula (Shoulder Blade)",
+        "englishName": "Scapula • Dorsal Triangular Girdle Bone",
+        "classification": "Flat Triangular Dorsal Bone",
+        "location": "Upper posterior chest wall spanning roughly from the 2nd to the 7th rib.",
+        "landmarks": "Wide medial border, pointed lateral angle bearing the glenoid cavity, scapular spine, acromion, coracoid process.",
+        "articulations": "Glenoid cavity articulates with the humeral head (ball-and-socket shoulder joint); acromion articulates with the clavicle.",
+        "muscleAttachments": "Rotator cuff muscles, deltoid, trapezius, and serratus anterior.",
+        "role": "Provides the widest range of motion of any human joint (shoulder) and anchors the arm via trunk musculature.",
+        "curriculumImportance": "A triangular dorsal bone with a wide medial border and pointed lateral end containing the glenoid cavity for the humeral head.",
+        "functionDesc": "A flat triangular dorsal bone featuring a shallow lateral glenoid cavity that receives the humerus to form the highly mobile shoulder joint.",
+        "examNote": "Essential comparison: The glenoid cavity is shallow (high shoulder mobility, higher dislocation risk), whereas the pelvic acetabulum is deep (high hip stability)."
+      },
+      "humerus_bone": {
+        "name": "Humerus (Upper Arm Bone)",
+        "englishName": "Humerus • Brachial Long Bone",
+        "classification": "Strong Cylindrical Long Bone",
+        "location": "Upper arm extending from shoulder to elbow.",
+        "landmarks": "Smooth spherical head, anatomical and surgical necks, greater and lesser tubercles, deltoid tuberosity, trochlea, capitulum, olecranon fossa.",
+        "articulations": "Articulates superiorly with the glenoid cavity (shoulder) and inferiorly with the ulna and radius (hinge elbow joint).",
+        "muscleAttachments": "Deltoid, biceps brachii, triceps brachii, and pectoralis major.",
+        "role": "Primary lever arm transmitting muscular force from shoulder and trunk to the forearm and hand.",
+        "curriculumImportance": "The upper arm contains a single bone—the longest bone of the upper limb.",
+        "functionDesc": "A long bone whose upper head fits into the glenoid cavity while its lower trochlea articulates with the ulna and radius at the hinge elbow.",
+        "examNote": "The distal medial projection (trochlea) of the humerus fits securely into the trochlear notch of the ulna, forming a uniaxial hinge synovial elbow joint."
+      },
+      "radius_bone": {
+        "name": "Radius Bone (Lateral Forearm)",
+        "englishName": "Radius • Rotating Lateral Forearm Bone",
+        "classification": "Lateral Long Bone Smaller Than the Ulna",
+        "location": "Lateral (thumb-side) forearm extending from elbow to wrist.",
+        "landmarks": "Concave discoid head, neck, radial tuberosity (biceps insertion), radial styloid process, carpal articular surface.",
+        "articulations": "Articulates superiorly with the humeral capitulum and ulnar radial notch, and inferiorly with wrist carpal bones.",
+        "muscleAttachments": "Biceps brachii, extensor carpi radialis, pronator and supinator muscles.",
+        "role": "Rotates in a 180° semicircular arc around the stationary ulna to turn the palm between supination and pronation.",
+        "curriculumImportance": "The radius is the movable forearm bone that rotates semicircularly around the fixed ulna and directly meets the wrist.",
+        "functionDesc": "Lateral forearm bone smaller than the ulna; rotates in a half-circle around the stationary ulna and articulates directly with the carpals.",
+        "examNote": "High-yield question: Which forearm bone forms the wrist joint directly? The radius articulates directly with the carpals, whereas the ulna is separated by an articular disc."
+      },
+      "ulna_bone": {
+        "name": "Ulna Bone (Stationary Medial Forearm)",
+        "englishName": "Ulna • Fixed Medial Forearm Bone",
+        "classification": "Medial Long Bone Longer & Larger Than the Radius",
+        "location": "Medial (little-finger side) forearm.",
+        "landmarks": "Olecranon process (elbow tip), deep trochlear notch, coronoid process, ulnar styloid process.",
+        "articulations": "Upper trochlear notch interlocks tightly with the humeral trochlea at the elbow and laterally with the radial head.",
+        "muscleAttachments": "Triceps brachii (inserting on the olecranon) and forearm flexors.",
+        "role": "Provides a rigid bony pivot for elbow stability around which the radius rotates.",
+        "curriculumImportance": "The ulna remains fixed (non-rotating) and contains a deep upper notch receiving the distal humerus.",
+        "functionDesc": "Fixed medial forearm bone bearing an upper concavity (trochlear notch) that cradles the distal humerus in the elbow joint.",
+        "examNote": "Forearm contrast: The ulna is medial, stationary, and notched superiorly for the humerus; the radius is lateral, rotating, and broader distally for the wrist."
+      },
+      "carpal_bones": {
+        "name": "Carpal Bones (8 Wrist Bones)",
+        "englishName": "Ossa Carpi • Two Rows of 4 Short Bones",
+        "classification": "Short Irregular Bones Arranged in Two Rows (Proximal 4 + Distal 4)",
+        "location": "Wrist region between forearm and palm (8 per wrist = 16 total).",
+        "landmarks": "Proximal row: scaphoid, lunate, triquetrum, pisiform. Distal row: trapezium, trapezoid, capitate, hamate. Carpal tunnel.",
+        "articulations": "Proximal surface articulates with the distal radius; distal surface articulates with the five metacarpals.",
+        "muscleAttachments": "Fibrous carpal ligaments, flexor retinaculum, and intrinsic hand muscles.",
+        "role": "Grants exceptional wrist flexibility for flexion, extension, and shock absorption during falls.",
+        "curriculumImportance": "Wrist (carpals) contains 8 bones in two rows, whereas ankle (tarsals) contains 7 irregular bones—a core curriculum comparison.",
+        "functionDesc": "Eight small bones arranged in two rows; they articulate superiorly with the distal radius and inferiorly with the palm metacarpals.",
+        "examNote": "Frequent comparison question: Carpus (wrist) = 8 bones in two rows; Tarsus (ankle) = 7 irregular bones (largest is the calcaneus/heel bone)."
+      },
+      "metacarpal_bones": {
+        "name": "Metacarpal Bones (5 Palm Bones)",
+        "englishName": "Ossa Metacarpi • Miniature Long Palm Bones",
+        "classification": "Slender Miniature Tubular Long Bones",
+        "location": "Palm of the hand from the wrist to the base of the five fingers (5 per hand = 10 total).",
+        "landmarks": "Transverse base, palmer-concave shaft, rounded distal head forming the knuckles.",
+        "articulations": "Bases articulate with distal carpals; heads articulate with proximal phalanges via condyloid synovial joints.",
+        "muscleAttachments": "Interossei, lumbricals, and thenar/hypothenar muscles.",
+        "role": "Forms the cupped arch of the palm for tool grip, weight bearing, and finger positioning.",
+        "curriculumImportance": "The palm consists of 5 elongated slender metacarpal bones leading to the five digits.",
+        "functionDesc": "Five elongated slender bones leading to the five digits, framing the palm and optimizing grip strength and dexterity.",
+        "examNote": "Articulate proximally with carpals and distally with phalanges; the 1st thumb metacarpal forms a unique saddle joint with the trapezium enabling opposition."
+      },
+      "hand_phalanges": {
+        "name": "Hand Phalanges (14 Finger Bones per Hand)",
+        "englishName": "Phalanges Manus • Proximal, Middle & Distal",
+        "classification": "Short Articulated Tubular Bones",
+        "location": "Five fingers of each hand (3 phalanges per finger, 2 in the thumb = 14 per hand, 28 total).",
+        "landmarks": "Proximal, middle, and distal ungual phalanges.",
+        "articulations": "Uniaxial synovial hinge interphalangeal joints permitting flexion and extension.",
+        "muscleAttachments": "Long flexor and extensor tendons arriving from the forearm.",
+        "role": "Enables fine motor precision such as writing, instrument playing, and delicate grasping.",
+        "curriculumImportance": "One upper limb = 30 bones (1 humerus + 1 radius + 1 ulna + 8 carpals + 5 metacarpals + 14 phalanges). Pectoral girdle = 4 bones.",
+        "functionDesc": "Fourteen phalanges per hand (3 per finger except the thumb with 2) powering precision grip and fine manual dexterity.",
+        "examNote": "Essential exam totals: 1 upper limb = 30 bones; pectoral girdle = 4 bones (2 clavicles + 2 scapulae); total pectoral girdle + both upper limbs = 64 bones."
+      },
+      "pelvic_girdle_bone": {
+        "name": "Pelvis / Hip Bones (2 Halves)",
+        "englishName": "Ossa Coxae • Ilium, Ischium & Pubis",
+        "classification": "Two Wide Symmetrical Irregular Bones (Pelvic Girdle = 2 Fused Halves)",
+        "location": "Base of the trunk uniting the vertebral column to the lower limbs and enclosing the pelvic cavity.",
+        "landmarks": "Dorsal ilium, anterior-ventral pubis, posterior-ventral ischium, pubic symphysis, deep acetabulum.",
+        "articulations": "Both halves unite anteriorly at the cartilaginous pubic symphysis, posteriorly with the sacrum, and laterally with the femoral head inside the acetabulum.",
+        "muscleAttachments": "Gluteal muscles, deep abdominal muscles, thigh adductors, and pelvic floor.",
+        "role": "Transmits full upper-body weight to the legs while cradling reproductive organs, urinary bladder, and rectum.",
+        "curriculumImportance": "The pelvic girdle consists of two symmetrical halves joined at the pubic symphysis; each half counts as 1 bone (2 bones total).",
+        "functionDesc": "Two symmetrical halves fused anteriorly at the pubic symphysis; each half combines ilium, ischium, and pubis around the deep acetabulum.",
+        "examNote": "Key comparison: Pectoral girdle = 4 bones (2 clavicles + 2 scapulae), whereas pelvic girdle = 2 bones (2 coxal halves). The acetabulum is much deeper than the glenoid cavity."
+      },
+      "femur_bone": {
+        "name": "Femur Bone (Longest & Strongest Bone)",
+        "englishName": "Os Femoris • Thigh Bone",
+        "classification": "Longest, Heaviest & Strongest Long Bone in the Adult Human Body",
+        "location": "Thigh region angling slightly medially from hip joint to knee joint.",
+        "landmarks": "Smooth spherical head, oblique neck, greater and lesser trochanters, posterior linea aspera, medial and lateral condyles.",
+        "articulations": "Articulates superiorly with the deep pelvic acetabulum (hip joint) and inferiorly with the tibia and patella (knee joint).",
+        "muscleAttachments": "Quadriceps femoris, hamstrings, sartorius, and gluteus maximus.",
+        "role": "Supports the entire upper-body weight during standing and locomotion and generates driving leverage for running and jumping.",
+        "curriculumImportance": "The longest bone in the human body; its proximal head fits into the acetabulum and its distal condyles form the knee joint.",
+        "functionDesc": "The longest, heaviest, and strongest human bone; its spherical head locks deeply into the acetabulum while its distal condyles join the knee.",
+        "examNote": "The femoral head fits into the deep pelvic acetabulum forming a ball-and-socket synovial joint that is far more stable and less prone to dislocation than the shoulder."
+      },
+      "patella_bone": {
+        "name": "Patella (Kneecap)",
+        "englishName": "Patella • Largest Sesamoid Bone",
+        "classification": "Largest Flat Triangular Sesamoid Bone in the Body",
+        "location": "Anterior to the knee joint, embedded inside the quadriceps femoris tendon.",
+        "landmarks": "Broad superior base, pointed inferior apex, smooth posterior hyaline articular facets.",
+        "articulations": "Glides posteriorly against the patellar groove of the distal femur (gliding synovial patellofemoral joint).",
+        "muscleAttachments": "Quadriceps tendon superiorly and strong patellar ligament anchoring to the tibial tuberosity inferiorly.",
+        "role": "Shields the knee joint from direct trauma, boosts quadriceps mechanical leverage by ~30%, and prevents forward hyperextension.",
+        "curriculumImportance": "A small rounded bone in front of the knee that makes each lower limb total 30 bones—equal to the upper limb.",
+        "functionDesc": "A small rounded sesamoid bone embedded in the quadriceps tendon in front of the knee to shield the joint and boost extension leverage.",
+        "examNote": "Why do upper and lower limbs each have 30 bones even though the ankle has 7 tarsals vs 8 carpals? Because the lower limb includes the patella bone."
+      },
+      "tibia_bone": {
+        "name": "Tibia Bone (Medial Shin Bone)",
+        "englishName": "Tibia • Primary Weight-Bearing Leg Bone",
+        "classification": "Large Medial Long Bone (Second Longest Bone After the Femur)",
+        "location": "Medial side of the lower leg running from knee to medial ankle.",
+        "landmarks": "Concave medial and lateral condyles, anterior tibial tuberosity, sharp anterior crest (shin), medial malleolus.",
+        "articulations": "Articulates superiorly with the femoral condyles at the knee, inferiorly with the talus at the ankle, and laterally with the fibula.",
+        "muscleAttachments": "Patellar ligament, hamstrings, tibialis anterior, and gastrocnemius.",
+        "role": "Bears and transmits full body weight from femur to foot, forming the main vertical pillar of knee and ankle joints.",
+        "curriculumImportance": "The tibia is the large medial bone of the lower leg articulating directly with the femur at the knee, whereas the lateral fibula does not.",
+        "functionDesc": "The large inner shin bone bearing full body weight and directly forming both the knee and ankle joints with the femur and talus.",
+        "examNote": "Lower leg contrast: The tibia is large, medial, weight-bearing, and forms the knee joint; the fibula is slender, lateral, and excluded from the knee joint."
+      },
+      "fibula_bone": {
+        "name": "Fibula Bone (Lateral Leg Bone)",
+        "englishName": "Fibula • Lateral Stabilizing Strut",
+        "classification": "Slender Lateral Long Bone Parallel to the Tibia",
+        "location": "Lateral side of the lower leg from just below the knee to the outer ankle.",
+        "landmarks": "Pointed proximal head, neck (near common peroneal nerve), prominent lateral malleolus at ankle.",
+        "articulations": "Articulates proximally and distally with the tibia, and its lateral malleolus braces the talus to stabilize the ankle.",
+        "muscleAttachments": "Lateral peroneal (fibular) muscles and extensor digitorum longus.",
+        "role": "Provides muscle attachment surfaces and locks the ankle laterally against sprains without bearing direct axial weight.",
+        "curriculumImportance": "A thin outer leg bone that never articulates with the femur and does not directly bear body weight.",
+        "functionDesc": "Slender lateral leg bone serving as a muscular anchor and lateral ankle stabilizer against inversion sprains.",
+        "examNote": "Precise exam detail: Which leg bone participates in the knee joint? Only the tibia; the fibula participates only in the ankle and tibiofibular joints."
+      },
+      "tarsal_calcaneus": {
+        "name": "Tarsal Bones & Calcaneus (7 Ankle Bones)",
+        "englishName": "Ossa Tarsi • Calcaneus, Talus, Navicular, Cuboid & 3 Cuneiforms",
+        "classification": "Large Short Irregular Ankle Bones (7 per Foot = 14 Total)",
+        "location": "Rearfoot and ankle (calcaneus/heel, talus, navicular, cuboid, and 3 cuneiforms).",
+        "landmarks": "Posterior calcaneal tuberosity (Achilles insertion), talar dome, longitudinal arch.",
+        "articulations": "Talus articulates superiorly with tibial and fibular malleoli at the ankle, inferiorly with the calcaneus, and anteriorly with the midfoot.",
+        "muscleAttachments": "Achilles tendon from gastrocnemius/soleus and plantar fascia.",
+        "role": "Distributes body weight to the ground and provides a posterior lever arm to lift the heel via the Achilles tendon.",
+        "curriculumImportance": "The tarsus (ankle) comprises 7 irregular bones, the largest of which is the posterior heel bone (calcaneus).",
+        "functionDesc": "Seven irregular ankle bones led by the large posterior calcaneus (heel bone), where the Achilles tendon inserts to propel walking and jumping.",
+        "examNote": "Frequent exam question: Which is the largest tarsal bone? The calcaneus (heel bone), anchored to the Achilles tendon; tarsals total 7 bones vs 8 wrist carpals."
+      },
+      "metatarsal_bones": {
+        "name": "Metatarsal Bones (5 Foot Arch Bones)",
+        "englishName": "Ossa Metatarsi • Instep Long Bones",
+        "classification": "Longitudinally Arched Tubular Long Bones",
+        "location": "Midfoot instep spanning from tarsals to toes (5 per foot = 10 total).",
+        "landmarks": "Longitudinally and transversely arched shafts, proximal bases, rounded heads resting on plantar pads.",
+        "articulations": "Bases articulate with cuneiform and cuboid tarsals; heads articulate with proximal toe phalanges.",
+        "muscleAttachments": "Plantar foot muscles, long toe flexor/extensor tendons, and arch ligaments.",
+        "role": "Constructs the longitudinal and transverse foot arches acting as shock-absorbing springs during running and landing.",
+        "curriculumImportance": "The five elongated slender metatarsal bones extend toward the five toes.",
+        "functionDesc": "Five elongated metatarsal bones spanning from the ankle tarsals to the toes, forming the shock-absorbing arches of the foot.",
+        "examNote": "The 1st metatarsal (leading to the big toe) is thickest and strongest to bear push-off propulsion during walking and running."
+      },
+      "foot_phalanges": {
+        "name": "Foot Phalanges (14 Toe Bones per Foot)",
+        "englishName": "Phalanges Pedis • Hallux 2 + 12 Others",
+        "classification": "Short Compact Articulated Bones",
+        "location": "Five toes of each foot (big toe/hallux has 2; other four toes have 3 each = 14 per foot, 28 total).",
+        "landmarks": "Proximal, middle, and distal phalanges plus two sesamoid bones beneath the 1st metatarsal head.",
+        "articulations": "Articulate with metatarsal heads at metatarsophalangeal joints and with each other via interphalangeal joints.",
+        "muscleAttachments": "Tendons of long and short toe flexors and extensors.",
+        "role": "Grips the ground, delivers final push-off thrust in walking gait, and maintains upright balance.",
+        "curriculumImportance": "One lower limb = 30 bones (1 femur + 1 patella + 1 tibia + 1 fibula + 7 tarsals + 5 metatarsals + 14 phalanges). Pelvic girdle = 2 bones.",
+        "functionDesc": "Fourteen phalanges per foot (3 per toe except the big toe with 2) maintaining standing balance and forward push-off thrust.",
+        "examNote": "Mandatory exam math: 1 lower limb = 30 bones; both lower limbs = 60 bones; pelvic girdle = 2 bones (2 fused halves); total pelvic girdle + lower limbs = 62 bones."
+      },
+      "temporalis_masseter": {
+        "name": "Temporalis & Masseter Muscles (Mastication)",
+        "englishName": "Musculi Masticatorii • Jaw Elevators",
+        "muscleType": "Thick, short-fibered striated voluntary skeletal muscles",
+        "location": "Sides of the face and cranium; temporalis fills the temporal fossa and masseter covers the mandibular angle.",
+        "origin": "Temporalis: temporal fossa and fascia. Masseter: zygomatic arch.",
+        "insertion": "Temporalis: coronoid process of the mandible. Masseter: lateral surface of the mandibular angle and ramus.",
+        "innervation": "Trigeminal Nerve (Cranial Nerve V - Mandibular division).",
+        "actions": "Elevates the mandible, clenches teeth forcefully, and retracts/protrudes the jaw to crush and grind food.",
+        "synergists": "Medial and lateral pterygoid muscles.",
+        "antagonists": "Jaw depressors (digastric and hyoid muscles).",
+        "jointsCrossed": "Temporomandibular joint (TMJ - synovial).",
+        "role": "Generates high biting force for chewing food and stabilizes the mandible during mastication and speech.",
+        "curriculumImportance": "Textbook example of voluntary striated skeletal muscles attached to bones via strong tendons.",
+        "functionDesc": "Forcefully elevates the lower jaw and closes the teeth to grind food while stabilizing the temporomandibular joint.",
+        "examNote": "The masseter is one of the strongest muscles in the human body relative to its size and is innervated by Cranial Nerve V (Trigeminal), not VII."
+      },
+      "sternocleidomastoid": {
+        "name": "Sternocleidomastoid Muscle (SCM)",
+        "englishName": "Musculus Sternocleidomastoideus",
+        "muscleType": "Thick, strap-like two-headed voluntary striated skeletal muscle",
+        "location": "Obliquely across the side of the neck from behind the ear down to the sternum and clavicle.",
+        "origin": "Sternal head from the manubrium of sternum; clavicular head from the medial third of the clavicle.",
+        "insertion": "Mastoid process of the temporal bone and superior nuchal line of the occipital bone.",
+        "innervation": "Spinal Accessory Nerve (Cranial Nerve XI) and cervical nerves C2–C3.",
+        "actions": "Unilateral contraction: rotates head to opposite side and tilts to same side. Bilateral contraction: flexes neck forward and lifts sternum during forced inhalation.",
+        "synergists": "Scalene muscles, trapezius, and deep cervical flexors.",
+        "antagonists": "Posterior neck extensors (splenius capitis and erector spinae).",
+        "jointsCrossed": "Atlanto-occipital joint and cervical intervertebral joints.",
+        "role": "Orients the head and visual field in 3D space, stabilizes the neck, and assists forced breathing.",
+        "curriculumImportance": "Connects axial skeleton (skull, sternum) to appendicular skeleton (clavicle) and serves as an accessory respiratory muscle.",
+        "functionDesc": "Rotates the head side to side, flexes the neck forward, and elevates the rib cage during deep forced inhalation.",
+        "examNote": "Attaches to three bones (sternum, clavicle, temporal bone) and is innervated by Cranial Nerve XI (Spinal Accessory)—a key anatomical neck landmark."
+      },
+      "facial_expression": {
+        "name": "Facial Expression & Orbicularis Muscles",
+        "englishName": "Orbicularis Oculi, Oris, Frontalis, Zygomaticus & Buccinator",
+        "muscleType": "Thin superficial cutaneous voluntary striated skeletal muscles lacking deep fascia",
+        "location": "Directly beneath facial skin around the eyes, nose, mouth, forehead, and cheeks.",
+        "origin": "Facial and cranial bones (frontal, maxilla, zygomatic, mandible).",
+        "insertion": "Directly into the dermis of facial skin and elastic tissues around lips and eyelids.",
+        "innervation": "Facial Nerve (Cranial Nerve VII).",
+        "actions": "Closes eyelids (orbicularis oculi), purses lips (orbicularis oris), elevates corners of mouth in smiling (zygomaticus), and compresses cheeks during chewing (buccinator).",
+        "synergists": "Work together as an integrated motor network shaping facial expressions.",
+        "antagonists": "Oppose one another (lip elevators counteract lip depressors).",
+        "jointsCrossed": "Do not cross typical skeletal joints; insert directly into soft facial skin.",
+        "role": "Non-verbal emotional communication, protecting the cornea by blinking, and aiding suckling, speech, and chewing.",
+        "curriculumImportance": "Voluntary striated skeletal muscles controlled by the cerebral cortex that uniquely insert into skin instead of bone.",
+        "functionDesc": "Superficial voluntary muscles inserting into facial skin to produce facial expressions, blinking, speaking, and smiling.",
+        "examNote": "All muscles of facial expression are innervated by Cranial Nerve VII (Facial Nerve); damage causes unilateral facial paralysis (Bell's Palsy)."
+      },
+      "pectoralis_major": {
+        "name": "Pectoralis Major Muscle",
+        "englishName": "Musculus Pectoralis Major • Chest Muscle",
+        "muscleType": "Thick fan-shaped two-headed voluntary striated skeletal muscle",
+        "location": "Anterior surface of the thoracic cage, forming the bulk of the anterior chest wall.",
+        "origin": "Clavicular head: medial half of clavicle. Sternocostal head: sternum, upper 6 costal cartilages, and abdominal aponeurosis.",
+        "insertion": "Lateral lip of the bicipital groove (intertubercular sulcus) of the humerus.",
+        "innervation": "Medial and lateral pectoral nerves (brachial plexus C5–T1).",
+        "actions": "Powerfully adducts the arm toward the midline, medially rotates the humerus, and flexes the arm forward.",
+        "synergists": "Latissimus dorsi, anterior deltoid, and coracobrachialis.",
+        "antagonists": "Posterior deltoid, infraspinatus, and teres minor (abductors/extensors).",
+        "jointsCrossed": "Glenohumeral shoulder joint and sternoclavicular joint.",
+        "role": "Pushing objects forward, hugging, climbing, and assisting forced inspiration when the arms are fixed.",
+        "curriculumImportance": "A fan-shaped chest muscle linking axial and appendicular skeletons via sliding-filament cross-bridge contraction.",
+        "functionDesc": "Adducts and medially rotates the arm, powers forward pushing, and helps elevate the rib cage during deep inspiration.",
+        "examNote": "Connects three skeletal regions—clavicle, sternum/ribs, and humerus—and relies on Ca²⁺ ions and ATP molecules for contraction."
+      },
+      "latissimus_trapezius": {
+        "name": "Latissimus Dorsi & Trapezius Muscles",
+        "englishName": "Musculi Dorsi • Broad Back & Trapezius",
+        "muscleType": "Broad flat sheet-like voluntary striated skeletal muscles",
+        "location": "Entire posterior back from the skull base down to the lumbar spine and iliac crest.",
+        "origin": "Latissimus dorsi: lower thoracic spines T7–T12, thoracolumbar fascia, iliac crest. Trapezius: occipital bone, C1–T12 spinous processes.",
+        "insertion": "Latissimus dorsi: floor of humeral bicipital groove. Trapezius: lateral clavicle, acromion, and spine of scapula.",
+        "innervation": "Latissimus dorsi: thoracodorsal nerve (C6–C8). Trapezius: spinal accessory nerve (CN XI) & C3–C4.",
+        "actions": "Latissimus dorsi: pulls arm backward, downward, and inward (swimmer's/climber's muscle). Trapezius: elevates, retracts, and stabilizes the scapula.",
+        "synergists": "Teres major, rhomboids, and levator scapulae.",
+        "antagonists": "Pectoralis major, serratus anterior, and anterior deltoid.",
+        "jointsCrossed": "Shoulder joint, thoracic vertebral joints, and acromioclavicular joint.",
+        "role": "Maintains upright spinal posture, anchors the shoulder girdle, and transfers lower-trunk power to the arms.",
+        "curriculumImportance": "Latissimus dorsi is the widest muscle of the back, acting antagonistically and synergistically with pectoral muscles for posture.",
+        "functionDesc": "Extends and adducts the arm backward and downward ('swimmer's muscle') while elevating and bracing the scapula and upright back.",
+        "examNote": "Together cover the back; notably, the trapezius shares Cranial Nerve XI motor innervation with the sternocleidomastoid."
+      },
+      "rectus_abdominis": {
+        "name": "Rectus Abdominis, Obliques & Transversus (Core)",
+        "englishName": "Musculi Abdominis • Core Wall",
+        "muscleType": "Sheet-like segmented voluntary striated skeletal muscles divided by tendinous intersections",
+        "location": "Anterior and lateral walls of the abdominal cavity between the rib cage and pelvis.",
+        "origin": "Pubic crest and pubic symphysis inferiorly; external surfaces of lower ribs 5–12.",
+        "insertion": "Xiphoid process of sternum, costal cartilages 5–7, and midline linea alba.",
+        "innervation": "Lower thoracic intercostal nerves (T7–T12) and iliohypogastric nerve (L1).",
+        "actions": "Flexes trunk forward, compresses abdominal viscera to raise intra-abdominal pressure during forced expiration and childbirth, and rotates torso.",
+        "synergists": "Psoas muscles, pelvic floor, and diaphragm.",
+        "antagonists": "Erector spinae back extensors.",
+        "jointsCrossed": "Cartilaginous intervertebral joints of lumbar and lower thoracic spine.",
+        "role": "Forms a protective muscular corset shielding abdominal organs, stabilizing the pelvis, and preventing excessive lumbar lordosis.",
+        "curriculumImportance": "Abdominal wall muscles balance spinal posture and coordinate with the diaphragm during breathing.",
+        "functionDesc": "Shields abdominal viscera, flexes the trunk forward, and increases intra-abdominal pressure during forced exhalation and core stabilization.",
+        "examNote": "Abdominal muscles act mechanically opposite to back extensors; weak abdominals cause exaggerated forward lumbar curvature (lordosis)."
+      },
+      "diaphragm_intercostal": {
+        "name": "Diaphragm & Intercostal Muscles",
+        "englishName": "Diaphragma & Musculi Intercostales • Respiratory Engine",
+        "muscleType": "Striated skeletal muscles subject to dual involuntary brainstem rhythm and voluntary control",
+        "location": "The diaphragm separates thoracic and abdominal cavities; intercostals fill the spaces between the 12 rib pairs.",
+        "origin": "Diaphragm: xiphoid process, lower 6 costal cartilages, L1–L3 vertebrae. Intercostals: inferior border of each rib.",
+        "insertion": "Diaphragm: central tendon of diaphragm. Intercostals: superior border of rib below.",
+        "innervation": "Diaphragm: Phrenic Nerve (C3, C4, C5). Intercostals: thoracic intercostal nerves (T1–T11).",
+        "actions": "Inhalation: diaphragm contracts and flattens downward while external intercostals swing ribs forward/laterally, expanding chest volume. Exhalation: muscles relax and diaphragm domes upward.",
+        "synergists": "Scalenes and sternocleidomastoid during deep or labored breathing.",
+        "antagonists": "Internal intercostals and abdominal muscles during forced exhalation.",
+        "jointsCrossed": "Costovertebral and sternocostal joints.",
+        "role": "Biomechanical air pump driving continuous gas exchange throughout life.",
+        "curriculumImportance": "Primary respiratory engine in biology; integrates skeletal ribs and muscular contraction with atmospheric air pressure.",
+        "functionDesc": "Primary engine of ventilation: diaphragmatic contraction pulls downward while ribs swing outward to expand chest volume and draw air in.",
+        "examNote": "Curriculum inhalation steps: diaphragm contracts & flattens downward + intercostals contract (ribs move anteriorly & laterally) -> chest volume rises -> lung pressure drops -> air rushes inward."
+      },
+      "deltoid_muscle": {
+        "name": "Deltoid Muscle (Shoulder Cap)",
+        "englishName": "Musculus Deltoideus • Abductor of Arm",
+        "muscleType": "Thick triangular three-part voluntary striated skeletal muscle",
+        "location": "Caps the top of the shoulder joint, giving the shoulder its rounded contour.",
+        "origin": "Lateral third of clavicle (anterior fibers), acromion (middle fibers), and spine of scapula (posterior fibers).",
+        "insertion": "Deltoid tuberosity on mid-lateral shaft of the humerus.",
+        "innervation": "Axillary Nerve (C5–C6).",
+        "actions": "Abducts the arm laterally away from the trunk from 15° to 90°, plus flexes, extends, and rotates the arm.",
+        "synergists": "Supraspinatus initiates arm abduction (0°–15°), then deltoid takes over.",
+        "antagonists": "Pectoralis major and latissimus dorsi (arm adductors).",
+        "jointsCrossed": "Synovial ball-and-socket shoulder joint.",
+        "role": "Lifts the arm overhead, carries loads laterally, and stabilizes the humeral head inside the glenoid cavity.",
+        "curriculumImportance": "Primary upper-limb mover and common medical site for intramuscular injections due to its thickness and blood supply.",
+        "functionDesc": "Lifts and abducts the arm laterally up to 90° and helps stabilize the humeral head inside the glenoid socket.",
+        "examNote": "The deltoid is the main arm abductor from 15° to 90°, whereas supraspinatus initiates the first 0°–15°; innervated by the axillary nerve."
+      },
+      "biceps_brachii": {
+        "name": "Biceps Brachii Muscle",
+        "englishName": "Musculus Biceps Brachii • Elbow Flexor",
+        "muscleType": "Two-headed fusiform biarticular voluntary striated skeletal muscle",
+        "location": "Anterior compartment of the upper arm from shoulder to forearm.",
+        "origin": "Short head: coracoid process of scapula. Long head: supraglenoid tubercle of scapula (traversing shoulder capsule).",
+        "insertion": "Radial tuberosity of the radius and bicipital aponeurosis into forearm fascia.",
+        "innervation": "Musculocutaneous Nerve (C5–C7).",
+        "actions": "Powerful flexor of the forearm at the elbow and strong supinator of the forearm (rotating radius laterally); assists shoulder flexion.",
+        "synergists": "Brachialis and brachioradialis.",
+        "antagonists": "Triceps brachii (primary elbow extensor).",
+        "jointsCrossed": "Shoulder joint, hinge elbow joint, and proximal radioulnar joint.",
+        "role": "Pulling objects toward the body, lifting loads, turning screwdrivers (supination), and forceful forearm rotation.",
+        "curriculumImportance": "Classic curriculum example of reciprocal innervation and muscular antagonism (biceps contracts while triceps relaxes).",
+        "functionDesc": "Flexes the forearm at the elbow and supinates the hand by rotating the radius to lift objects toward the body.",
+        "examNote": "Exam rule on reciprocal innervation: flexing the elbow triggers contraction of the Biceps while inhibitory neural signals relax the antagonistic Triceps, and vice versa."
+      },
+      "triceps_brachii": {
+        "name": "Triceps Brachii Muscle",
+        "englishName": "Musculus Triceps Brachii • Elbow Extensor",
+        "muscleType": "Massive three-headed voluntary striated skeletal muscle filling the posterior arm",
+        "location": "Posterior compartment of the upper arm behind the humerus.",
+        "origin": "Long head: infraglenoid tubercle of scapula. Lateral head: posterior humerus above radial groove. Medial head: posterior humerus below groove.",
+        "insertion": "Olecranon process of the ulna and elbow joint capsule.",
+        "innervation": "Radial Nerve (C6–C8).",
+        "actions": "Primary and sole extensor of the elbow joint (straightening the arm); long head assists shoulder extension.",
+        "synergists": "Anconeus muscle.",
+        "antagonists": "Biceps brachii and brachialis.",
+        "jointsCrossed": "Hinge elbow joint and shoulder joint (long head only).",
+        "role": "Pushing doors, punching, throwing, push-ups, and supporting body weight on hands.",
+        "curriculumImportance": "Extensor muscle inserting on the ulnar olecranon; demonstrates opposing muscle pairs with the biceps brachii.",
+        "functionDesc": "Extends and straightens the forearm at the elbow joint forcefully and stabilizes the elbow during pushing.",
+        "examNote": "Inserts onto the olecranon process of the ulna and is supplied by the radial nerve; radial nerve injury impairs elbow extension and causes wrist drop."
+      },
+      "forearm_hand_muscles": {
+        "name": "Forearm Flexors/Extensors & Hand Intrinsic Muscles",
+        "englishName": "Musculi Antebrachii et Manus • Precision Grip",
+        "muscleType": "Multi-layered fine voluntary striated skeletal muscles with long fibrous tendons",
+        "location": "Surrounding radius and ulna and inside the palm and between phalanges.",
+        "origin": "Medial humeral epicondyle (common flexor origin), lateral epicondyle (common extensor origin), and forearm bones.",
+        "insertion": "Carpals, five metacarpals, and proximal/middle/distal phalanges.",
+        "innervation": "Radial, Median, and Ulnar nerves.",
+        "actions": "Flexes and extends the wrist, curls and opens all five fingers, opposes the thumb, and performs precision writing.",
+        "synergists": "Lumbricals, interossei, thenar, and hypothenar muscles.",
+        "antagonists": "Extensors oppose flexors to achieve delicate tactile feedback and fine motor precision.",
+        "jointsCrossed": "Elbow, wrist, metacarpophalangeal, and interphalangeal joints.",
+        "role": "Powers extraordinary manual dexterity for tool making, writing, art, and surgical precision.",
+        "curriculumImportance": "Demonstrates how force travels from forearm muscle bellies to finger bones through long tendons gliding inside synovial carpal tunnels.",
+        "functionDesc": "Controls wrist flexion/extension and precise finger movements for writing, tool handling, and skilled manual tasks.",
+        "examNote": "Long forearm flexor tendons pass through the Carpal Tunnel wrapped in synovial tendon sheaths to minimize friction against the 8 carpal bones."
+      },
+      "gluteus_maximus": {
+        "name": "Gluteus Maximus Muscle",
+        "englishName": "Musculus Gluteus Maximus • Largest Human Muscle",
+        "muscleType": "Largest and heaviest coarse-fibered voluntary striated skeletal muscle in the human body",
+        "location": "Posterior gluteal region of the pelvis forming the prominence of the buttocks.",
+        "origin": "Outer ilium behind posterior gluteal line, posterior sacrum and coccyx, and sacrotuberous ligament.",
+        "insertion": "Iliotibial tract (IT band) and gluteal tuberosity of the femur.",
+        "innervation": "Inferior Gluteal Nerve (L5, S1, S2).",
+        "actions": "Primary hip extensor and lateral rotator; raises the trunk from sitting or bending, drives climbing stairs, and powers sprinting.",
+        "synergists": "Hamstrings, gluteus medius, and gluteus minimus.",
+        "antagonists": "Iliopsoas (primary hip flexor).",
+        "jointsCrossed": "Synovial hip joint and sacroiliac joint.",
+        "role": "Stabilizes the pelvis atop the femur, prevents forward collapse, and maintains upright bipedal stance and sprint acceleration.",
+        "curriculumImportance": "The largest muscle by mass and thickness; maintains upright human posture alongside pelvic and femoral bones.",
+        "functionDesc": "Extends the hip joint, keeps the human torso upright while standing, and powers stair climbing, rising from chairs, and running.",
+        "examNote": "Gluteus maximus is the largest muscle in the human body by volume and connects pelvis, sacrum, and femur to preserve upright bipedal posture."
+      },
+      "quadriceps_femoris": {
+        "name": "Quadriceps Femoris (Anterior Thigh)",
+        "englishName": "Rectus Femoris & Three Vasti • Knee Extensor",
+        "muscleType": "Immense four-headed voluntary striated skeletal muscle",
+        "location": "Entire anterior compartment of the thigh from pelvis to tibia.",
+        "origin": "Rectus femoris: anterior inferior iliac spine. Vasti (lateralis, medialis, intermedius): femoral shaft and linea aspera.",
+        "insertion": "Unites into a thick tendon enclosing the patella and continues as the patellar ligament onto the tibial tuberosity.",
+        "innervation": "Femoral Nerve (L2, L3, L4).",
+        "actions": "Sole primary extensor of the knee joint (straightening the leg); rectus femoris also assists hip flexion.",
+        "synergists": "Tensor fasciae latae.",
+        "antagonists": "Posterior hamstrings (knee flexors).",
+        "jointsCrossed": "Synovial knee joint (and hip joint via biarticular rectus femoris).",
+        "role": "Absorbs landing shock, locks the knee during standing, and drives kicking, jumping, and uphill climbing.",
+        "curriculumImportance": "Its tendon wraps around the sesamoid patella to boost knee mechanical leverage, acting antagonistically to the hamstrings.",
+        "functionDesc": "The most powerful knee extensor straightening the leg; central to kicking, jumping, rising, and stabilizing upright stance.",
+        "examNote": "The quadriceps tendon encloses the patella and continues as the patellar ligament to the tibial tuberosity; without the patella, knee extension force would drop by one-third."
+      },
+      "hamstrings_sartorius": {
+        "name": "Hamstrings & Sartorius (Posterior Thigh)",
+        "englishName": "Biceps Femoris, Semitendinosus, Semimembranosus & Sartorius",
+        "muscleType": "Long biarticular strap-like voluntary striated skeletal muscles",
+        "location": "Posterior thigh compartment (hamstrings), with sartorius crossing obliquely from hip to medial knee.",
+        "origin": "Hamstrings: ischial tuberosity of pelvis. Sartorius: anterior superior iliac spine (ASIS).",
+        "insertion": "Hamstrings: fibular head and medial tibia. Sartorius: upper medial tibia (pes anserinus).",
+        "innervation": "Sciatic Nerve (L5–S2) for hamstrings; Femoral Nerve for sartorius.",
+        "actions": "Hamstrings: powerfully flex knee and extend hip. Sartorius: flexes and externally rotates hip and knee (cross-legged sitting).",
+        "synergists": "Gastrocnemius assists knee flexion.",
+        "antagonists": "Quadriceps femoris (direct knee extensor).",
+        "jointsCrossed": "Both hip and knee joints (classic two-joint muscles).",
+        "role": "Decelerates leg swing during sprinting, protects the ACL from tearing, and coordinates complex lower-limb motion.",
+        "curriculumImportance": "Sartorius is the longest strap muscle in the human body; hamstrings illustrate two-joint muscles acting across hip and knee.",
+        "functionDesc": "Flexes the knee backward and extends the hip; sartorius is the body's longest ribbon-like muscle for cross-legged posture.",
+        "examNote": "Posterior hamstrings cross two joints (hip and knee) and work directly as antagonists to the anterior quadriceps femoris."
+      },
+      "gastrocnemius_achilles": {
+        "name": "Gastrocnemius (Calf Muscle) & Achilles Tendon",
+        "englishName": "Gastrocnemius, Soleus & Calcaneal Tendon",
+        "muscleType": "Two-headed calf skeletal muscles anchored to the thickest, strongest tendon in the human body",
+        "location": "Posterior compartment of the lower leg behind the tibia and fibula.",
+        "origin": "Gastrocnemius medial and lateral heads from distal femoral condyles; soleus from posterior tibia and fibula.",
+        "insertion": "Posterior calcaneal tuberosity (heel bone) via the thick Achilles (calcaneal) tendon.",
+        "innervation": "Tibial Nerve (S1–S2 branch of sciatic nerve).",
+        "actions": "Plantarflexion of the ankle (pointing toes downward and lifting heel off the ground) and assists knee flexion.",
+        "synergists": "Soleus, tibialis posterior, and deep calf muscles.",
+        "antagonists": "Tibialis anterior (dorsiflexor lifting the forefoot).",
+        "jointsCrossed": "Knee joint, ankle joint, and subtalar tarsal joints.",
+        "role": "Propels the body upward and forward in every walking stride, jump, and tiptoe stance while absorbing impact.",
+        "curriculumImportance": "Achilles tendon is a major high school biology topic: connects gastrocnemius to the calcaneus; rupture causes & clinical treatments.",
+        "functionDesc": "Calf muscle driving ankle plantarflexion to lift the heel during walking and jumping via the Achilles tendon anchored to the heel bone.",
+        "examNote": "High-yield exam topic—Achilles tendon rupture causes: sudden violent exertion, abrupt gastrocnemius contraction, or loss of elasticity. Symptoms: inability to walk, heavy leg, sharp pain. Treatment: anti-inflammatory drugs, painkillers, medical splint/cast, or surgery for complete tears."
+      },
+      "cerebrum_lobes": {
+        "name": "Cerebrum & Cerebral Cortex (4 Lobes)",
+        "englishName": "Cerebrum • Frontal, Parietal, Temporal & Occipital Lobes",
+        "classification": "Largest & Highest Division of the Central Nervous System (Two Cerebral Hemispheres)",
+        "location": "Occupies the anterior and middle cranial fossae and most of the cranial vault.",
+        "structure": "Outer cerebral cortex of gray matter (cell bodies & dendrites), inner white matter of myelinated axons, Corpus Callosum bridge linking hemispheres, plus thalamus and hypothalamus.",
+        "landmarks": "Frontal lobe (voluntary motor cortex, memory, Broca's speech), Parietal lobe (touch, heat, cold, pain sensation), Temporal lobe (hearing, smell, taste, memory), Occipital lobe (vision processing).",
+        "functions": "Controls all voluntary movements, interprets sensory input from every sense organ, and governs thought, reasoning, memory, emotion, and language.",
+        "cranialSpinalDetails": "Projects descending corticospinal (pyramidal) motor tracts that decussate (cross over) in the medulla oblongata to control the opposite side of the body.",
+        "autonomicRelations": "The hypothalamus serves as the master control hub of the autonomic nervous system and releases neurohormones regulating the pituitary gland.",
+        "curriculumImportance": "Highest cognitive and motor control center in the curriculum; hypothalamic control of the pituitary links nervous and endocrine coordination.",
+        "functionDesc": "Frontal lobe (voluntary motion, speech, memory), Parietal (general cutaneous senses), Temporal (hearing & smell), Occipital (vision & image processing).",
+        "examNote": "Contains ~86 billion neurons; motor centers in the right frontal lobe control muscles on the left side of the body due to fiber decussation in the brainstem."
+      },
+      "cerebellum_balance": {
+        "name": "Cerebellum (Balance & Coordination)",
+        "englishName": "Cerebellum • Equilibrium Center",
+        "classification": "Hindbrain Structure with Two Hemispheres & Central Vermis",
+        "location": "Posterior cranial fossa beneath the occipital lobes and behind the brainstem.",
+        "structure": "Deeply folded cerebellar cortex with branching white matter ('Arbor Vitae' / Tree of Life), deep nuclei, and millions of Purkinje coordinating neurons.",
+        "landmarks": "Two cerebellar hemispheres, central vermis, three pairs of cerebellar peduncles linking it to the brainstem.",
+        "functions": "Maintains body equilibrium, fine-tunes coordinated contractions among opposing muscles, and regulates subconscious muscle tone during standing and walking.",
+        "cranialSpinalDetails": "Receives continuous subconscious input from the inner ear semicircular canals, muscle spindles, Golgi tendon organs, and eyes.",
+        "autonomicRelations": "Works with brainstem vestibular nuclei to adjust posture-related blood pressure and breathing shifts.",
+        "curriculumImportance": "Classic exam question: Which organ maintains balance during movement? The cerebellum, working with the inner ear and skeletal muscles.",
+        "functionDesc": "Maintains equilibrium and coordinates smooth voluntary muscle contractions together with the inner ear and skeletal muscles without initiating motion itself.",
+        "examNote": "Cerebellar damage causes ataxia (loss of coordination and staggering gait) without muscle paralysis—muscles still contract, but movements become uncoordinated."
+      },
+      "brainstem_medulla": {
+        "name": "Brainstem & Medulla Oblongata (Vital Centers)",
+        "englishName": "Midbrain, Pons & Medulla Oblongata",
+        "classification": "Vital Bridge Linking Cerebral Hemispheres & Spinal Cord",
+        "location": "Base of skull extending through the foramen magnum of the occipital bone to become the spinal cord.",
+        "structure": "Comprises the Midbrain, Pons, Medulla Oblongata, and Reticular Formation.",
+        "landmarks": "Rhythmic respiratory center, cardiac rate center, vasomotor blood-pressure center, plus swallowing, vomiting, coughing, and sneezing reflex centers.",
+        "functions": "Governs vital involuntary survival functions, relays all ascending sensory and descending motor tracts, and serves as the site of pyramidal tract decussation.",
+        "cranialSpinalDetails": "Gives rise to Cranial Nerves III through XII, most notably the Vagus Nerve (CN X).",
+        "autonomicRelations": "Houses central parasympathetic nuclei that release acetylcholine to slow heart rate, stimulate digestion, and constrict pupils.",
+        "curriculumImportance": "The medulla oblongata houses vital autonomic centers; injury to it causes immediate death by arresting heartbeat and respiration.",
+        "functionDesc": "Houses vital involuntary autonomic centers (breathing, heartbeat, vascular tone, swallowing, vomiting) and major nerve relay tracts.",
+        "examNote": "Why is injury to the medulla oblongata immediately fatal? Because it contains the automatic vital centers controlling heart rate, breathing rhythm, and arterial blood pressure."
+      },
+      "spinal_cord_cns": {
+        "name": "Spinal Cord & Meninges (Spinal Canal)",
+        "englishName": "Medulla Spinalis • Reflex & Relay Cord",
+        "classification": "Cylindrical Central Nervous Cord Protected Inside the Vertebral Canal",
+        "location": "Runs inside the neural canal of the spine from the foramen magnum down to L1/L2 (~45 cm long).",
+        "structure": "Inner butterfly/H-shaped gray matter (dorsal sensory horn, ventral motor horn, lateral autonomic horn), central canal with CSF, surrounded by outer myelinated white matter.",
+        "landmarks": "Cervical and lumbar enlargements, conus medullaris, cauda equina, and three meninges (dura, arachnoid, and pia mater).",
+        "functions": "Relays sensory impulses to the brain, conducts motor commands from brain to muscles, and acts as the primary hub for rapid spinal reflex arcs.",
+        "cranialSpinalDetails": "Gives rise to 31 pairs of spinal nerves; each exits via a dorsal sensory root and a ventral motor root.",
+        "autonomicRelations": "T1–L2 lateral horns originate the sympathetic nervous system; S2–S4 sacral segments originate the pelvic parasympathetic outflow.",
+        "curriculumImportance": "Spinal reflex arc pathway: sensory receptor -> afferent sensory neuron -> interneuron in gray matter -> efferent motor neuron -> effector (muscle/gland).",
+        "functionDesc": "Extends ~45 cm inside the spinal canal, relaying neural impulses and executing rapid involuntary spinal reflexes.",
+        "examNote": "Brain vs Spinal Cord contrast: In the cerebrum, gray matter is outer and white matter is inner; in the spinal cord, H-shaped gray matter is inner and white matter is outer. Dorsal root = always sensory; ventral root = always motor."
+      },
+      "cranial_nerves": {
+        "name": "Cranial Nerves (12 Pairs)",
+        "englishName": "Nervi Craniales (I Olfactory to XII Hypoglossal)",
+        "classification": "12 Pairs of Symmetrical Peripheral Nerves Emerging Directly from Brain & Brainstem",
+        "location": "Exit through skull-base foramina to serve eyes, ears, tongue, face, larynx, chest, and abdomen.",
+        "structure": "Purely sensory (I Olfactory, II Optic, VIII Vestibulocochlear), purely motor (III, IV, VI eye movers, XI Accessory, XII Hypoglossal), and mixed sensory-motor (V Trigeminal, VII Facial, IX Glossopharyngeal, X Vagus).",
+        "landmarks": "Optic chiasm (II), Facial Nerve VII (expressions/saliva), and Vagus Nerve X descending as far as the colon.",
+        "functions": "Transmits special senses (vision, hearing, balance, smell, taste), powers facial expression, chewing, and speech, and delivers parasympathetic control to heart and gut.",
+        "cranialSpinalDetails": "Distributed across head and neck except the Vagus nerve, which descends into the thoracic and abdominal cavities.",
+        "autonomicRelations": "The Vagus Nerve (CN X) carries ~75% of all body parasympathetic fibers, releasing acetylcholine to slow heart rate, lower blood pressure, and stimulate digestion.",
+        "curriculumImportance": "The Vagus nerve regulates heart rate in hormonal/autonomic coordination; knowing the 12 cranial nerve pairs is core nervous-system biology.",
+        "functionDesc": "Twelve pairs of nerves emerging from the brain to serve head, neck, and viscera—led by the Vagus nerve (CN X) innervating heart, lungs, stomach, and gut.",
+        "examNote": "The Vagus Nerve (CN X) is the longest cranial nerve; its direct parasympathetic action on the heart's SA Node decreases both heart rate and contraction force."
+      },
+      "brachial_plexus": {
+        "name": "Brachial Plexus & Upper Limb Nerves",
+        "englishName": "Plexus Brachialis • Radial, Median, Ulnar & Musculocutaneous",
+        "classification": "Interwoven Peripheral Nerve Network from Roots C5 - T1",
+        "location": "Extends from lower neck through the axilla into the entire arm, forearm, and hand.",
+        "structure": "Formed from 5 roots uniting into 3 trunks, splitting into 6 divisions, forming 3 cords that give off 5 major terminal nerves.",
+        "landmarks": "Radial nerve (posterior humerus), Median nerve (carpal tunnel), Ulnar nerve (behind medial elbow), Musculocutaneous, and Axillary nerves.",
+        "functions": "Supplies motor drive to all shoulder, arm, forearm, and hand muscles and returns touch, temperature, and pain sensation from the upper limb.",
+        "cranialSpinalDetails": "Supplies fine digital nerves enabling precision grip, writing, and skilled finger dexterity.",
+        "autonomicRelations": "Carries sympathetic vasomotor and sudomotor fibers regulating blood flow and palmar sweating.",
+        "curriculumImportance": "Demonstrates how nervous and muscular systems integrate to transmit spinal motor commands to limb effectors.",
+        "functionDesc": "Nerve plexus emerging from cervical/upper-thoracic spinal roots to supply motor control and sensation across the entire upper limb.",
+        "examNote": "Compression of the Median Nerve inside the carpal tunnel causes Carpal Tunnel Syndrome (numbness & weak grip); the Radial Nerve innervates elbow and wrist extensors."
+      },
+      "sciatic_nerve": {
+        "name": "Sciatic Nerve (Longest & Thickest Nerve)",
+        "englishName": "Nervus Ischiadicus • Tibial & Common Fibular",
+        "classification": "Longest, Thickest & Widest Single Nerve in the Entire Human Body (~2 cm wide)",
+        "location": "Arises from the lumbosacral plexus, passes through the greater sciatic notch beneath piriformis, and runs down the posterior thigh to leg and foot.",
+        "structure": "Formed by spinal roots L4, L5, S1, S2, S3; splits at the popliteal fossa behind the knee into the Tibial and Common Peroneal (Fibular) nerves.",
+        "landmarks": "Deep gluteal pathway, popliteal fossa, tibial branch to calf, and common fibular nerve wrapping the fibular neck.",
+        "functions": "Supplies full motor innervation to posterior thigh hamstrings and all leg and foot muscles, plus sensation for most of the leg and sole.",
+        "cranialSpinalDetails": "Innervates calf and plantar muscles and terminates as cutaneous sensory branches to the toes.",
+        "autonomicRelations": "Carries vasomotor autonomic fibers maintaining lower-limb blood perfusion and foot temperature.",
+        "curriculumImportance": "Longest and thickest human nerve; key to exam questions on lumbar disc herniation pressing on nerve roots.",
+        "functionDesc": "The longest and thickest single nerve in the human body, extending from the pelvis down to the foot to power movement and sensation.",
+        "examNote": "Herniation of lumbar discs (L4–L5 or L5–S1) mechanically compresses sciatic nerve roots, producing sharp radiating Sciatica pain down the leg."
+      },
+      "spinal_nerves_total": {
+        "name": "Spinal Nerves (31 Pairs)",
+        "englishName": "Nervi Spinales • 8C, 12T, 5L, 5S, 1Co",
+        "classification": "31 Symmetrical Pairs of Mixed (Sensory & Motor) Peripheral Nerves",
+        "location": "Exit the spinal cord through intervertebral foramina along the entire column to serve skin, muscles, and viscera.",
+        "structure": "8 cervical + 12 thoracic + 5 lumbar + 5 sacral + 1 coccygeal = 31 pairs (62 nerves). Each forms from a dorsal sensory root (with ganglion) and a ventral motor root.",
+        "landmarks": "Dorsal sensory root & ganglion (afferent), ventral motor root (efferent), mixed spinal trunk.",
+        "functions": "Carries afferent sensory impulses from skin, muscles, and organs to the spinal cord and efferent motor commands back to skeletal muscles and glands.",
+        "cranialSpinalDetails": "Forms specialized nerve plexuses: cervical (neck/diaphragm), brachial (arm), thoracic intercostal (chest/abdomen), and lumbar/sacral (pelvis/legs).",
+        "autonomicRelations": "Thoracolumbar segments (T1–L2) carry sympathetic ('fight-or-flight') fibers; sacral segments (S2–S4) carry pelvic parasympathetic ('rest-and-digest') fibers.",
+        "curriculumImportance": "Classic numerical comparison: All 31 pairs (62 nerves) of spinal nerves are mixed, unlike the 12 cranial pairs which include purely sensory, purely motor, and mixed nerves.",
+        "functionDesc": "8 cervical + 12 thoracic + 5 lumbar + 5 sacral + 1 coccygeal pairs—all mixed sensory-motor nerves linking the CNS to the entire body.",
+        "examNote": "Mandatory comparison: All 31 pairs of spinal nerves are strictly mixed (sensory dorsal + motor ventral roots), whereas cranial nerves (12 pairs) can be purely sensory, purely motor, or mixed."
+      }
+    },
+    "quizQuestions": [
+      {
+        "question": "How many bones of the thoracic cage & shoulder girdle attach directly or indirectly to the sternum?",
+        "topic": "Skeletal System",
+        "options": [
+          "20 bones (10 pairs of ribs)",
+          "22 bones (20 ribs + 2 clavicles)",
+          "24 bones (all ribs)",
+          "12 bones"
+        ],
+        "correctIndex": 1,
+        "explanation": "Attaching anteriorly to the sternum are: 2 clavicles + the first 10 pairs of ribs (20 ribs: 7 direct true pairs + 3 indirect false pairs) = 22 bones."
+      },
+      {
+        "question": "During complete muscle contraction according to Huxley's sliding-filament theory, which zone completely disappears?",
+        "topic": "Muscular System",
+        "options": [
+          "Light band (I band)",
+          "Dark band (A band)",
+          "H zone (Hensen's zone)",
+          "Distance between Z-lines"
+        ],
+        "correctIndex": 2,
+        "explanation": "The H zone contains only myosin filaments; during maximal contraction, actin filaments slide inward to meet at the center, causing the H zone to vanish."
+      },
+      {
+        "question": "Which of the following is the longest and thickest single nerve in the human body?",
+        "topic": "Nervous System",
+        "options": [
+          "Vagus Nerve (CN X)",
+          "Sciatic Nerve",
+          "Radial Nerve",
+          "Spinal Accessory Nerve"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Sciatic Nerve is the longest and thickest nerve in the body, arising from the lumbosacral plexus and extending down to the leg and foot."
+      },
+      {
+        "question": "What happens if ATP molecules are depleted immediately after muscle contraction?",
+        "topic": "Muscular System",
+        "options": [
+          "Immediate muscle relaxation occurs",
+          "Myosin cross-bridges fail to detach from actin, causing painful muscle cramp/rigor",
+          "Actin and myosin filaments disintegrate",
+          "Calcium ion influx increases"
+        ],
+        "correctIndex": 1,
+        "explanation": "ATP is required to break the cross-bridge attachment between myosin heads and actin; lack of ATP locks cross-bridges together, causing painful muscle cramps."
+      },
+      {
+        "question": "Into which bony cavity does the proximal head of the femur articulate?",
+        "topic": "Skeletal System",
+        "options": [
+          "Glenoid Cavity",
+          "Acetabulum",
+          "Trochlear Notch of Ulna",
+          "Vertebral Neural Canal"
+        ],
+        "correctIndex": 1,
+        "explanation": "The femoral head fits securely into the deep Acetabulum of the pelvic girdle, whereas the humeral head fits into the shallow Glenoid Cavity of the scapula."
+      }
+    ],
+    "facts": [
+      "Three systems cooperate to produce human movement: the Skeletal System (levers & joints), the Muscular System (contractile force), and the Nervous System (motor commands & neural impulses).",
+      "The human vertebral column consists of 33 vertebrae yet only 26 bones, because the 5 sacral vertebrae fuse into 1 sacrum and the 4 coccygeal vertebrae fuse into 1 coccyx.",
+      "Vertebra #17 (the 10th thoracic vertebra T10) sits at the exact midpoint of the spinal column—preceded by 16 vertebrae above and followed by 16 vertebrae below.",
+      "The wrist (carpals) contains 8 bones arranged in two rows, whereas the ankle (tarsals) contains 7 irregular bones—the largest of which is the heel bone (calcaneus) anchored by the Achilles tendon."
+    ]
+  },
+  "encyclopediaData": {
+    "systems": {
+      "circulatory": "Cardiovascular System & Heart",
+      "respiratory": "Respiratory System & Lungs",
+      "digestive": "Digestive System, Liver & Pancreas",
+      "urinary": "Urinary & Excretory System",
+      "endocrine": "Endocrine System & Hormones",
+      "lymphatic_immune": "Lymphatic & Immune System"
+    },
+    "organs": {
+      "heart_organ": {
+        "name": "The Heart",
+        "englishName": "Cor • Four-Chambered Muscular Pump",
+        "location": "Within the thoracic cavity (mediastinum) between the lungs, tilted slightly left and protected by the rib cage and sternum.",
+        "classification": "Hollow involuntary striated muscular organ (unique cardiac muscle).",
+        "structure": "Composed of four chambers (two thin-walled atria and two thick-walled ventricles, especially the left). Enclosed by the pericardium for protection and friction reduction.",
+        "landmarks": "Tricuspid valve, Bicuspid (Mitral) valve, Aortic valve, Pulmonary valve, Sinoatrial (SA) node (pacemaker), Atrioventricular (AV) node, Bundle of His & Purkinje fibers.",
+        "primaryFunction": "A double muscular pump driving deoxygenated blood to the lungs and oxygenated blood to all body cells.",
+        "secondaryFunction": "Generates arterial blood pressure and regulates distribution in coordination with autonomic nerves and hormones.",
+        "relations": "Connects to the aorta, pulmonary artery, superior/inferior venae cavae, and four pulmonary veins; innervated by the Vagus nerve (slows beat) and sympathetic nerves (accelerates beat).",
+        "examNote": "The Sinoatrial (SA) Node embedded in the right atrial wall beats spontaneously (myogenic) without neural input, though its rate is modulated by Vagus/sympathetic nerves and adrenaline/thyroxine."
+      },
+      "blood_vessels": {
+        "name": "Blood Vessels",
+        "englishName": "Arteries, Veins & Micro-Capillaries",
+        "location": "Continuous vascular network spanning every organ and tissue across the body.",
+        "classification": "Vital transport conduits: elastic pulsating arteries, non-pulsating valved veins, and microscopic exchange capillaries.",
+        "structure": "Arteries and veins have 3 layers (outer fibrous, middle smooth muscle, inner endothelium). Capillaries consist of a single endothelial cell layer.",
+        "landmarks": "Venous valves (prevent backflow against gravity) and microscopic capillary pores for gas and nutrient exchange.",
+        "primaryFunction": "Transports oxygen, nutrients, hormones, and metabolic wastes while maintaining arterial blood pressure.",
+        "relations": "Connect directly to the heart and wrap densely around lung alveoli, intestinal villi, and kidney nephrons.",
+        "examNote": "One-way venous valves in lower-limb veins prevent downward blood backflow, aided by contracting surrounding skeletal muscles acting as a muscle pump."
+      },
+      "lungs_organ": {
+        "name": "Lungs & Alveoli",
+        "englishName": "Pulmones • Gas Exchange Organs",
+        "location": "Fill most of the thoracic cavity flanking the heart above the diaphragm.",
+        "classification": "Spongy elastic respiratory organs enclosed in a double-layered pleural membrane.",
+        "structure": "Right lung has 3 lobes; left lung has 2 lobes to accommodate the cardiac notch. Packed with millions of alveoli wrapped in dense capillary beds.",
+        "landmarks": "Trachea, bronchi, bronchioles, alveoli, and visceral/parietal pleura.",
+        "primaryFunction": "Gas exchange: supplying blood with O₂ and removing CO₂ and water vapor.",
+        "relations": "Rest upon the diaphragm and are shielded by the rib cage; ventilated by the diaphragm and external/internal intercostal muscles.",
+        "examNote": "Breathing relies on thoracic air-pressure gradients: diaphragm contraction flattens downward and ribs swing forward/laterally, expanding thoracic volume and drawing air inward during inhalation."
+      },
+      "stomach_organ": {
+        "name": "The Stomach",
+        "englishName": "Gaster • Mechanical & Protein Digestion",
+        "location": "Upper left quadrant of the abdominal cavity directly beneath the diaphragm.",
+        "classification": "Distensible J-shaped muscular sac.",
+        "structure": "Thick muscular wall with 3 smooth muscle layers lined by mucosa secreting hydrochloric acid (HCl) and inactive pepsinogen.",
+        "landmarks": "Cardiac orifice & sphincter, fundus, body, pyloric orifice & sphincter.",
+        "primaryFunction": "Mechanical churning via peristalsis and chemical protein digestion by active pepsin in an acidic medium (pH 1.5–2.5).",
+        "relations": "Connects superiorly to the esophagus and inferiorly to the duodenum (small intestine); secretes the hormone gastrin.",
+        "examNote": "HCl is essential to convert inactive pepsinogen into active pepsin, halt salivary amylase (ptyalin), and kill ingested microbes."
+      },
+      "liver_gallbladder": {
+        "name": "Liver & Gallbladder",
+        "englishName": "Hepar et Vesica Biliaris • Metabolic Hub",
+        "location": "Largest gland in the body, occupying the upper right abdominal quadrant beneath the diaphragm.",
+        "classification": "Exocrine accessory digestive gland & primary metabolic chemical center.",
+        "structure": "Large right lobe and smaller left lobe connected to hepatic and common bile ducts; bile is stored in the gallbladder.",
+        "landmarks": "Hepatic portal vein, hepatic artery, common bile duct.",
+        "primaryFunction": "Secretes bile to emulsify fats into tiny droplets, stores glycogen, detoxifies blood, and synthesizes plasma proteins.",
+        "relations": "Receives nutrient-rich venous blood from the gut via the hepatic portal vein; regulated by insulin and glucagon.",
+        "examNote": "Bile contains no digestive enzymes; instead it emulsifies fats into fine droplets to greatly expand surface area for pancreatic lipase."
+      },
+      "pancreas_organ": {
+        "name": "The Pancreas",
+        "englishName": "Pancreas • Dual Exocrine & Endocrine Gland",
+        "location": "Transversely positioned behind the stomach within the C-curve of the duodenum.",
+        "classification": "Mixed gland (both exocrine ducted and endocrine ductless).",
+        "structure": "Exocrine acini secrete pancreatic juice (sodium bicarbonate, amylase, trypsinogen, lipase); endocrine Islets of Langerhans release blood-glucose hormones.",
+        "landmarks": "Islets of Langerhans: Beta cells (secrete insulin to lower blood glucose) and Alpha cells (secrete glucagon to raise blood glucose).",
+        "primaryFunction": "Digests all major food macromolecules in the small intestine and maintains blood glucose homeostasis (80–120 mg/100 cm³).",
+        "relations": "Joins the duodenum via the pancreatic duct; stimulated hormonally by secretin and cholecystokinin (CCK) from the intestinal wall.",
+        "examNote": "Starling discovered chemical hormonal control when he severed nerves to the pancreas yet observed pancreatic secretion continuing as soon as chyme reached the duodenum."
+      },
+      "kidneys_organ": {
+        "name": "Kidneys & Nephrons",
+        "englishName": "Renes • Filtration & Osmoregulation",
+        "location": "Upper posterior abdominal cavity flanking the lumbar spine behind the peritoneum.",
+        "classification": "Primary excretory organs filtering blood plasma and regulating water/salt homeostasis.",
+        "structure": "Bean-shaped organs comprising outer cortex, inner medulla, and renal pelvis; each kidney contains roughly one million nephrons.",
+        "landmarks": "Bowman's capsule, glomerulus, proximal convoluted tubule, Loop of Henle, distal convoluted tubule, collecting duct.",
+        "primaryFunction": "Filters plasma, reclaims vital nutrients/water via selective reabsorption, and excretes nitrogenous wastes (urea, uric acid).",
+        "relations": "Connected to renal artery, renal vein, and ureters; regulated by hypothalamic ADH and adrenal cortical aldosterone.",
+        "examNote": "Antidiuretic Hormone (ADH) acts on kidney tubules to boost water reabsorption, reducing urine volume, concentrating urine, and raising blood pressure."
+      },
+      "pituitary_gland": {
+        "name": "Pituitary Gland (Master Gland)",
+        "englishName": "Hypophysis • Neuroendocrine Hub",
+        "location": "Beneath the brain attached to the hypothalamus and nestled safely inside the Sella Turcica of the sphenoid bone.",
+        "classification": "Master endocrine gland controlling most other endocrine glands.",
+        "structure": "Adenohypophysis (anterior & intermediate lobes) and Neurohypophysis (posterior lobe & infundibular stalk).",
+        "landmarks": "Growth Hormone (GH), tropic hormones (TSH, ACTH, FSH, LH, Prolactin), and posterior neurohormones (ADH, Oxytocin).",
+        "primaryFunction": "Regulates growth, metabolism, reproduction, uterine contractions, blood pressure, and plasma osmolarity.",
+        "relations": "Coordinates the nervous system with the endocrine system directly via the hypothalamus.",
+        "examNote": "Excess GH in childhood causes gigantism, deficiency causes dwarfism; excess GH in adults causes acromegaly (enlargement of distal facial and limb bones)."
+      },
+      "thyroid_gland": {
+        "name": "Thyroid Gland",
+        "englishName": "Glandula Thyroidea • Metabolic Regulator",
+        "location": "Anterior neck wrapping around the trachea just below the larynx.",
+        "classification": "Reddish follicular endocrine gland encased in connective tissue.",
+        "structure": "Two lateral lobes bridged by an isthmus; microscopic follicles secrete thyroxine and calcitonin.",
+        "landmarks": "Thyroxine hormone (iodine-containing) and Calcitonin hormone (lowers blood calcium and blocks bone calcium resorption).",
+        "primaryFunction": "Controls basal metabolic rate, physical/mental growth, monosaccharide absorption, and blood calcium balance.",
+        "relations": "Embedded on its posterior surface lie the four parathyroid glands secreting Parathormone (PTH, antagonist of calcitonin).",
+        "examNote": "Severe childhood thyroxine deficiency causes cretinism (stunted physical, mental, and sexual growth); adult deficiency causes myxedema; excess causes exophthalmic goiter."
+      },
+      "adrenal_glands": {
+        "name": "Adrenal Glands (Suprarenal)",
+        "englishName": "Glandulae Suprarenales • Cortex & Medulla",
+        "location": "Perched directly atop both right and left kidneys.",
+        "classification": "Dual functional & anatomical endocrine glands (outer cortex + inner medulla).",
+        "structure": "Outer cortex secretes lipid-based steroid hormones; inner medulla secretes rapid-acting amine emergency hormones.",
+        "landmarks": "Cortex: glucocorticoids (cortisone), mineralocorticoids (aldosterone), sex steroids. Medulla: adrenaline & noradrenaline.",
+        "primaryFunction": "Manages stress and emergency ('fight-or-flight') responses, mineral balance (Na⁺/K⁺), and blood pressure.",
+        "relations": "Cortex is controlled hormonally by pituitary ACTH; medulla is innervated directly by sympathetic preganglionic nerves.",
+        "examNote": "Aldosterone promotes renal sodium reabsorption and potassium excretion in the kidneys to maintain blood ionic homeostasis."
+      },
+      "spleen_thymus": {
+        "name": "Spleen & Thymus Gland",
+        "englishName": "Splen et Thymus • Immune Organs",
+        "location": "Spleen: upper left abdomen; Thymus: atop the trachea superior to the heart behind the sternum.",
+        "classification": "Primary and peripheral lymphoid organs essential to adaptive and cellular immunity.",
+        "structure": "Spleen contains lymphoid tissue rich in macrophages and lymphocytes; thymus secretes thymosin hormone.",
+        "landmarks": "Thymosin hormone: matures stem lymphocytes into T-cells and differentiates T_H, T_C, and T_S subsets.",
+        "primaryFunction": "Destroys senescent red blood cells to recycle iron (spleen) and trains & matures T-lymphocytes (thymus).",
+        "relations": "Integrated into lymphatic vessels and systemic circulation; collaborate directly with red bone marrow.",
+        "examNote": "The spleen serves as the blood filter and 'graveyard' of aged red blood cells, while the thymus is the maturation academy of cell-mediated immunity."
+      },
+      "bone_marrow_lymphnodes": {
+        "name": "Red Bone Marrow & Lymph Nodes",
+        "englishName": "Medulla Ossium Rubra et Nodi Lymphatici",
+        "location": "Red bone marrow resides in flat bones & long-bone epiphyses; lymph nodes lie along lymphatic vessels.",
+        "classification": "Primary hematopoietic lymphoid tissue & secondary lymph-filtering organs.",
+        "structure": "Lymph nodes are partitioned into sinuses packed with B-cells, T-cells, and macrophages.",
+        "landmarks": "Red bone marrow: factory for RBCs, WBCs, and platelets, and maturation site of B-cells and Natural Killer (NK) cells.",
+        "primaryFunction": "Generates and matures blood & immune cells and filters microbes and cellular debris from lymph before returning it to blood.",
+        "relations": "Directly unites the skeletal, circulatory, and immune systems into one cooperative network.",
+        "examNote": "Bones provide more than mechanical support and protection—via red bone marrow, they manufacture blood cells and the body's primary immune defenses."
+      }
+    }
+  },
+  "boneStudioData": {
+    "vert_c1_atlas": {
+      "name": "First Cervical Vertebra - Atlas (C1)",
+      "badge": "C1 • Nodding Motion ('Yes')",
+      "articulation": "Articulates superiorly with the occipital condyles via synovial joints and inferiorly with the odontoid peg (dens) of Axis (C2).",
+      "examTrivia": "Completely lacks a vertebral body and spinous process; supports the skull and allows forward/backward nodding.",
+      "landmarks": {
+        "anterior_arch": {
+          "name": "Anterior Arch",
+          "desc": "Anterior bony bridge articulating internally with the odontoid process of C2."
+        },
+        "neural_foramen": {
+          "name": "Vertebral Foramen",
+          "desc": "Wide bony ring allowing safe passage of the spinal cord and lower brainstem."
+        },
+        "sup_facets": {
+          "name": "Superior Articular Facets",
+          "desc": "Two concave oval sockets receiving the occipital condyles of the skull."
+        },
+        "transverse_c1": {
+          "name": "Transverse Processes",
+          "desc": "Lateral projections pierced by foramina for the vertebral arteries supplying the brain."
+        },
+        "posterior_tubercle": {
+          "name": "Posterior Tubercle",
+          "desc": "Small posterior bump replacing the absent spinous process."
+        }
+      }
+    },
+    "vert_c2_axis": {
+      "name": "Second Cervical Vertebra - Axis (C2)",
+      "badge": "C2 • Head Rotation ('No')",
+      "articulation": "Articulates with Atlas (C1) via the median atlanto-axial synovial pivot joint and inferiorly with C3 via an intervertebral disc.",
+      "examTrivia": "Its vertical Odontoid Process (Dens) projects up into the Atlas ring as a pivot enabling side-to-side head rotation.",
+      "landmarks": {
+        "dens": {
+          "name": "Odontoid Process (Dens)",
+          "desc": "Vertical tooth-like pivot around which the Atlas rotates ('No' motion)."
+        },
+        "c2_body": {
+          "name": "Vertebral Body (Centrum)",
+          "desc": "Sturdy anterior bone supporting neck stability and head weight."
+        },
+        "c2_spinous": {
+          "name": "Bifid Spinous Process",
+          "desc": "Split posterior spine anchoring strong cervical extensor muscles."
+        },
+        "c2_transverse": {
+          "name": "Transverse Process",
+          "desc": "Lateral projection pierced by the transverse foramen for the vertebral artery."
+        }
+      }
+    },
+    "vert_c4_typical": {
+      "name": "Typical Cervical Vertebra (C3 - C7)",
+      "badge": "Articulated Cervical • C3–C7",
+      "articulation": "Articulates with adjacent vertebrae via intervertebral discs and matching synovial facet joints.",
+      "examTrivia": "Cervical vertebrae are distinguished by small vertebral bodies and transverse foramina carrying vertebral arteries to the brain.",
+      "landmarks": {
+        "centrum": {
+          "name": "Vertebral Body (Centrum)",
+          "desc": "Thick anterior disc-bearing block supporting head load."
+        },
+        "canal": {
+          "name": "Neural Canal",
+          "desc": "Central opening protecting the spinal cord within the neural arch."
+        },
+        "spinous": {
+          "name": "Spinous Process",
+          "desc": "Sloping posterior projection anchoring cervical ligaments."
+        },
+        "transverse": {
+          "name": "Transverse Process",
+          "desc": "Features the foramen transversarium for vertebral vessels."
+        }
+      }
+    },
+    "vert_t10_median": {
+      "name": "17th Median Vertebra of Spine (T10 Thoracic)",
+      "badge": "Vertebra #17 • Exact Spine Midpoint",
+      "articulation": "Articulates with the 10th pair of ribs and with thoracic vertebrae T9 and T11.",
+      "examTrivia": "Vertebra #17 (T10) divides the 33-vertebra human spine equally: 16 vertebrae lie superior to it and 16 inferior.",
+      "landmarks": {
+        "centrum": {
+          "name": "Thoracic Vertebral Body",
+          "desc": "Heart-shaped body bearing costal facets for rib head articulation."
+        },
+        "rib_facet": {
+          "name": "Costal Articular Facet",
+          "desc": "Socket where the 10th rib head meets the vertebral body."
+        },
+        "spinous_long": {
+          "name": "Long Downward Spinous Process",
+          "desc": "Angled sharply downward to overlap and protect the thoracic spinal cord."
+        },
+        "transverse_t": {
+          "name": "Costal Transverse Process",
+          "desc": "Articulates with the tubercle of the corresponding rib."
+        },
+        "sup_art": {
+          "name": "Superior Articular Process",
+          "desc": "Faces backward and upward to articulate with T9."
+        },
+        "inf_art": {
+          "name": "Inferior Articular Process",
+          "desc": "Faces forward and downward to articulate with T11."
+        }
+      }
+    },
+    "vert_t12_floating": {
+      "name": "Vertebra #19 - Floating Rib Anchor (T12)",
+      "badge": "Vertebra #19 • Floating Rib 12",
+      "articulation": "Connects to the 12th rib pair (floating ribs) and articulates inferiorly with the first lumbar vertebra (L1).",
+      "examTrivia": "Its inferior articular facets transition to the lumbar orientation, bridging chest and abdominal mechanics.",
+      "landmarks": {
+        "centrum": {
+          "name": "Vertebral Body (Centrum)",
+          "desc": "Larger and deeper than upper thoracic vertebrae."
+        },
+        "floating_facet": {
+          "name": "12th Floating Rib Facet",
+          "desc": "Single posterior attachment socket for the short 12th rib."
+        },
+        "canal": {
+          "name": "Neural Canal",
+          "desc": "Houses the lower spinal cord end (conus medullaris) and cauda equina origin."
+        }
+      }
+    },
+    "vert_l5": {
+      "name": "Vertebra #24 - Largest Vertebra (L5 Lumbar)",
+      "badge": "Vertebra #24 • Largest & Heaviest",
+      "articulation": "Articulates superiorly with L4 and inferiorly with the fused sacrum.",
+      "examTrivia": "Vertebra #24 is the last articulated vertebra and the largest single vertebra, built to resist maximal compressive trunk loads.",
+      "landmarks": {
+        "massive_centrum": {
+          "name": "Massive Vertebral Body",
+          "desc": "Largest kidney-shaped bony centrum bearing over 60% of upper-body weight."
+        },
+        "lumbar_canal": {
+          "name": "Triangular Neural Canal",
+          "desc": "Encloses the descending nerve roots of the cauda equina."
+        },
+        "spinous_quad": {
+          "name": "Broad Quadrangular Spinous Process",
+          "desc": "Thick horizontal hatchet-shaped spine anchoring deep lumbar muscles."
+        },
+        "thick_transverse": {
+          "name": "Heavy Transverse Processes",
+          "desc": "Sturdy lateral levers anchored by strong iliolumbar ligaments."
+        },
+        "l5_sup_facet": {
+          "name": "Superior Articular Processes",
+          "desc": "Interlock with the inferior facets of L4."
+        },
+        "l5_inf_facet": {
+          "name": "Inferior Articular Processes",
+          "desc": "Articulate firmly with the superior articular processes of the sacrum."
+        }
+      }
+    },
+    "vert_sacrum": {
+      "name": "Sacrum (5 Fused Vertebrae = 1 Bone)",
+      "badge": "5 Fused Vertebrae = 1 Bone",
+      "articulation": "Articulates laterally with both hip bones (sacroiliac joints), superiorly with L5, and inferiorly with the coccyx.",
+      "examTrivia": "Wide, flat triangular bone formed by fusion of 5 sacral vertebrae into a rigid posterior pelvic wall.",
+      "landmarks": {
+        "sacral_promontory": {
+          "name": "Sacral Promontory",
+          "desc": "Prominent anterior rim supporting the L5–S1 intervertebral disc."
+        },
+        "sacral_foramina": {
+          "name": "Sacral Foramina",
+          "desc": "Four pairs of anterior and posterior openings transmitting sacral spinal nerves."
+        },
+        "sacral_canal": {
+          "name": "Sacral Canal",
+          "desc": "Continuation of the vertebral canal ending at the sacral hiatus."
+        },
+        "auricular_surface": {
+          "name": "Auricular Articular Surface",
+          "desc": "Ear-shaped rough lateral surface locking tightly with the ilium."
+        }
+      }
+    },
+    "vert_coccyx": {
+      "name": "Coccyx (4 Fused Vertebrae = 1 Bone)",
+      "badge": "4 Fused Vertebrae = 1 Bone",
+      "articulation": "Articulates with the sacral apex via a slightly movable cartilaginous joint.",
+      "examTrivia": "Four tiny rudimentary fused vertebrae at the tail tip of the spine; the spinal cord does not pass through them.",
+      "landmarks": {
+        "coccyx_base": {
+          "name": "Coccygeal Base",
+          "desc": "Superior surface articulating with the inferior apex of the sacrum."
+        },
+        "coccyx_cornu": {
+          "name": "Coccygeal Cornua",
+          "desc": "Two small upward horns connected by ligaments to the sacral cornua."
+        },
+        "coccyx_apex": {
+          "name": "Pointed Coccygeal Apex",
+          "desc": "Inferior tip of the spine anchoring pelvic floor muscles."
+        }
+      }
+    },
+    "bone_mandible": {
+      "name": "Mandible (Movable Lower Jaw)",
+      "badge": "Sole Movable Skull Bone",
+      "articulation": "Articulates with the temporal bones via bilateral synovial temporomandibular joints (TMJ).",
+      "examTrivia": "The only movable bone in the skull and face, enabling chewing, speech, and lower teeth support.",
+      "landmarks": {
+        "mandible_condyle": {
+          "name": "Condylar Process",
+          "desc": "Rounded head sitting inside the mandibular fossa of the temporal bone."
+        },
+        "coronoid_proc": {
+          "name": "Coronoid Process",
+          "desc": "Anterior blade-like insertion for the powerful temporalis muscle."
+        },
+        "mandible_ramus": {
+          "name": "Mandibular Ramus",
+          "desc": "Vertical bony plate anchoring the masseter chewing muscle."
+        },
+        "mental_protub": {
+          "name": "Mental Protuberance & Body",
+          "desc": "Horseshoe-shaped horizontal jaw arch carrying the lower teeth."
+        }
+      }
+    },
+    "bone_sternum": {
+      "name": "Sternum (Breastbone)",
+      "badge": "Flat Bone • Anterior Thoracic Shield",
+      "articulation": "Connects superiorly with both clavicles, directly with true rib pairs 1–7, and indirectly with false ribs 8–10.",
+      "examTrivia": "Flat bone tapered below into a cartilaginous xiphoid process that gradually ossifies in adulthood.",
+      "landmarks": {
+        "manubrium": {
+          "name": "Manubrium",
+          "desc": "Broad upper segment articulating with the clavicles and 1st rib pair."
+        },
+        "sternal_angle": {
+          "name": "Sternal Angle (Angle of Louis)",
+          "desc": "Key anatomical ridge marking the level of the 2nd rib articulation."
+        },
+        "sternum_body": {
+          "name": "Sternal Body (Gladiolus)",
+          "desc": "Elongated flat midpiece receiving costal cartilages 3 through 7."
+        },
+        "xiphoid": {
+          "name": "Cartilaginous Xiphoid Process",
+          "desc": "Pointed lower cartilaginous tip anchoring the diaphragm and rectus abdominis."
+        }
+      }
+    },
+    "bone_rib_typical": {
+      "name": "Typical Curved True Rib",
+      "badge": "Curved Bone • Respiratory Pump",
+      "articulation": "Connects posteriorly to thoracic vertebral body and transverse process, and anteriorly to sternum via costal cartilage.",
+      "examTrivia": "Curved bone sloping downward; swings anteriorly and laterally during inhalation to enlarge the chest cavity.",
+      "landmarks": {
+        "rib_head": {
+          "name": "Head of Rib",
+          "desc": "Articulates with adjacent thoracic vertebral bodies and their disc."
+        },
+        "rib_tubercle": {
+          "name": "Rib Tubercle",
+          "desc": "Articulates with the transverse process of the corresponding thoracic vertebra."
+        },
+        "rib_angle": {
+          "name": "Costal Angle",
+          "desc": "Sharp curve bending the rib shaft forward and downward."
+        },
+        "costal_groove": {
+          "name": "Costal Groove",
+          "desc": "Inferior internal channel sheltering intercostal vessels and nerves."
+        },
+        "anterior_end": {
+          "name": "Anterior Costal End",
+          "desc": "Joins the elastic costal cartilage leading to the sternum."
+        }
+      }
+    },
+    "bone_scapula": {
+      "name": "Scapula (Shoulder Blade)",
+      "badge": "Dorsal Triangular Bone • Glenoid Cavity",
+      "articulation": "Articulates superiorly with the clavicle (acromioclavicular joint) and laterally with the humeral head at the glenoid cavity.",
+      "examTrivia": "Flat triangular dorsal bone: broad medial edge, pointed lateral edge bearing the shallow glenoid cavity for the shoulder joint.",
+      "landmarks": {
+        "glenoid_cavity": {
+          "name": "Glenoid Cavity",
+          "desc": "Shallow lateral socket cradling the head of the humerus in the mobile shoulder joint."
+        },
+        "acromion": {
+          "name": "Acromion Process",
+          "desc": "Broad lateral spine projection articulating with the outer clavicle."
+        },
+        "coracoid": {
+          "name": "Coracoid Process",
+          "desc": "Hook-like anterior projection anchoring biceps and pectoralis minor."
+        },
+        "scapular_spine": {
+          "name": "Scapular Spine",
+          "desc": "Prominent posterior ridge dividing supraspinous and infraspinous fossae."
+        },
+        "medial_border": {
+          "name": "Broad Medial Border",
+          "desc": "Vertebral margin anchoring rhomboids and serratus anterior."
+        }
+      }
+    },
+    "bone_clavicle": {
+      "name": "Clavicle (Collarbone)",
+      "badge": "Slender S-Shaped Ventral Strut",
+      "articulation": "Articulates medially with the sternal manubrium and laterally with the acromion of the scapula.",
+      "examTrivia": "Thin S-shaped ventral bone transmitting upper-limb mechanical forces directly to the axial sternum.",
+      "landmarks": {
+        "sternal_end": {
+          "name": "Medial Sternal End",
+          "desc": "Rounded medial tip articulating with the manubrium of sternum."
+        },
+        "acromial_end": {
+          "name": "Lateral Acromial End",
+          "desc": "Flattened outer tip articulating with the scapular acromion."
+        },
+        "shaft": {
+          "name": "S-Curved Clavicular Shaft",
+          "desc": "Attachment bar for deltoid, pectoralis major, and sternocleidomastoid."
+        }
+      }
+    },
+    "bone_humerus": {
+      "name": "Humerus (Upper Arm Bone)",
+      "badge": "Long Bone • Shoulder & Elbow Joints",
+      "articulation": "Proximal head fits into the glenoid cavity; distal trochlea and capitulum articulate with ulna and radius at the elbow.",
+      "examTrivia": "Upper head occupies the shallow glenoid cavity; lower trochlea fits tightly into the ulnar notch to form a uniaxial hinge elbow.",
+      "landmarks": {
+        "humerus_head": {
+          "name": "Spherical Humeral Head",
+          "desc": "Smooth hemisphere resting inside the glenoid cavity."
+        },
+        "deltoid_tuberosity": {
+          "name": "Deltoid Tuberosity",
+          "desc": "Roughened mid-shaft ridge receiving the deltoid shoulder muscle."
+        },
+        "trochlea": {
+          "name": "Trochlea",
+          "desc": "Spool-shaped medial condyle locking into the ulnar trochlear notch."
+        },
+        "capitulum": {
+          "name": "Capitulum",
+          "desc": "Rounded lateral knob articulating with the concave radial head."
+        },
+        "olecranon_fossa": {
+          "name": "Olecranon Fossa",
+          "desc": "Deep posterior hollow receiving the ulnar olecranon when the elbow straightens."
+        }
+      }
+    },
+    "bone_femur": {
+      "name": "Femur (Longest & Strongest Bone)",
+      "badge": "Longest & Heaviest • Acetabulum",
+      "articulation": "Spherical head locks into the deep pelvic acetabulum; distal condyles articulate with tibia and patella at the knee.",
+      "examTrivia": "Longest, heaviest, and strongest bone in the human body, built to endure multiples of body weight during jumping and running.",
+      "landmarks": {
+        "femur_head": {
+          "name": "Spherical Femoral Head",
+          "desc": "Fits deeply and securely inside the pelvic acetabulum."
+        },
+        "femur_neck": {
+          "name": "Femoral Neck",
+          "desc": "Oblique bony bridge channeling trunk weight into the shaft."
+        },
+        "greater_trochanter": {
+          "name": "Greater Trochanter",
+          "desc": "Massive lateral prominence anchoring powerful gluteal muscles."
+        },
+        "femur_shaft": {
+          "name": "Cylindrical Femoral Shaft",
+          "desc": "Thick gently bowed pillar engineered for shock resistance."
+        },
+        "medial_condyle": {
+          "name": "Medial Condyle",
+          "desc": "Large smooth cartilage-capped knob articulating with the tibia."
+        },
+        "lateral_condyle": {
+          "name": "Lateral Condyle",
+          "desc": "Outer distal condyle meeting the tibia and lateral meniscus."
+        },
+        "patellar_surface": {
+          "name": "Patellar Groove",
+          "desc": "Smooth anterior trochlear channel guiding the patella during knee bending."
+        }
+      }
+    },
+    "bone_patella": {
+      "name": "Patella (Kneecap)",
+      "badge": "Sesamoid Bone • Knee Protection",
+      "articulation": "Glides against the distal femoral patellar surface inside the quadriceps femoris tendon.",
+      "examTrivia": "Small rounded sesamoid bone anterior to the knee acting as a fulcrum to boost quadriceps extension leverage.",
+      "landmarks": {
+        "patella_base": {
+          "name": "Superior Patellar Base",
+          "desc": "Broad top edge receiving the quadriceps femoris tendon."
+        },
+        "patella_apex": {
+          "name": "Pointed Inferior Apex",
+          "desc": "Tapered lower tip giving rise to the patellar ligament to the tibia."
+        },
+        "articular_facets": {
+          "name": "Smooth Posterior Articular Facets",
+          "desc": "Thick hyaline-cartilage surface gliding smoothly over the femur."
+        }
+      }
+    },
+    "bone_pelvis": {
+      "name": "Coxal Bone (Half Pelvic Girdle)",
+      "badge": "Ilium + Ischium + Pubis • Acetabulum",
+      "articulation": "Articulates posteriorly with the sacrum, anteriorly with its opposite half at the pubic symphysis, and laterally with the femur.",
+      "examTrivia": "Each half arises from fusion of 3 bones (dorsal ilium, ventral ischium & pubis) meeting at the deep acetabulum.",
+      "landmarks": {
+        "iliac_crest": {
+          "name": "Iliac Crest",
+          "desc": "Broad upper pelvic rim anchoring abdominal wall and gluteal muscles."
+        },
+        "acetabulum": {
+          "name": "Deep Acetabulum",
+          "desc": "Deep hemispherical socket formed by ilium, ischium & pubis cradling the femoral head."
+        },
+        "pubic_symphysis": {
+          "name": "Pubic Symphysis",
+          "desc": "Anterior midline fibrocartilage joint uniting left and right pelvic halves."
+        },
+        "ischial_tuberosity": {
+          "name": "Ischial Tuberosity",
+          "desc": "Thick lower bony prominence bearing body weight when seated."
+        },
+        "obturator_foramen": {
+          "name": "Obturator Foramen",
+          "desc": "Large oval opening transmitting vessels and nerves to the thigh."
+        }
+      }
+    }
+  },
+  "registryData": {
+    "specializedSection": "3D Specialized Anatomy",
+    "fallbackName": "Specialized Anatomical Structure",
+    "fallbackClass": "Specialized Anatomical Structure",
+    "fallbackLoc": "Within the integrated human anatomical framework",
+    "fallbackLocShort": "Within the selected anatomical system",
+    "fallbackLandmarks": "Scientific Latin Name: {name}",
+    "fallbackLandmarksHit": "Anatomical Landmark: {name}",
+    "fallbackFunction": "Performs a vital physiological role supporting body movement and systemic integration.",
+    "fallbackFunctionMesh": "Detailed anatomical component selected directly from the 3D model.",
+    "fallbackExamNote": "Review the anatomical connections and functional relationships of this structure within its system.",
+    "fallbackExamNoteMesh": "Inspect the spatial location and neighboring relationships using isolation and zoom tools.",
+    "sysLabels": {
+      "skeletal": "Skeletal System",
+      "muscular": "Muscular System",
+      "nervous": "Nervous System",
+      "circulatory": "Circulatory System",
+      "default": "Anatomical Atlas"
+    },
+    "dictionary": {
+      "thyroid cartilage": {
+        "name": "Thyroid Cartilage (Adam's Apple)",
+        "englishName": "Cartilago Thyroidea • Larynx",
+        "system": "skeletal",
+        "classification": "Largest Hyaline Laryngeal Cartilage",
+        "location": "Anterior neck at cervical levels C4–C5 in front of the larynx.",
+        "landmarks": "Two quadrilateral laminae meeting anteriorly at the laryngeal prominence with superior thyroid notch and superior/inferior horns.",
+        "functionDesc": "Shields the vocal cords and laryngeal inlet, maintains airway patency, and anchors phonation and swallowing muscles.",
+        "examNote": "The largest cartilage of the larynx; protrudes prominently in males under testosterone as the Adam's apple."
+      },
+      "cricoid cartilage": {
+        "name": "Cricoid Cartilage",
+        "englishName": "Cartilago Cricoidea • Laryngeal Base",
+        "system": "skeletal",
+        "classification": "Complete Ring-Shaped Laryngeal Cartilage",
+        "location": "Immediately beneath the thyroid cartilage at cervical level C6.",
+        "landmarks": "Signet-ring hyaline cartilage—narrow anteriorly and broad posteriorly.",
+        "functionDesc": "Supports the larynx, keeps the tracheal inlet permanently open, and forms synovial joints with thyroid and arytenoid cartilages.",
+        "examNote": "The only complete 360° cartilaginous ring in the respiratory tract, marking the anatomical start of trachea and esophagus."
+      },
+      "arytenoid cartilage": {
+        "name": "Arytenoid Cartilage",
+        "englishName": "Cartilago Arytenoidea • Paired Laryngeal",
+        "system": "skeletal",
+        "classification": "Paired Pyramidal Laryngeal Cartilages",
+        "location": "Mounted atop the superior border of the posterior cricoid lamina.",
+        "landmarks": "Three-sided pyramidal cartilage with anterior vocal process and lateral muscular process.",
+        "functionDesc": "Controls vocal cord tension, opening, and closing of the glottis during breathing and speech.",
+        "examNote": "Rotation of the arytenoid cartilages is the core biomechanical mechanism modulating voice pitch and articulation."
+      },
+      "corniculate cartilage": {
+        "name": "Corniculate Cartilage (Santorini)",
+        "englishName": "Cartilago Corniculata • Elastic Laryngeal",
+        "system": "skeletal",
+        "classification": "Small Elastic Laryngeal Cartilages",
+        "location": "Perched directly atop the apex of each arytenoid cartilage within the aryepiglottic fold.",
+        "landmarks": "Two tiny conical nodules of elastic cartilage.",
+        "functionDesc": "Reinforces the mucosal fold at the laryngeal inlet and prevents accidental collapse during swallowing and breathing.",
+        "examNote": "Elastic accessory cartilages supporting mechanical adaptation of the upper airway entrance."
+      },
+      "major alar cartilage": {
+        "name": "Major Alar Cartilage (Nasal Wing)",
+        "englishName": "Cartilago Alaris Major • Elastic Nasal",
+        "system": "skeletal",
+        "classification": "Flexible Elastic Facial & Nasal Cartilage",
+        "location": "Tip and wings (alae) of the nose shaping both nostrils.",
+        "landmarks": "Thin U-shaped elastic plate with medial and lateral crura.",
+        "functionDesc": "Keeps nostrils open against negative suction pressure during deep inhalation and defines external nasal contour.",
+        "examNote": "Flexible elastic cartilage preventing upper nasal airway collapse during rapid inhalation."
+      },
+      "upper medial incisor": {
+        "name": "Upper Central Incisor",
+        "englishName": "Dens Incisivus Medialis Superior",
+        "system": "skeletal",
+        "classification": "Incisor Teeth - Maxilla",
+        "location": "Midline of the upper jaw anchored inside the maxillary alveolar socket.",
+        "landmarks": "Broad chisel-shaped crown with sharp biting edge and single conical root.",
+        "functionDesc": "Cuts and shears food, aids dental speech consonants, and supports facial aesthetics.",
+        "examNote": "Tooth roots articulate with jaw sockets via specialized fibrous peg-in-socket joints (Gomphoses)."
+      },
+      "upper lateral incisor": {
+        "name": "Upper Lateral Incisor",
+        "englishName": "Dens Incisivus Lateralis Superior",
+        "system": "skeletal",
+        "classification": "Incisor Teeth - Maxilla",
+        "location": "Between the central incisor and canine in the upper jaw.",
+        "landmarks": "Smaller chisel crown with slanted incisal edge and single root.",
+        "functionDesc": "Assists in slicing food particles before swallowing.",
+        "examNote": "Teeth are functionally digestive structures anchored within skeletal jaw sockets."
+      },
+      "lower medial incisor": {
+        "name": "Lower Central Incisor",
+        "englishName": "Dens Incisivus Medialis Inferior",
+        "system": "skeletal",
+        "classification": "Incisor Teeth - Mandible",
+        "location": "Front of the lower jaw at the mental symphysis.",
+        "landmarks": "Smallest tooth in the mouth with narrow symmetrical crown and flattened single root.",
+        "functionDesc": "Clips food fibers and guides initial mandibular chewing motion.",
+        "examNote": "Typically the first primary teeth to erupt in infancy, anchored by the periodontal ligament."
+      },
+      "lower lateral incisor": {
+        "name": "Lower Lateral Incisor",
+        "englishName": "Dens Incisivus Lateralis Inferior",
+        "system": "skeletal",
+        "classification": "Incisor Teeth - Mandible",
+        "location": "Between the lower central incisor and lower canine.",
+        "landmarks": "Slender chisel crown with relatively long single root.",
+        "functionDesc": "Cuts food and supports lower lip stability during speech.",
+        "examNote": "Innervated by the inferior alveolar nerve branching from Cranial Nerve V."
+      },
+      "upper canine": {
+        "name": "Upper Canine",
+        "englishName": "Dens Caninus Superior",
+        "system": "skeletal",
+        "classification": "Canine Teeth - Maxilla",
+        "location": "Corner of the upper jaw between incisors and premolars.",
+        "landmarks": "Thick pointed conical crown and the longest single root of any tooth.",
+        "functionDesc": "Tears firm food, guides lateral jaw occlusion, and protects TMJ stability.",
+        "examNote": "Features the longest root of all human teeth, giving immense anchorage inside the maxilla."
+      },
+      "lower canine": {
+        "name": "Lower Canine",
+        "englishName": "Dens Caninus Inferior",
+        "system": "skeletal",
+        "classification": "Canine Teeth - Mandible",
+        "location": "Between the lower lateral incisor and first premolar.",
+        "landmarks": "Pointed conical cusp and strong single root.",
+        "functionDesc": "Tears fibrous food and locks jaw alignment during mastication.",
+        "examNote": "Receives vascular and nerve supply through the mandibular canal."
+      },
+      "premolar tooth": {
+        "name": "Premolar Tooth (Bicuspid)",
+        "englishName": "Dens Premolaris • Transitional Grinder",
+        "system": "skeletal",
+        "classification": "Transitional Bicuspid Teeth",
+        "location": "Between canines and molars in both jaws.",
+        "landmarks": "Two-cusped crown (buccal and lingual cusps) with single or double root.",
+        "functionDesc": "Crushes and grinds food into smaller fragments to aid digestive enzymes.",
+        "examNote": "Adults possess 8 premolars total (4 upper and 4 lower)."
+      },
+      "molar tooth": {
+        "name": "Molar Tooth",
+        "englishName": "Dens Molaris • Major Grinder",
+        "system": "skeletal",
+        "classification": "Posterior Grinding Teeth",
+        "location": "Posterior segments of the maxilla and mandible.",
+        "landmarks": "Broad multi-cusped occlusal table (4–5 cusps) anchored by 2 to 3 roots.",
+        "functionDesc": "Performs final pulverization of food and mixes it with saliva into a swallowable bolus.",
+        "examNote": "Adults possess up to 12 molars including the third wisdom teeth."
+      },
+      "quadratus lumborum muscle": {
+        "name": "Quadratus Lumborum Muscle",
+        "englishName": "Musculus Quadratus Lumborum",
+        "system": "muscular",
+        "classification": "Posterior Abdominal Wall & Spine Stabilizer",
+        "location": "Posterior abdomen between the iliac crest, 12th rib, and lumbar vertebrae.",
+        "landmarks": "Origin: iliac crest & iliolumbar ligament | Insertion: 12th rib & transverse processes L1–L4",
+        "functionDesc": "Laterally flexes the trunk, extends and stabilizes the lumbar spine, and anchors the 12th rib during inhalation.",
+        "examNote": "Key postural muscle maintaining pelvic alignment and lumbar balance while walking."
+      },
+      "iliocostalis muscle": {
+        "name": "Iliocostalis Muscle (Erector Spinae)",
+        "englishName": "Musculus Iliocostalis",
+        "system": "muscular",
+        "classification": "Deep Back - Lateral Column of Erector Spinae",
+        "location": "Along the posterior rib cage and spine.",
+        "landmarks": "Origin: iliac crest & sacrum | Insertion: rib angles & cervical transverse processes",
+        "functionDesc": "Extends the entire vertebral column, keeps posture upright, and assists lateral trunk bending.",
+        "examNote": "Part of the antigravity extensor system keeping the human spine upright."
+      },
+      "longissimus muscle": {
+        "name": "Longissimus Muscle",
+        "englishName": "Musculus Longissimus",
+        "system": "muscular",
+        "classification": "Deep Back - Intermediate Column of Erector Spinae",
+        "location": "Wedged between iliocostalis and spinalis from sacrum up to the skull base.",
+        "landmarks": "Spans three regions—thoracic, cervical, and capitis up to the temporal mastoid process.",
+        "functionDesc": "Powerfully extends the spine and bends or rotates the head to the same side.",
+        "examNote": "The longest erector spinae muscle assisting bending recovery and posture."
+      },
+      "spinalis muscle": {
+        "name": "Spinalis Muscle",
+        "englishName": "Musculus Spinalis",
+        "system": "muscular",
+        "classification": "Deep Back - Medial Column of Erector Spinae",
+        "location": "Adjacent to the spinous processes of thoracic and cervical vertebrae.",
+        "landmarks": "Origin: thoracic/lumbar spinous processes | Insertion: upper thoracic & cervical spinous processes",
+        "functionDesc": "Extends thoracic and cervical spine segments and preserves natural physiological spinal curves.",
+        "examNote": "Balances trunk equilibrium together with anterior abdominal wall muscles."
+      },
+      "multifidus muscle": {
+        "name": "Multifidus Muscle",
+        "englishName": "Musculus Multifidus",
+        "system": "muscular",
+        "classification": "Deep Transversospinales Spine Stabilizer",
+        "location": "Deep spinal groove from sacrum all the way to Axis (C2).",
+        "landmarks": "Short oblique fascicles linking transverse processes to spinous processes 2–4 levels above.",
+        "functionDesc": "Provides fine segmental stabilization of individual vertebrae and rich proprioceptive feedback.",
+        "examNote": "Crucial dynamic stabilizer guarding lumbar vertebrae against disc herniation."
+      },
+      "splenius capitis muscle": {
+        "name": "Splenius Capitis Muscle",
+        "englishName": "Musculus Splenius Capitis",
+        "system": "muscular",
+        "classification": "Superficial Posterior Neck & Upper Back",
+        "location": "Back of the neck and upper thorax.",
+        "landmarks": "Origin: nuchal ligament & spinous processes C7–T3 | Insertion: mastoid process & occipital bone",
+        "functionDesc": "Extends the head and neck while rotating and tilting the face to the same side.",
+        "examNote": "Cooperates with the sternocleidomastoid to steer gaze and head orientation."
+      },
+      "supraspinatus muscle": {
+        "name": "Supraspinatus Muscle",
+        "englishName": "Musculus Supraspinatus • Rotator Cuff",
+        "system": "muscular",
+        "classification": "Rotator Cuff Muscle of the Shoulder",
+        "location": "Fills the supraspinous fossa above the scapular spine.",
+        "landmarks": "Origin: supraspinous fossa | Insertion: superior facet of greater tubercle of humerus",
+        "functionDesc": "Initiates the first 15° of arm abduction and compresses the humeral head firmly inside the glenoid cavity.",
+        "examNote": "The rotator cuff tendon most frequently torn or inflamed in overhead athletes."
+      },
+      "infraspinatus muscle": {
+        "name": "Infraspinatus Muscle",
+        "englishName": "Musculus Infraspinatus • Rotator Cuff",
+        "system": "muscular",
+        "classification": "Rotator Cuff Muscle of the Shoulder",
+        "location": "Fills the infraspinous fossa below the scapular spine.",
+        "landmarks": "Origin: infraspinous fossa | Insertion: middle facet of greater tubercle of humerus",
+        "functionDesc": "External (lateral) rotator of the arm and posterior stabilizer of the shoulder capsule.",
+        "examNote": "Key dynamic restraint against anterior shoulder dislocation during throwing."
+      },
+      "subscapularis muscle": {
+        "name": "Subscapularis Muscle",
+        "englishName": "Musculus Subscapularis • Rotator Cuff",
+        "system": "muscular",
+        "classification": "Rotator Cuff Muscle of the Shoulder",
+        "location": "Anterior (costal) face of the scapula.",
+        "landmarks": "Origin: subscapular fossa | Insertion: lesser tubercle of humerus",
+        "functionDesc": "Strong internal (medial) rotator of the arm and anterior humeral head stabilizer.",
+        "examNote": "The only rotator cuff muscle inserting onto the lesser tubercle of the humerus."
+      },
+      "teres minor muscle": {
+        "name": "Teres Minor Muscle",
+        "englishName": "Musculus Teres Minor • Rotator Cuff",
+        "system": "muscular",
+        "classification": "Rotator Cuff Muscle of the Shoulder",
+        "location": "Below infraspinatus along the lateral border of scapula.",
+        "landmarks": "Origin: lateral border of scapula | Insertion: inferior facet of greater tubercle of humerus",
+        "functionDesc": "Externally rotates and weakly adducts the arm while stabilizing the glenohumeral joint.",
+        "examNote": "Innervated by the axillary nerve arising from the posterior cord of the brachial plexus."
+      },
+      "teres major muscle": {
+        "name": "Teres Major Muscle",
+        "englishName": "Musculus Teres Major",
+        "system": "muscular",
+        "classification": "Posterior Scapulohumeral Muscle",
+        "location": "Inferior to teres minor at the inferior angle of the scapula.",
+        "landmarks": "Origin: inferior angle of scapula | Insertion: medial lip of intertubercular sulcus of humerus",
+        "functionDesc": "Adducts, extends, and medially rotates the arm alongside latissimus dorsi.",
+        "examNote": "Acts as a strong synergist with latissimus dorsi in rowing and climbing."
+      },
+      "levator scapulae": {
+        "name": "Levator Scapulae Muscle",
+        "englishName": "Musculus Levator Scapulae",
+        "system": "muscular",
+        "classification": "Cervical & Upper Back Scapular Mover",
+        "location": "Lateral neck descending from cervical vertebrae to scapula.",
+        "landmarks": "Origin: transverse processes C1–C4 | Insertion: superior angle of scapula",
+        "functionDesc": "Elevates the scapula and assists ipsilateral lateral flexion of the neck.",
+        "examNote": "Frequently stiffens under poor desk posture, causing neck and upper-shoulder tension."
+      },
+      "rhomboid major muscle": {
+        "name": "Rhomboid Major Muscle",
+        "englishName": "Musculus Rhomboideus Major",
+        "system": "muscular",
+        "classification": "Upper Back Scapular Retractor",
+        "location": "Between thoracic spine and medial border of scapula.",
+        "landmarks": "Origin: spinous processes T2–T5 | Insertion: medial border of scapula",
+        "functionDesc": "Retracts the scapula toward the spine and holds the shoulder blade flat against the chest wall.",
+        "examNote": "Prevents scapular winging and maintains open-chest upright posture."
+      },
+      "rhomboid minor muscle": {
+        "name": "Rhomboid Minor Muscle",
+        "englishName": "Musculus Rhomboideus Minor",
+        "system": "muscular",
+        "classification": "Upper Back Scapular Retractor",
+        "location": "Directly superior to rhomboid major at the root of the scapular spine.",
+        "landmarks": "Origin: nuchal ligament & C7–T1 | Insertion: medial edge at scapular spine",
+        "functionDesc": "Elevates and retracts the scapula toward the midline.",
+        "examNote": "Innervated by the dorsal scapular nerve (C5)."
+      },
+      "serratus anterior muscle": {
+        "name": "Serratus Anterior Muscle (Boxer's Muscle)",
+        "englishName": "Musculus Serratus Anterior",
+        "system": "muscular",
+        "classification": "Lateral Thoracic Wall & Scapular Stabilizer",
+        "location": "Wraps around lateral rib cage between upper ribs and scapula.",
+        "landmarks": "Origin: outer surfaces of ribs 1–8/9 | Insertion: entire anterior medial border of scapula",
+        "functionDesc": "Protracts and upwardly rotates the scapula for overhead arm elevation and pins it to the rib cage.",
+        "examNote": "Nicknamed the 'boxer's muscle' for forward punching; nerve palsy causes 'Winged Scapula'."
+      },
+      "subclavius muscle": {
+        "name": "Subclavius Muscle",
+        "englishName": "Musculus Subclavius",
+        "system": "muscular",
+        "classification": "Deep Anterior Pectoral Muscle",
+        "location": "Directly under the clavicle above the 1st rib.",
+        "landmarks": "Origin: 1st rib & costal cartilage | Insertion: subclavian groove under clavicle",
+        "functionDesc": "Depresses and stabilizes the clavicle at the sternoclavicular joint and cushions deep subclavian vessels.",
+        "examNote": "Protects the subclavian artery, vein, and brachial plexus in case of clavicle fracture."
+      },
+      "psoas major": {
+        "name": "Psoas Major Muscle",
+        "englishName": "Musculus Psoas Major",
+        "system": "muscular",
+        "classification": "Posterior Abdominal & Primary Hip Flexor",
+        "location": "Flanks lumbar vertebrae and crosses pelvis to upper thigh.",
+        "landmarks": "Origin: T12–L5 vertebral bodies & discs | Insertion: lesser trochanter of femur (with iliacus)",
+        "functionDesc": "Most powerful hip flexor raising the thigh and flexing the trunk forward from lying down.",
+        "examNote": "Unites with iliacus to form the Iliopsoas, the primary motor of running and stair climbing."
+      },
+      "iliacus muscle": {
+        "name": "Iliacus Muscle",
+        "englishName": "Musculus Iliacus",
+        "system": "muscular",
+        "classification": "Pelvic & Hip Flexor Muscle",
+        "location": "Lines the entire internal iliac fossa of the hip bone.",
+        "landmarks": "Origin: iliac fossa & crest | Insertion: lesser trochanter of femur",
+        "functionDesc": "Flexes the thigh at the hip and stabilizes the pelvis during standing.",
+        "examNote": "Innervated by the femoral nerve (L2–L4)."
+      },
+      "piriformis muscle": {
+        "name": "Piriformis Muscle",
+        "englishName": "Musculus Piriformis",
+        "system": "muscular",
+        "classification": "Deep Gluteal External Hip Rotator",
+        "location": "Deep posterior pelvis exiting through the greater sciatic foramen.",
+        "landmarks": "Origin: anterior sacrum | Insertion: superior border of greater trochanter",
+        "functionDesc": "Externally rotates and abducts the flexed hip while stabilizing the femoral head in the acetabulum.",
+        "examNote": "The Sciatic Nerve exits immediately beneath it; spasm compresses the nerve causing piriformis syndrome."
+      },
+      "tensor fasciae latae": {
+        "name": "Tensor Fasciae Latae",
+        "englishName": "Musculus Tensor Fasciae Latae",
+        "system": "muscular",
+        "classification": "Superficial Lateral Thigh & Pelvis Stabilizer",
+        "location": "Upper lateral thigh.",
+        "landmarks": "Origin: ASIS & iliac crest | Insertion: iliotibial tract (IT band)",
+        "functionDesc": "Tenses the iliotibial band, abducts/flexes the thigh, and levels the pelvis while standing on one leg.",
+        "examNote": "Its IT band inserts on the lateral tibial condyle (Gerdy's tubercle) to steady the knee."
+      },
+      "tibialis anterior muscle": {
+        "name": "Tibialis Anterior Muscle",
+        "englishName": "Musculus Tibialis Anterior",
+        "system": "muscular",
+        "classification": "Anterior Leg Compartment Dorsiflexor",
+        "location": "Lateral side of the anterior tibial shaft.",
+        "landmarks": "Origin: lateral tibial condyle & upper shaft | Insertion: medial cuneiform & 1st metatarsal base",
+        "functionDesc": "Dorsiflexes the ankle (lifts toes upward), inverts the foot, and supports the medial arch.",
+        "examNote": "Paralysis of this muscle or deep fibular nerve injury produces 'Foot Drop'."
+      },
+      "soleus muscle": {
+        "name": "Soleus Muscle",
+        "englishName": "Musculus Soleus",
+        "system": "muscular",
+        "classification": "Posterior Calf Triceps Surae Muscle",
+        "location": "Deep beneath the gastrocnemius in the posterior calf.",
+        "landmarks": "Origin: soleal line of tibia & fibular head | Insertion: calcaneus via Achilles tendon",
+        "functionDesc": "Powerfully plantarflexes the ankle and pumps venous blood upward from legs toward the heart.",
+        "examNote": "Known as the 'Second Peripheral Heart' because its muscular venous pump drives venous return during standing and walking."
+      },
+      "vestibulocochlear nerve": {
+        "name": "Vestibulocochlear Nerve (CN VIII)",
+        "englishName": "Nervus Vestibulocochlearis (CN VIII)",
+        "system": "nervous",
+        "classification": "Special Sensory Cranial Nerve",
+        "location": "Emerges from the pontomedullary junction and enters the internal acoustic meatus of the temporal bone.",
+        "landmarks": "Divides into Cochlear (hearing) and Vestibular (equilibrium) branches.",
+        "functionDesc": "Transmits auditory impulses from the cochlear Organ of Corti and spatial balance signals from semicircular canals.",
+        "examNote": "Purely sensory; damage leads to tinnitus, hearing loss, or vertigo and loss of equilibrium."
+      },
+      "accessory nerve": {
+        "name": "Spinal Accessory Nerve (CN XI)",
+        "englishName": "Nervus Accessorius (CN XI)",
+        "system": "nervous",
+        "classification": "Motor Cranial Nerve",
+        "location": "Cervical spinal roots ascend through the foramen magnum and exit via the jugular foramen.",
+        "landmarks": "Cranial root joining Vagus and spinal root innervating neck/shoulder muscles.",
+        "functionDesc": "Exclusively drives the sternocleidomastoid (head rotation) and trapezius (shoulder shrugging) muscles.",
+        "examNote": "The only cranial nerve that ascends into the skull before exiting again to supply neck and shoulder-girdle muscles."
+      },
+      "trochlear nerve": {
+        "name": "Trochlear Nerve (CN IV)",
+        "englishName": "Nervus Trochlearis (CN IV)",
+        "system": "nervous",
+        "classification": "Motor Ocular Cranial Nerve",
+        "location": "Emerges from dorsal midbrain and enters the eye orbit via the superior orbital fissure.",
+        "landmarks": "Slenderest cranial nerve with the longest intracranial path.",
+        "functionDesc": "Solely innervates the superior oblique extraocular muscle (rotates eye downward and inward).",
+        "examNote": "The only cranial nerve emerging from the dorsal (posterior) surface of the brainstem."
+      },
+      "abducens nerve": {
+        "name": "Abducens Nerve (CN VI)",
+        "englishName": "Nervus Abducens (CN VI)",
+        "system": "nervous",
+        "classification": "Motor Ocular Cranial Nerve",
+        "location": "Exits between pons and medulla, crossing the cavernous sinus to the orbit.",
+        "landmarks": "Follows a long intracranial trajectory over the sharp petrous temporal ridge.",
+        "functionDesc": "Innervates the lateral rectus extraocular muscle responsible for outward (lateral) eye movement.",
+        "examNote": "Highly vulnerable to raised intracranial pressure, causing convergent strabismus (inward eye deviation)."
+      },
+      "femoral nerve": {
+        "name": "Femoral Nerve",
+        "englishName": "Nervus Femoralis • Lumbar Plexus (L2–L4)",
+        "system": "nervous",
+        "classification": "Largest Branch of the Lumbar Plexus",
+        "location": "Descends between psoas and iliacus under the inguinal ligament into the anterior thigh.",
+        "landmarks": "Divides in the femoral triangle into quadriceps motor branches and sensory saphenous branch.",
+        "functionDesc": "Drives knee extension and hip flexion and conveys sensation from anterior thigh and medial leg.",
+        "examNote": "Mediates the famous Patellar (knee-jerk) spinal reflex arc."
+      },
+      "obturator nerve": {
+        "name": "Obturator Nerve",
+        "englishName": "Nervus Obturatorius (L2–L4)",
+        "system": "nervous",
+        "classification": "Lumbar Plexus Nerve",
+        "location": "Courses along lateral pelvic wall through the obturator canal into the medial thigh.",
+        "landmarks": "Splits into anterior and posterior divisions straddling adductor brevis.",
+        "functionDesc": "Innervates the thigh adductor muscle group and skin of the medial thigh.",
+        "examNote": "Essential for drawing the thighs together and stabilizing pelvic balance during gait."
+      },
+      "saphenous nerve": {
+        "name": "Saphenous Nerve",
+        "englishName": "Nervus Saphenus • Terminal Femoral Sensory",
+        "system": "nervous",
+        "classification": "Terminal Sensory Branch of Femoral Nerve",
+        "location": "Descends alongside the great saphenous vein down the medial leg to the foot.",
+        "landmarks": "Purely cutaneous sensory nerve accompanying the great saphenous vein.",
+        "functionDesc": "Carries touch, pain, and temperature sensation from the medial leg, ankle, and arch.",
+        "examNote": "A long purely sensory nerve; the adjacent great saphenous vein is frequently harvested for coronary artery bypass."
+      },
+      "phrenic nerve": {
+        "name": "Phrenic Nerve",
+        "englishName": "Nervus Phrenicus • Cervical Plexus (C3–C5)",
+        "system": "nervous",
+        "classification": "Vital Cervical Plexus Nerve",
+        "location": "Descends across anterior scalene and flanks the heart pericardium down to the diaphragm.",
+        "landmarks": "Paired left and right nerves clinging beside the fibrous pericardium.",
+        "functionDesc": "Provides the sole motor drive to the diaphragm (main engine of inhalation) plus pericardial/pleural sensation.",
+        "examNote": "Injury paralyzes the diaphragm—remembered by: 'C3, 4, 5 keep the diaphragm alive'."
+      },
+      "sympathetic trunk": {
+        "name": "Sympathetic Trunk (Chain)",
+        "englishName": "Truncus Sympathicus • Autonomic Chain",
+        "system": "nervous",
+        "classification": "Autonomic Nervous System (Sympathetic Division)",
+        "location": "Paired ganglion chains flanking the vertebral column from skull base to coccyx.",
+        "landmarks": "Cervical, thoracic, lumbar, and sacral ganglia linked by pre- and postganglionic fibers.",
+        "functionDesc": "Orchestrates 'Fight-or-Flight' emergency responses: accelerates heart rate, dilates pupils, and opens bronchi.",
+        "examNote": "Originates exclusively from thoracolumbar spinal cord segments T1–L2."
+      },
+      "cornea": {
+        "name": "Cornea",
+        "englishName": "Cornea • Transparent Ocular Window",
+        "system": "nervous",
+        "classification": "Transparent Refractive Eye Coat",
+        "location": "Anterior transparent dome covering iris and pupil.",
+        "landmarks": "Avascular collagenous tissue richly supplied with pain and touch sensory nerve endings.",
+        "functionDesc": "Refracts ~two-thirds of incoming light onto the retina and shields internal eye structures.",
+        "examNote": "Contains no blood vessels—nourished by aqueous humor and tears, enabling high success rates in corneal transplants without immune rejection."
+      },
+      "retina": {
+        "name": "Retina",
+        "englishName": "Retina • Neural Photoreceptor Layer",
+        "system": "nervous",
+        "classification": "Light-Sensitive Inner Neural Layer of the Eye",
+        "location": "Innermost neural coat lining the posterior eyeball.",
+        "landmarks": "Contains the macula lutea (fovea centralis) and optic disc (blind spot).",
+        "functionDesc": "Captures photons via rods (dim vision) and cones (color/acuity) and converts them to nerve impulses for the optic nerve.",
+        "examNote": "Represents a direct embryonic neural extension of the CNS with very high glucose and oxygen demand."
+      },
+      "cochlea": {
+        "name": "Cochlea (Hearing Organ)",
+        "englishName": "Cochlea • Inner Ear Auditory Spiral",
+        "system": "nervous",
+        "classification": "Inner Ear - Bony & Membranous Labyrinth",
+        "location": "Embedded deep inside the petrous part of the temporal bone.",
+        "landmarks": "2.5-turn spiral canal housing the Organ of Corti and auditory hair cells.",
+        "functionDesc": "Transduces fluid pressure waves into auditory nerve impulses carried via the cochlear nerve to the temporal cortex.",
+        "examNote": "Houses the Organ of Corti, the true mechanosensory receptor for human hearing."
+      }
+    }
+  }
+}

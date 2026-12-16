@@ -44,6 +44,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem('bio_atlas_lang');
+        if (saved === 'en') {
+          document.documentElement.lang = 'en';
+          document.documentElement.dir = 'ltr';
+        } else {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+      } catch (_) {}
+    })();
     window.__deferredPWAPrompt = null;
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
@@ -178,6 +190,11 @@
       background: linear-gradient(90deg, rgba(14, 165, 233, 0.2), rgba(6, 182, 212, 0.06));
       border-right: 3px solid #38bdf8;
     }
+    [dir="ltr"] .index-item-card.is-selected {
+      background: linear-gradient(270deg, rgba(14, 165, 233, 0.2), rgba(6, 182, 212, 0.06));
+      border-right: 0;
+      border-left: 3px solid #38bdf8;
+    }
 
     /* أزرار المفضلة (Bookmarks Heart & Sidebar Tab) */
     .bookmark-heart-btn {
@@ -309,42 +326,42 @@
   <header class="h-14 sm:h-16 med-glass border-t-0 border-x-0 px-2.5 sm:px-5 flex items-center justify-between gap-1.5 sm:gap-2 z-30 shrink-0">
     <!-- الهوية واسم المنصة والمعلمة -->
     <div class="flex items-center gap-2 min-w-0">
-      <button type="button" onclick="openHeroOverview()" data-tip="عرض النظرة العامة وإحصائيات الأطلس" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900/80 border border-sky-400/45 flex items-center justify-center shrink-0 hover:border-sky-300 transition-all shadow-[0_0_15px_rgba(14,165,233,0.25)] overflow-hidden p-0.5">
-        <img src="/logo-atlas.png?v=2" alt="أطلس الأحياء التفاعلي 3D" class="w-full h-full object-cover rounded-[10px]" />
+      <button type="button" onclick="openHeroOverview()" data-tip="عرض النظرة العامة وإحصائيات الأطلس" data-i18n-tip="header.logoTooltip" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900/80 border border-sky-400/45 flex items-center justify-center shrink-0 hover:border-sky-300 transition-all shadow-[0_0_15px_rgba(14,165,233,0.25)] overflow-hidden p-0.5">
+        <img src="/logo-atlas.png?v=2" alt="أطلس الأحياء التفاعلي 3D" data-i18n-alt="header.title" class="w-full h-full object-cover rounded-[10px]" />
       </button>
       <div class="min-w-0">
         <div class="flex items-center gap-1.5">
-          <h1 class="text-[11px] sm:text-base font-extrabold tracking-tight text-white truncate">أطلس الأحياء التفاعلي 3D</h1>
-          <span id="current-system-badge" class="hidden xl:inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-400/30 tabular-nums">
+          <h1 class="text-[11px] sm:text-base font-extrabold tracking-tight text-white truncate" data-i18n="header.title">أطلس الأحياء التفاعلي 3D</h1>
+          <span id="current-system-badge" class="hidden xl:inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-400/30 tabular-nums" data-i18n="header.sysBadgeSkeletal">
             الهيكل العظمي • 206 عظمة
           </span>
         </div>
-        <p class="text-[9.5px] sm:text-xs font-medium text-sky-300/90 truncate">الأحياء للثانوية العامة • مس/ ندى بدوي</p>
+        <p class="text-[9.5px] sm:text-xs font-medium text-sky-300/90 truncate" data-i18n="header.subtitle">الأحياء للثانوية العامة • مس/ ندى بدوي</p>
       </div>
     </div>
 
     <!-- التبديل الفوري بين الأجهزة (سطح المكتب والأجهزة اللوحية) -->
-    <nav aria-label="الأجهزة التشريحية" class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-slate-950/80 border border-slate-800/90 text-xs">
+    <nav aria-label="الأجهزة التشريحية" data-i18n-aria="header.navAria" class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-slate-950/80 border border-slate-800/90 text-xs">
       <button type="button" onclick="switchSystem('skeletal')" data-sys-btn="skeletal" class="sys-tab-btn is-active px-3 py-1.5 rounded-lg font-bold flex items-center gap-2">
         <svg class="w-4 h-4 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 5.5a2.5 2.5 0 113.5 3.5l-3 3a2.5 2.5 0 11-3.5-3.5m10 7a2.5 2.5 0 11-3.5-3.5l3-3a2.5 2.5 0 113.5 3.5" />
         </svg>
-        <span>الهيكل العظمي</span>
+        <span data-i18n="layers.skeletal">الهيكل العظمي</span>
         <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900/90 text-sky-300">206</span>
       </button>
       <button type="button" onclick="switchSystem('muscular')" data-sys-btn="muscular" class="sys-tab-btn px-3 py-1.5 rounded-lg font-bold flex items-center gap-2">
         <svg class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
         </svg>
-        <span>الجهاز العضلي</span>
+        <span data-i18n="layers.muscular">الجهاز العضلي</span>
         <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900/90 text-rose-300">600+</span>
       </button>
       <button type="button" onclick="switchSystem('nervous')" data-sys-btn="nervous" class="sys-tab-btn px-3 py-1.5 rounded-lg font-bold flex items-center gap-2">
         <svg class="w-4 h-4 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
         </svg>
-        <span>الجهاز العصبي</span>
-        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900/90 text-amber-200">43 زوج</span>
+        <span data-i18n="layers.nervous">الجهاز العصبي</span>
+        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900/90 text-amber-200" data-i18n="header.nervousCountBadge">43 زوج</span>
       </button>
     </nav>
 
@@ -355,12 +372,13 @@
         id="btn-pwa-install"
         onclick="handlePWAInstallClick()"
         data-tip="تثبيت التطبيق والعمل دون إنترنت"
-        class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-l from-sky-500/20 to-cyan-500/15 hover:from-sky-500/35 hover:to-cyan-500/25 border border-sky-400/45 text-sky-100 backdrop-blur-md text-[11px] sm:text-xs font-bold min-h-[36px] shadow-[0_0_16px_rgba(14,165,233,0.2)] transition-all shrink-0"
+        data-i18n-tip="header.downloadAppTip"
+        class="w-9 h-9 rounded-xl bg-gradient-to-l from-sky-500/20 to-cyan-500/15 hover:from-sky-500/35 hover:to-cyan-500/25 border border-sky-400/45 text-sky-100 backdrop-blur-md flex items-center justify-center shadow-[0_0_16px_rgba(14,165,233,0.2)] transition-all shrink-0"
+        aria-label="تنزيل التطبيق"
       >
-        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg class="w-4 h-4 text-cyan-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
         </svg>
-        <span>تنزيل التطبيق</span>
       </button>
 
       <div
@@ -368,18 +386,39 @@
         class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold shrink-0"
       >
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-        <span class="hidden sm:inline">التطبيق مثبت بالفعل</span>
-        <span class="sm:hidden">مُثبّت</span>
+        <span class="hidden sm:inline" data-i18n="header.appInstalled">التطبيق مثبت بالفعل</span>
+        <span class="sm:hidden" data-i18n="header.installedShort">مُثبّت</span>
       </div>
 
-      <button type="button" id="btn-toggle-sidebar" onclick="toggleSidebar()" data-tip="فتح/إغلاق فهرس المحتوى المنهجي" class="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg viewer-ctrl-btn text-xs font-bold min-h-[36px]">
+      <button
+        type="button"
+        id="btn-lang-switch"
+        onclick="toggleAppLanguage()"
+        data-tip="تبديل اللغة (Language)"
+        data-i18n-tip="lang.switchTooltip"
+        class="w-9 h-9 rounded-xl med-glass border border-sky-400/40 text-sky-200 flex items-center justify-center hover:border-sky-300 transition-all shrink-0"
+        aria-label="تبديل اللغة"
+      >
+        <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="btn-toggle-sidebar"
+        onclick="toggleSidebar()"
+        data-tip="فتح/إغلاق فهرس المحتوى المنهجي"
+        data-i18n-tip="header.curriculumIndexTip"
+        class="w-9 h-9 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0"
+        aria-label="الفهرس المنهجي"
+      >
         <svg class="w-4 h-4 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
         </svg>
-        <span class="hidden sm:inline">الفهرس المنهجي</span>
       </button>
 
-      <button type="button" id="btn-fullscreen" onclick="toggleFullscreen()" data-tip="وضع ملء الشاشة" class="w-9 h-9 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0" aria-label="ملء الشاشة">
+      <button type="button" id="btn-fullscreen" onclick="toggleFullscreen()" data-tip="وضع ملء الشاشة" data-i18n-tip="header.fullscreenTip" class="w-9 h-9 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0" aria-label="ملء الشاشة" data-i18n-aria="header.fullscreen">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
         </svg>
@@ -393,40 +432,40 @@
   <main class="relative flex-1 w-full overflow-hidden">
 
     <!-- حاوية WebGL ثلاثية الأبعاد -->
-    <div id="canvas-container" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+    <div id="canvas-container" dir="ltr" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
 
     <!-- مؤشر حالة التفاعل الحي وحالة النماذج (أعلى منتصف العارض) -->
     <div class="absolute top-2.5 sm:top-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none flex flex-col items-center gap-1.5 w-[92%] max-w-xl">
       <div class="med-glass px-3 sm:px-3.5 py-1.5 rounded-full flex items-center gap-2 text-[10.5px] sm:text-xs text-slate-200 shadow-lg max-w-full">
         <span id="interaction-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-        <span id="interaction-status-text" class="truncate font-medium">جاري تهيئة بيئة التشريح ثلاثية الأبعاد...</span>
+        <span id="interaction-status-text" class="truncate font-medium" data-i18n="status.initEnv">جاري تهيئة بيئة التشريح ثلاثية الأبعاد...</span>
         <span class="hidden sm:inline text-slate-600">|</span>
-        <span id="header-models-status" class="hidden sm:inline font-mono text-[10px] text-sky-300">تحميل النماذج...</span>
-        <span id="offline-status-pill" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold shrink-0">وضع دون إنترنت</span>
+        <span id="header-models-status" class="hidden sm:inline font-mono text-[10px] text-sky-300" data-i18n="status.loadingModels">تحميل النماذج...</span>
+        <span id="offline-status-pill" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold shrink-0" data-i18n="status.offlineBadge">وضع دون إنترنت</span>
       </div>
 
       <!-- تنبيه خطأ التحميل مع زر إعادة المحاولة -->
       <div id="model-error-toast" class="hidden pointer-events-auto med-glass-strong border-rose-500/50 px-3.5 py-2 rounded-xl flex items-center gap-3 text-xs text-rose-200">
-        <span id="model-error-text">تعذر تحميل أحد المجسمات.</span>
-        <button type="button" onclick="retryFailedModels()" class="px-2.5 py-1 rounded-lg bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 font-bold text-white shrink-0">إعادة المحاولة</button>
+        <span id="model-error-text" data-i18n="status.modelErrorFallback">تعذر تحميل أحد المجسمات.</span>
+        <button type="button" onclick="retryFailedModels()" data-i18n="status.retry" class="px-2.5 py-1 rounded-lg bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 font-bold text-white shrink-0">إعادة المحاولة</button>
       </div>
     </div>
 
     <!-- =================================================================== -->
     <!-- أ. لوحة الصفحة الرئيسية الترحيبية والإحصائية (Hero Overview Panel)  -->
     <!-- =================================================================== -->
-    <section id="hero-overview-panel" aria-label="مقدمة الأطلس التشريحي" class="absolute inset-x-2.5 bottom-2.5 top-auto md:top-16 md:bottom-auto md:inset-x-auto md:right-5 md:w-[410px] max-h-[43dvh] md:max-h-[calc(100%-5rem)] overflow-y-auto med-glass-strong rounded-2xl p-3 sm:p-4 md:p-5 z-20 transition-all duration-300 space-y-2.5 md:space-y-4">
+    <section id="hero-overview-panel" aria-label="مقدمة الأطلس التشريحي" data-i18n-aria="hero.ariaLabel" class="hidden absolute inset-x-2.5 bottom-2.5 top-auto md:top-16 md:bottom-auto md:inset-x-auto md:right-5 md:w-[410px] max-h-[43dvh] md:max-h-[calc(100%-5rem)] overflow-y-auto med-glass-strong rounded-2xl p-3 sm:p-4 md:p-5 z-20 transition-all duration-300 space-y-2.5 md:space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div class="space-y-1">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/30 text-[11px] font-semibold text-sky-300">
-            <span>الأحياء للثانوية العامة • مس/ ندى بدوي</span>
+            <span data-i18n="hero.badge">الأحياء للثانوية العامة • مس/ ندى بدوي</span>
           </div>
-          <h2 class="text-lg sm:text-xl font-black text-white leading-snug">أطلس الأحياء التفاعلي 3D</h2>
-          <p class="text-xs text-slate-300 leading-relaxed">
+          <h2 class="text-lg sm:text-xl font-black text-white leading-snug" data-i18n="hero.title">أطلس الأحياء التفاعلي 3D</h2>
+          <p class="text-xs text-slate-300 leading-relaxed" data-i18n="hero.subtitle">
             منصة تشريحية تفاعلية بمجسمات طبية واقعية لاستكشاف الدعامة والحركة والتنسيق العصبي بدقة علمية مطابقة للمنهج الدراسي.
           </p>
         </div>
-        <button type="button" onclick="enterAtlasWorkspace()" data-tip="الانتقال الكامل لعارض المجسمات" class="w-8 h-8 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0" aria-label="إغلاق اللوحة الترحيبية">
+        <button type="button" onclick="enterAtlasWorkspace()" data-tip="الانتقال الكامل لعارض المجسمات" data-i18n-tip="hero.closeTip" class="w-8 h-8 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0" aria-label="إغلاق اللوحة الترحيبية" data-i18n-aria="hero.closeAria">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -436,30 +475,30 @@
       <!-- البطاقات الإحصائية التفاعلية للأجهزة الثلاثة + حالة تحميل كل مجسم -->
       <div class="grid grid-cols-1 gap-2.5">
         <!-- بطاقة العظام -->
-        <button type="button" onclick="enterAtlasWorkspace('skeletal')" class="w-full p-3 rounded-xl bg-slate-900/80 hover:bg-sky-950/40 border border-slate-800 hover:border-sky-400/50 text-right transition-all group">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300">
+        <button type="button" onclick="enterAtlasWorkspace('skeletal')" class="w-full p-3 rounded-xl bg-slate-900/80 hover:bg-sky-950/40 border border-slate-800 hover:border-sky-400/50 text-start transition-all group">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 5.5a2.5 2.5 0 113.5 3.5l-3 3a2.5 2.5 0 11-3.5-3.5m10 7a2.5 2.5 0 11-3.5-3.5l3-3a2.5 2.5 0 113.5 3.5" />
                 </svg>
               </div>
-              <div>
-                <div class="text-xs font-bold text-slate-200 group-hover:text-sky-200">الهيكل العظمي البشري</div>
-                <div class="text-[11px] text-slate-400">80 عظمة محورية • 126 عظمة طرفية</div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-200 group-hover:text-sky-200" data-i18n="hero.skeletalTitle">الهيكل العظمي البشري</div>
+                <div class="text-[11px] text-slate-400" data-i18n="hero.skeletalMeta">80 عظمة محورية • 126 عظمة طرفية</div>
               </div>
             </div>
-            <div class="text-left">
+            <div class="text-end shrink-0">
               <div class="font-mono text-base font-extrabold text-sky-300 tabular-nums">206</div>
-              <div class="text-[10px] text-slate-400">عظمة</div>
+              <div class="text-[10px] text-slate-400" data-i18n="hero.skeletalUnit">عظمة</div>
             </div>
           </div>
           <div class="mt-2.5 flex items-center justify-between text-[10px] text-slate-400">
             <div class="flex items-center gap-1.5">
               <span id="status-dot-skeletal" class="w-2 h-2 rounded-full bg-sky-400"></span>
-              <span id="status-text-skeletal">جارِ التحميل...</span>
+              <span id="status-text-skeletal" data-i18n="hero.loadingInit">جارِ التحميل...</span>
             </div>
-            <span class="text-sky-300 font-semibold">استكشاف 3D ←</span>
+            <span class="text-sky-300 font-semibold" data-i18n="hero.explore3D">استكشاف 3D ←</span>
           </div>
           <div class="mt-1.5 h-1 w-full bg-slate-800 rounded-full overflow-hidden">
             <div id="status-bar-skeletal" class="h-full bg-gradient-to-l from-sky-400 to-cyan-300 transition-all duration-300" style="width: 15%"></div>
@@ -467,30 +506,30 @@
         </button>
 
         <!-- بطاقة العضلات -->
-        <button type="button" onclick="enterAtlasWorkspace('muscular')" class="w-full p-3 rounded-xl bg-slate-900/80 hover:bg-sky-950/40 border border-slate-800 hover:border-sky-400/50 text-right transition-all group">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-lg bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-300">
+        <button type="button" onclick="enterAtlasWorkspace('muscular')" class="w-full p-3 rounded-xl bg-slate-900/80 hover:bg-sky-950/40 border border-slate-800 hover:border-sky-400/50 text-start transition-all group">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-lg bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-300 shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <div>
-                <div class="text-xs font-bold text-slate-200 group-hover:text-sky-200">الجهاز العضلي الهيكلي</div>
-                <div class="text-[11px] text-slate-400">عضلات الرأس والجذع والأطراف والأوتار</div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-200 group-hover:text-sky-200" data-i18n="hero.muscularTitle">الجهاز العضلي الهيكلي</div>
+                <div class="text-[11px] text-slate-400" data-i18n="hero.muscularMeta">عضلات الرأس والجذع والأطراف والأوتار</div>
               </div>
             </div>
-            <div class="text-left">
+            <div class="text-end shrink-0">
               <div class="font-mono text-base font-extrabold text-rose-300 tabular-nums">600+</div>
-              <div class="text-[10px] text-slate-400">عضلة</div>
+              <div class="text-[10px] text-slate-400" data-i18n="hero.muscularUnit">عضلة</div>
             </div>
           </div>
           <div class="mt-2.5 flex items-center justify-between text-[10px] text-slate-400">
             <div class="flex items-center gap-1.5">
               <span id="status-dot-muscular" class="w-2 h-2 rounded-full bg-slate-600"></span>
-              <span id="status-text-muscular">تهيئة ذكية</span>
+              <span id="status-text-muscular" data-i18n="hero.smartInit">تهيئة ذكية</span>
             </div>
-            <span class="text-sky-300 font-semibold">استكشاف 3D ←</span>
+            <span class="text-sky-300 font-semibold" data-i18n="hero.explore3D">استكشاف 3D ←</span>
           </div>
           <div class="mt-1.5 h-1 w-full bg-slate-800 rounded-full overflow-hidden">
             <div id="status-bar-muscular" class="h-full bg-gradient-to-l from-rose-400 to-sky-400 transition-all duration-300" style="width: 0%"></div>
@@ -498,30 +537,30 @@
         </button>
 
         <!-- بطاقة الأعصاب -->
-        <button type="button" onclick="enterAtlasWorkspace('nervous')" class="w-full p-3 rounded-xl bg-slate-900/80 hover:bg-sky-950/40 border border-slate-800 hover:border-sky-400/50 text-right transition-all group">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+        <button type="button" onclick="enterAtlasWorkspace('nervous')" class="w-full p-3 rounded-xl bg-slate-900/80 hover:bg-sky-950/40 border border-slate-800 hover:border-sky-400/50 text-start transition-all group">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                 </svg>
               </div>
-              <div>
-                <div class="text-xs font-bold text-slate-200 group-hover:text-sky-200">الجهاز العصبي المركزي والطرفي</div>
-                <div class="text-[11px] text-slate-400">31 زوجاً شوكياً • 12 زوجاً مخياً</div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-200 group-hover:text-sky-200" data-i18n="hero.nervousTitle">الجهاز العصبي المركزي والطرفي</div>
+                <div class="text-[11px] text-slate-400" data-i18n="hero.nervousMeta">31 زوجاً شوكياً • 12 زوجاً مخياً</div>
               </div>
             </div>
-            <div class="text-left">
+            <div class="text-end shrink-0">
               <div class="font-mono text-base font-extrabold text-amber-300 tabular-nums">43</div>
-              <div class="text-[10px] text-slate-400">زوج أعصاب</div>
+              <div class="text-[10px] text-slate-400" data-i18n="hero.nervousUnit">زوج أعصاب</div>
             </div>
           </div>
           <div class="mt-2.5 flex items-center justify-between text-[10px] text-slate-400">
             <div class="flex items-center gap-1.5">
               <span id="status-dot-nervous" class="w-2 h-2 rounded-full bg-slate-600"></span>
-              <span id="status-text-nervous">تهيئة ذكية</span>
+              <span id="status-text-nervous" data-i18n="hero.smartInit">تهيئة ذكية</span>
             </div>
-            <span class="text-sky-300 font-semibold">استكشاف 3D ←</span>
+            <span class="text-sky-300 font-semibold" data-i18n="hero.explore3D">استكشاف 3D ←</span>
           </div>
           <div class="mt-1.5 h-1 w-full bg-slate-800 rounded-full overflow-hidden">
             <div id="status-bar-nervous" class="h-full bg-gradient-to-l from-amber-300 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
@@ -529,40 +568,40 @@
         </button>
 
         <!-- بطاقة موسوعة الأجهزة الحيوية الشاملة -->
-        <button type="button" onclick="openSystemsEncyclopedia()" class="w-full p-3 rounded-xl bg-slate-900/80 hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-400/50 text-right transition-all group">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+        <button type="button" onclick="openSystemsEncyclopedia()" class="w-full p-3 rounded-xl bg-slate-900/80 hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-400/50 text-start transition-all group">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                 </svg>
               </div>
-              <div>
-                <div class="text-xs font-bold text-slate-200 group-hover:text-emerald-200">موسوعة الأجهزة الحيوية والداخلية</div>
-                <div class="text-[11px] text-slate-400">الدوري، التنفسي، الهضمي، البولي، الصماء، والمناعي</div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-200 group-hover:text-emerald-200" data-i18n="hero.encyclopediaTitle">موسوعة الأجهزة الحيوية والداخلية</div>
+                <div class="text-[11px] text-slate-400" data-i18n="hero.encyclopediaMeta">الدوري، التنفسي، الهضمي، البولي، الصماء، والمناعي</div>
               </div>
             </div>
-            <div class="text-left">
+            <div class="text-end shrink-0">
               <div class="font-mono text-base font-extrabold text-emerald-300 tabular-nums">6</div>
-              <div class="text-[10px] text-slate-400">أجهزة كبرى</div>
+              <div class="text-[10px] text-slate-400" data-i18n="hero.encyclopediaCountUnit">أجهزة كبرى</div>
             </div>
           </div>
           <div class="mt-2.5 flex items-center justify-between text-[10px] text-slate-400">
             <div class="flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span class="text-emerald-300 font-medium">موسوعة علمية مدققة وشرح تفصيلي</span>
+              <span class="text-emerald-300 font-medium" data-i18n="hero.encyclopediaBadge">موسوعة علمية مدققة وشرح تفصيلي</span>
             </div>
-            <span class="text-emerald-300 font-semibold">فتح الموسوعة ←</span>
+            <span class="text-emerald-300 font-semibold" data-i18n="hero.openEncyclopedia">فتح الموسوعة ←</span>
           </div>
         </button>
       </div>
 
       <!-- زر الانتقال السلس للعارض التشريحي -->
       <div class="flex items-center gap-2 pt-1">
-        <button type="button" onclick="enterAtlasWorkspace()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-l from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-[0_0_24px_rgba(14,165,233,0.35)] transition-all">
+        <button type="button" onclick="enterAtlasWorkspace()" data-i18n="hero.startInspection" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-l from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-[0_0_24px_rgba(14,165,233,0.35)] transition-all">
           ابدأ الفحص التشريحي التفاعلي
         </button>
-        <button type="button" onclick="enterAtlasWorkspace(); toggleSidebar(true);" class="py-2.5 px-3.5 rounded-xl viewer-ctrl-btn text-xs font-bold">
+        <button type="button" onclick="enterAtlasWorkspace(); toggleSidebar(true);" data-i18n="hero.curriculumIndexBtn" class="py-2.5 px-3.5 rounded-xl viewer-ctrl-btn text-xs font-bold">
           الفهرس المنهجي
         </button>
       </div>
@@ -571,53 +610,53 @@
     <!-- =================================================================== -->
     <!-- ب. شريط أدوات العارض الطبي (يسار الشاشة - زوايا، تكبير، دوران، شبكي) -->
     <!-- =================================================================== -->
-    <aside aria-label="أدوات التحكم في المجسم ثلاثي الأبعاد" class="absolute left-2 sm:left-4 top-12 sm:top-16 z-10 flex flex-col gap-1.5 sm:gap-2">
+    <aside aria-label="أدوات التحكم في المجسم ثلاثي الأبعاد" data-i18n-aria="controls.toolbarAria" class="absolute left-2 sm:left-4 top-12 sm:top-16 z-10 flex flex-col gap-1.5 sm:gap-2">
       <!-- زوايا الرؤية التشريحية -->
       <div class="med-glass rounded-2xl p-1.5 flex flex-col gap-1">
-        <span class="text-[9px] font-bold text-slate-400 text-center px-1 hidden sm:block">زوايا العرض</span>
-        <button type="button" onclick="setCameraAngle('front')" data-cam-angle="front" data-tip="منظر أمامي (Anterior View)" class="viewer-ctrl-btn is-active px-2 py-1.5 rounded-xl text-[11px] font-bold min-w-[44px] min-h-[38px] flex flex-col items-center justify-center">
-          <span>أمامي</span>
+        <span class="text-[9px] font-bold text-slate-400 text-center px-1 hidden sm:block" data-i18n="controls.viewAngles">زوايا العرض</span>
+        <button type="button" onclick="setCameraAngle('front')" data-cam-angle="front" data-tip="منظر أمامي (Anterior View)" data-i18n-tip="controls.frontTip" class="viewer-ctrl-btn is-active px-2 py-1.5 rounded-xl text-[11px] font-bold min-w-[44px] min-h-[38px] flex flex-col items-center justify-center">
+          <span data-i18n="controls.front">أمامي</span>
         </button>
-        <button type="button" onclick="setCameraAngle('back')" data-cam-angle="back" data-tip="منظر خلفي (Posterior View)" class="viewer-ctrl-btn px-2 py-1.5 rounded-xl text-[11px] font-bold min-w-[44px] min-h-[38px] flex flex-col items-center justify-center">
-          <span>خلفي</span>
+        <button type="button" onclick="setCameraAngle('back')" data-cam-angle="back" data-tip="منظر خلفي (Posterior View)" data-i18n-tip="controls.backTip" class="viewer-ctrl-btn px-2 py-1.5 rounded-xl text-[11px] font-bold min-w-[44px] min-h-[38px] flex flex-col items-center justify-center">
+          <span data-i18n="controls.back">خلفي</span>
         </button>
-        <button type="button" onclick="setCameraAngle('side')" data-cam-angle="side" data-tip="منظر جانبي أيمن / أيسر (Lateral View)" class="viewer-ctrl-btn px-2 py-1.5 rounded-xl text-[11px] font-bold min-w-[44px] min-h-[38px] flex flex-col items-center justify-center">
-          <span>جانبي</span>
+        <button type="button" onclick="setCameraAngle('side')" data-cam-angle="side" data-tip="منظر جانبي أيمن / أيسر (Lateral View)" data-i18n-tip="controls.sideTip" class="viewer-ctrl-btn px-2 py-1.5 rounded-xl text-[11px] font-bold min-w-[44px] min-h-[38px] flex flex-col items-center justify-center">
+          <span data-i18n="controls.side">جانبي</span>
         </button>
-        <button type="button" onclick="setCameraAngle('top')" data-cam-angle="top" data-tip="منظر علوي رأسي (Superior View)" class="viewer-ctrl-btn px-2 py-1.5 rounded-xl text-[11px] font-bold min-w-[44px] min-h-[38px] flex flex-col items-center justify-center">
-          <span>علوي</span>
+        <button type="button" onclick="setCameraAngle('top')" data-cam-angle="top" data-tip="منظر علوي رأسي (Superior View)" data-i18n-tip="controls.topTip" class="viewer-ctrl-btn px-2 py-1.5 rounded-xl text-[11px] font-bold min-w-[44px] min-h-[38px] flex flex-col items-center justify-center">
+          <span data-i18n="controls.top">علوي</span>
         </button>
       </div>
 
       <!-- أدوات التفاعل والتكبير والعرض الشبكي -->
       <div class="med-glass rounded-2xl p-1.5 flex flex-col gap-1">
-        <button type="button" onclick="zoomCamera(0.8)" data-tip="تكبير المجسم (Zoom In)" class="viewer-ctrl-btn w-11 h-10 rounded-xl flex items-center justify-center" aria-label="تكبير">
+        <button type="button" onclick="zoomCamera(0.8)" data-tip="تكبير المجسم (Zoom In)" data-i18n-tip="controls.zoomInTip" class="viewer-ctrl-btn w-11 h-10 rounded-xl flex items-center justify-center" aria-label="تكبير" data-i18n-aria="controls.zoomInAria">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
           </svg>
         </button>
-        <button type="button" onclick="zoomCamera(1.25)" data-tip="تصغير المجسم (Zoom Out)" class="viewer-ctrl-btn w-11 h-10 rounded-xl flex items-center justify-center" aria-label="تصغير">
+        <button type="button" onclick="zoomCamera(1.25)" data-tip="تصغير المجسم (Zoom Out)" data-i18n-tip="controls.zoomOutTip" class="viewer-ctrl-btn w-11 h-10 rounded-xl flex items-center justify-center" aria-label="تصغير" data-i18n-aria="controls.zoomOutAria">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
           </svg>
         </button>
-        <button type="button" id="btn-autorotate" onclick="toggleAutoRotate()" data-tip="دوران تلقائي 360 درجة" class="viewer-ctrl-btn w-11 h-10 rounded-xl flex items-center justify-center" aria-label="دوران تلقائي">
+        <button type="button" id="btn-autorotate" onclick="toggleAutoRotate()" data-tip="دوران تلقائي 360 درجة" data-i18n-tip="controls.autoRotateTip" class="viewer-ctrl-btn w-11 h-10 rounded-xl flex items-center justify-center" aria-label="دوران تلقائي" data-i18n-aria="controls.autoRotateAria">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
         </button>
-        <button type="button" id="btn-main-wireframe" onclick="toggleMainWireframe()" data-tip="وضع الهيكل الشبكي الهندسي (Wireframe)" class="viewer-ctrl-btn w-11 h-10 rounded-xl flex items-center justify-center" aria-label="الهيكل الشبكي">
+        <button type="button" id="btn-main-wireframe" onclick="toggleMainWireframe()" data-tip="وضع الهيكل الشبكي الهندسي (Wireframe)" data-i18n-tip="controls.wireframeTip" class="viewer-ctrl-btn w-11 h-10 rounded-xl flex items-center justify-center" aria-label="الهيكل الشبكي" data-i18n-aria="controls.wireframeAria">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
           </svg>
         </button>
-        <button type="button" id="btn-open-explode" onclick="toggleExplodedBar()" data-tip="نظام تفكيك وتباعد الهيكل العظمي" class="viewer-ctrl-btn w-11 min-h-[44px] py-1 rounded-xl flex flex-col items-center justify-center gap-0.5" aria-label="تفكيك الهيكل">
+        <button type="button" id="btn-open-explode" onclick="toggleExplodedBar()" data-tip="نظام تفكيك وتباعد الهيكل العظمي" data-i18n-tip="controls.explodeTip" class="viewer-ctrl-btn w-11 min-h-[44px] py-1 rounded-xl flex flex-col items-center justify-center gap-0.5" aria-label="تفكيك الهيكل" data-i18n-aria="controls.explodeAria">
           <svg class="w-4 h-4 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m12 4V4h-4M4 16v4h4m12-4v4h-4" />
           </svg>
-          <span class="text-[9px] font-bold text-cyan-200 leading-none">تفكيك</span>
+          <span class="text-[9px] font-bold text-cyan-200 leading-none" data-i18n="controls.explode">تفكيك</span>
         </button>
-        <button type="button" onclick="resetSceneAndIsolation(true)" data-tip="إعادة ضبط المشهد وتجميع المجسم" class="viewer-ctrl-btn w-11 h-10 rounded-xl flex items-center justify-center text-sky-300" aria-label="إعادة ضبط">
+        <button type="button" onclick="resetSceneAndIsolation(true)" data-tip="إعادة ضبط المشهد وتجميع المجسم" data-i18n-tip="controls.resetTip" class="viewer-ctrl-btn w-11 h-10 rounded-xl flex items-center justify-center text-sky-300" aria-label="إعادة ضبط" data-i18n-aria="controls.resetAria">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8m0-5v5h5" />
           </svg>
@@ -630,15 +669,15 @@
     <!-- =================================================================== -->
     <div id="integrated-layers-control" class="hidden absolute left-16 sm:left-20 top-14 sm:top-16 w-64 sm:w-72 med-glass-strong rounded-2xl p-3.5 z-20 space-y-3">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <span class="text-xs font-bold text-sky-300">طبقات العرض المتكامل</span>
-        <span class="text-[10px] font-mono text-slate-400">3 طبقات</span>
+        <span class="text-xs font-bold text-sky-300" data-i18n="layers.title">طبقات العرض المتكامل</span>
+        <span class="text-[10px] font-mono text-slate-400" data-i18n="layers.countBadge">3 طبقات</span>
       </div>
       <!-- طبقة العظام -->
       <div class="space-y-1">
         <div class="flex items-center justify-between text-xs">
           <label class="flex items-center gap-2 cursor-pointer">
             <input type="checkbox" checked onchange="toggleLayerVisibility('skeletal', this.checked)" class="accent-sky-400 rounded" />
-            <span class="font-semibold text-slate-200">الهيكل العظمي</span>
+            <span class="font-semibold text-slate-200" data-i18n="layers.skeletal">الهيكل العظمي</span>
           </label>
           <span id="layer-opacity-val-skeletal" class="font-mono text-[10px] text-sky-300">100%</span>
         </div>
@@ -649,7 +688,7 @@
         <div class="flex items-center justify-between text-xs">
           <label class="flex items-center gap-2 cursor-pointer">
             <input type="checkbox" checked onchange="toggleLayerVisibility('muscular', this.checked)" class="accent-rose-400 rounded" />
-            <span class="font-semibold text-slate-200">الجهاز العضلي</span>
+            <span class="font-semibold text-slate-200" data-i18n="layers.muscular">الجهاز العضلي</span>
           </label>
           <span id="layer-opacity-val-muscular" class="font-mono text-[10px] text-rose-300">100%</span>
         </div>
@@ -660,7 +699,7 @@
         <div class="flex items-center justify-between text-xs">
           <label class="flex items-center gap-2 cursor-pointer">
             <input type="checkbox" checked onchange="toggleLayerVisibility('nervous', this.checked)" class="accent-amber-400 rounded" />
-            <span class="font-semibold text-slate-200">الجهاز العصبي</span>
+            <span class="font-semibold text-slate-200" data-i18n="layers.nervous">الجهاز العصبي</span>
           </label>
           <span id="layer-opacity-val-nervous" class="font-mono text-[10px] text-amber-300">100%</span>
         </div>
@@ -675,11 +714,11 @@
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
-          <span class="text-xs font-bold text-white">نظام تفكيك وتباعد الهيكل العظمي</span>
+          <span class="text-xs font-bold text-white" data-i18n="explode.title">نظام تفكيك وتباعد الهيكل العظمي</span>
         </div>
         <div class="flex items-center gap-2">
           <span id="exploded-pct-label" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 tabular-nums">0%</span>
-          <button type="button" onclick="toggleExplodedBar(false)" class="text-slate-400 hover:text-white p-1" aria-label="إغلاق شريط التفكيك">✕</button>
+          <button type="button" onclick="toggleExplodedBar(false)" class="text-slate-400 hover:text-white p-1" aria-label="إغلاق شريط التفكيك" data-i18n-aria="explode.closeAria">✕</button>
         </div>
       </div>
 
@@ -688,18 +727,18 @@
         <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden mb-1">
           <div id="exploded-progress-fill" class="h-full bg-gradient-to-l from-cyan-400 to-sky-500 transition-all duration-100" style="width: 0%"></div>
         </div>
-        <input id="exploded-slider" type="range" min="0" max="100" value="0" oninput="handleExplodeSlider(this.value)" class="w-full" aria-label="نسبة تفكيك الهيكل العظمي" />
+        <input id="exploded-slider" type="range" min="0" max="100" value="0" oninput="handleExplodeSlider(this.value)" class="w-full" aria-label="نسبة تفكيك الهيكل العظمي" data-i18n-aria="explode.sliderAria" />
       </div>
 
       <!-- مستويات التفكيك القياسية (مجمع / تباعد الفقرات / تفكيك كامل) -->
       <div class="grid grid-cols-3 gap-1.5 text-xs">
-        <button type="button" data-explode-preset="0" onclick="setExplodePreset(0)" class="viewer-ctrl-btn is-active py-2 px-2 rounded-xl font-bold text-center">
+        <button type="button" data-explode-preset="0" onclick="setExplodePreset(0)" data-i18n="explode.presetAssembled" class="viewer-ctrl-btn is-active py-2 px-2 rounded-xl font-bold text-center">
           مجمع (0%)
         </button>
-        <button type="button" data-explode-preset="45" onclick="setExplodePreset(45)" class="viewer-ctrl-btn py-2 px-2 rounded-xl font-bold text-center">
+        <button type="button" data-explode-preset="45" onclick="setExplodePreset(45)" data-i18n="explode.presetVertebrae" class="viewer-ctrl-btn py-2 px-2 rounded-xl font-bold text-center">
           تباعد الفقرات
         </button>
-        <button type="button" data-explode-preset="100" onclick="setExplodePreset(100)" class="viewer-ctrl-btn py-2 px-2 rounded-xl font-bold text-center">
+        <button type="button" data-explode-preset="100" onclick="setExplodePreset(100)" data-i18n="explode.presetFull" class="viewer-ctrl-btn py-2 px-2 rounded-xl font-bold text-center">
           تفكيك كامل
         </button>
       </div>
@@ -710,27 +749,27 @@
     <!-- =================================================================== -->
     <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="hidden md:hidden fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-30"></div>
 
-    <aside id="curriculum-sidebar" aria-label="فهرس المحتوى المنهجي" class="fixed md:absolute top-0 md:top-0 right-0 h-full w-[88vw] max-w-[390px] med-glass-strong border-y-0 border-r-0 z-40 md:z-20 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <aside id="curriculum-sidebar" aria-label="فهرس المحتوى المنهجي" data-i18n-aria="sidebar.ariaLabel" class="fixed md:absolute top-0 md:top-0 right-0 h-full w-[88vw] max-w-[390px] med-glass-strong border-y-0 border-r-0 z-40 md:z-20 transform translate-x-full transition-transform duration-300 flex flex-col">
       <!-- رأس الفهرس -->
       <div class="p-4 border-b border-slate-800/90 space-y-3 shrink-0">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2 min-w-0">
             <span id="sidebar-system-dot" class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
-            <h2 id="sidebar-system-title" class="text-sm font-extrabold text-white truncate">الجهاز الهيكلي</h2>
+            <h2 id="sidebar-system-title" class="text-sm font-extrabold text-white truncate" data-i18n="layers.skeletal">الهيكل العظمي</h2>
           </div>
           <div class="flex items-center gap-2">
-            <span id="search-results-count" class="font-mono text-[10px] text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2 py-0.5 rounded-md tabular-nums">0 عنصر</span>
-            <button type="button" onclick="toggleSidebar(false)" class="w-8 h-8 rounded-lg viewer-ctrl-btn flex items-center justify-center" aria-label="إغلاق الفهرس">✕</button>
+            <span id="search-results-count" class="font-mono text-[10px] text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2 py-0.5 rounded-md tabular-nums">0</span>
+            <button type="button" onclick="toggleSidebar(false)" class="w-8 h-8 rounded-lg viewer-ctrl-btn flex items-center justify-center" aria-label="إغلاق الفهرس" data-i18n-aria="sidebar.closeAria">✕</button>
           </div>
         </div>
 
         <!-- تصنيف الأجهزة داخل الفهرس -->
         <div class="grid grid-cols-5 gap-1 p-1 rounded-xl bg-slate-950/90 border border-slate-800/80 text-[11px]">
-          <button type="button" data-index-sys="active" onclick="setSidebarSystemFilter('active')" class="viewer-ctrl-btn is-active py-1 rounded-lg font-bold whitespace-nowrap">الحالي</button>
-          <button type="button" data-index-sys="skeletal" onclick="setSidebarSystemFilter('skeletal')" class="viewer-ctrl-btn py-1 rounded-lg font-bold whitespace-nowrap">العظمي</button>
-          <button type="button" data-index-sys="muscular" onclick="setSidebarSystemFilter('muscular')" class="viewer-ctrl-btn py-1 rounded-lg font-bold whitespace-nowrap">العضلي</button>
-          <button type="button" data-index-sys="nervous" onclick="setSidebarSystemFilter('nervous')" class="viewer-ctrl-btn py-1 rounded-lg font-bold whitespace-nowrap">العصبي</button>
-          <button type="button" data-index-sys="all" onclick="setSidebarSystemFilter('all')" class="viewer-ctrl-btn py-1 rounded-lg font-bold whitespace-nowrap">الكل</button>
+          <button type="button" data-index-sys="active" onclick="setSidebarSystemFilter('active')" data-i18n="sidebar.filterActive" class="viewer-ctrl-btn is-active py-1 rounded-lg font-bold whitespace-nowrap">الحالي</button>
+          <button type="button" data-index-sys="skeletal" onclick="setSidebarSystemFilter('skeletal')" data-i18n="sidebar.filterSkeletal" class="viewer-ctrl-btn py-1 rounded-lg font-bold whitespace-nowrap">العظمي</button>
+          <button type="button" data-index-sys="muscular" onclick="setSidebarSystemFilter('muscular')" data-i18n="sidebar.filterMuscular" class="viewer-ctrl-btn py-1 rounded-lg font-bold whitespace-nowrap">العضلي</button>
+          <button type="button" data-index-sys="nervous" onclick="setSidebarSystemFilter('nervous')" data-i18n="sidebar.filterNervous" class="viewer-ctrl-btn py-1 rounded-lg font-bold whitespace-nowrap">العصبي</button>
+          <button type="button" data-index-sys="all" onclick="setSidebarSystemFilter('all')" data-i18n="sidebar.filterAll" class="viewer-ctrl-btn py-1 rounded-lg font-bold whitespace-nowrap">الكل</button>
         </div>
 
         <!-- تبويب قائمة العناصر التشريحية المفضلة (Bookmarks) -->
@@ -741,19 +780,20 @@
           onclick="toggleFavoritesSidebarView()"
           class="sidebar-fav-tab w-full px-3 py-2 rounded-xl flex items-center justify-between gap-2 text-xs font-bold"
           aria-label="عرض قائمة العناصر التشريحية المفضلة"
+          data-i18n-aria="sidebar.favoritesBtnAria"
         >
           <span class="flex items-center gap-2 min-w-0">
             <svg id="sidebar-fav-tab-icon" class="w-4 h-4 text-rose-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
-            <span class="truncate">قائمة العناصر المفضلة</span>
+            <span class="truncate" data-i18n="sidebar.favoritesBtn">قائمة العناصر المفضلة</span>
           </span>
-          <span id="sidebar-favorites-count" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-400/30 shrink-0 tabular-nums">0 عنصر</span>
+          <span id="sidebar-favorites-count" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-400/30 shrink-0 tabular-nums">0</span>
         </button>
 
         <!-- مربع البحث الذكي -->
         <div class="relative">
-          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="w-4 h-4 text-slate-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
           </svg>
           <input
@@ -761,9 +801,10 @@
             type="text"
             oninput="handleSearch(this.value)"
             placeholder="ابحث عن عظمة، فقرة، عضلة، عصب، أو تلميح..."
-            class="w-full pr-9 pl-8 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 focus:border-sky-400 focus:outline-none text-xs text-white placeholder-slate-500"
+            data-i18n-placeholder="sidebar.searchPlaceholder"
+            class="w-full ps-9 pe-8 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 focus:border-sky-400 focus:outline-none text-xs text-white placeholder-slate-500"
           />
-          <button type="button" id="btn-clear-search" onclick="clearCurriculumSearch()" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded bg-slate-800">
+          <button type="button" id="btn-clear-search" onclick="clearCurriculumSearch()" data-i18n="sidebar.clearBtn" class="hidden absolute end-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded bg-slate-800">
             مسح
           </button>
         </div>
@@ -784,34 +825,36 @@
       <div class="px-2.5 py-1.5 sm:px-3 sm:py-2 border-b border-slate-800/90 bg-slate-950/55 shrink-0 space-y-1">
         <div class="flex items-center justify-between gap-1.5">
           <div class="flex items-center gap-1 min-w-0">
-            <span id="card-system-pill" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 shrink-0">الجهاز الهيكلي</span>
-            <span id="card-group-name" class="text-[10px] text-slate-400 truncate">القسم التشريحي</span>
+            <span id="card-system-pill" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 shrink-0" data-i18n="card.defaultSystem">الهيكل العظمي</span>
+            <span id="card-group-name" class="text-[10px] text-slate-400 truncate" data-i18n="card.defaultSection">القسم التشريحي</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="selectAdjacentCurriculumItem(-1)" data-tip="العنصر التشريحي السابق" class="w-6 h-6 rounded-md viewer-ctrl-btn flex items-center justify-center text-[11px]" aria-label="السابق">→</button>
-            <button type="button" onclick="selectAdjacentCurriculumItem(1)" data-tip="العنصر التشريحي التالي" class="w-6 h-6 rounded-md viewer-ctrl-btn flex items-center justify-center text-[11px]" aria-label="التالي">←</button>
-            <button type="button" onclick="toggleMobileCardSheet()" data-tip="تصغير / توسيع البطاقة لرؤية المجسم" class="md:hidden w-6 h-6 rounded-md viewer-ctrl-btn flex items-center justify-center" aria-label="تصغير البطاقة">
+            <button type="button" onclick="selectAdjacentCurriculumItem(-1)" data-tip="العنصر التشريحي السابق" data-i18n-tip="card.prevTip" data-i18n="card.prevArrow" class="w-6 h-6 rounded-md viewer-ctrl-btn flex items-center justify-center text-[11px]" aria-label="السابق" data-i18n-aria="card.prevAria">→</button>
+            <button type="button" onclick="selectAdjacentCurriculumItem(1)" data-tip="العنصر التشريحي التالي" data-i18n-tip="card.nextTip" data-i18n="card.nextArrow" class="w-6 h-6 rounded-md viewer-ctrl-btn flex items-center justify-center text-[11px]" aria-label="التالي" data-i18n-aria="card.nextAria">←</button>
+            <button type="button" onclick="toggleMobileCardSheet()" data-tip="تصغير / توسيع البطاقة لرؤية المجسم" data-i18n-tip="card.sheetTip" class="md:hidden w-6 h-6 rounded-md viewer-ctrl-btn flex items-center justify-center" aria-label="تصغير البطاقة" data-i18n-aria="card.sheetAria">
               <svg id="card-sheet-chevron" class="w-3.5 h-3.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <button type="button" onclick="closeInfoCard()" data-tip="إغلاق البطاقة وإلغاء التحديد" class="w-6 h-6 rounded-md viewer-ctrl-btn flex items-center justify-center text-[11px] text-slate-300 hover:text-rose-300" aria-label="إغلاق">✕</button>
+            <button type="button" onclick="closeInfoCard()" data-tip="إغلاق البطاقة وإلغاء التحديد" data-i18n-tip="card.closeTip" class="w-6 h-6 rounded-md viewer-ctrl-btn flex items-center justify-center text-[11px] text-slate-300 hover:text-rose-300" aria-label="إغلاق" data-i18n-aria="card.closeAria">✕</button>
           </div>
         </div>
 
         <div class="flex items-center justify-between gap-1.5">
           <div class="min-w-0">
-            <h3 id="card-title-ar" class="text-xs sm:text-[13px] font-extrabold text-white leading-tight truncate">اسم العنصر التشريحي</h3>
-            <p id="card-title-en" class="text-[9.5px] text-sky-300/80 font-mono font-medium truncate">Anatomical Term</p>
+            <h3 id="card-title-ar" class="text-xs sm:text-[13px] font-extrabold text-white leading-tight truncate"></h3>
+            <p id="card-title-en" class="text-[9.5px] text-sky-300/80 font-mono font-medium truncate"></p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <span id="card-count-badge" class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-900 text-cyan-300 border border-cyan-500/30 shrink-0 tabular-nums">1 عظمة</span>
+            <span id="card-count-badge" class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-900 text-cyan-300 border border-cyan-500/30 shrink-0 tabular-nums"></span>
             <button
               type="button"
               id="btn-card-bookmark"
               onclick="toggleCurrentItemBookmark()"
               data-tip="حفظ في المفضلة"
+              data-i18n-tip="sidebar.saveFavTip"
               aria-label="حفظ العنصر التشريحي في المفضلة"
+              data-i18n-aria="card.saveFavAriaCard"
               aria-pressed="false"
               class="bookmark-heart-btn w-7 h-6 rounded-md viewer-ctrl-btn flex items-center justify-center shrink-0"
             >
@@ -827,21 +870,21 @@
       <div id="card-collapsible-body" class="overflow-y-auto px-2.5 py-2 sm:px-3 sm:py-2 space-y-1.5">
         <!-- شريط تبويبات تفاصيل التشريح العلمي والامتحاني -->
         <div class="flex items-center gap-1 p-0.5 rounded-lg bg-slate-950/80 border border-slate-800 text-[10px] font-bold">
-          <button type="button" onclick="setCardTab('overview')" id="tab-btn-overview" class="card-tab-btn is-active flex-1 py-1 rounded-md text-center transition-all">البيان والوظيفة</button>
-          <button type="button" onclick="setCardTab('landmarks')" id="tab-btn-landmarks" class="card-tab-btn flex-1 py-1 rounded-md text-center transition-all">المعالم والتركيب</button>
-          <button type="button" onclick="setCardTab('exam')" id="tab-btn-exam" class="card-tab-btn flex-1 py-1 rounded-md text-center transition-all">أسرار الامتحان</button>
+          <button type="button" onclick="setCardTab('overview')" id="tab-btn-overview" data-i18n="card.tabOverview" class="card-tab-btn is-active flex-1 py-1 rounded-md text-center transition-all">البيان والوظيفة</button>
+          <button type="button" onclick="setCardTab('landmarks')" id="tab-btn-landmarks" data-i18n="card.tabLandmarks" class="card-tab-btn flex-1 py-1 rounded-md text-center transition-all">المعالم والتركيب</button>
+          <button type="button" onclick="setCardTab('exam')" id="tab-btn-exam" data-i18n="card.tabExam" class="card-tab-btn flex-1 py-1 rounded-md text-center transition-all">أسرار الامتحان</button>
         </div>
 
         <!-- تبويب 1: البيان والوظيفة الحيوية -->
         <div id="card-tab-content-overview" class="space-y-1">
           <div class="p-2 rounded-lg bg-slate-900/85 border border-sky-500/25 space-y-1">
-            <div class="flex items-center justify-between text-[10px] pb-0.5 border-b border-slate-800/80">
-              <span id="card-item-class" class="font-mono text-cyan-300 font-bold truncate max-w-[130px]">عظم مسطح</span>
-              <span id="card-item-loc" class="text-slate-400 truncate max-w-[150px] text-left">الموقع التشريحي</span>
+            <div class="flex items-center justify-between text-[10px] pb-0.5 border-b border-slate-800/80 gap-2">
+              <span id="card-item-class" class="font-mono text-cyan-300 font-bold truncate max-w-[130px]"></span>
+              <span id="card-item-loc" class="text-slate-400 truncate max-w-[150px] text-end"></span>
             </div>
             <p id="card-function" class="text-[11px] text-slate-200 leading-snug"></p>
             <div id="card-item-role-box" class="pt-1 border-t border-slate-800/80 text-[10.5px] text-sky-200/90 leading-tight">
-              <span class="font-bold text-sky-300">الدور الحركي والدعامي: </span><span id="card-item-role"></span>
+              <span class="font-bold text-sky-300" data-i18n="card.roleLabel">الدور الحركي والدعامي: </span><span id="card-item-role"></span>
             </div>
           </div>
         </div>
@@ -850,11 +893,11 @@
         <div id="card-tab-content-landmarks" class="hidden space-y-1">
           <div class="p-2 rounded-lg bg-slate-900/85 border border-sky-500/25 space-y-1.5 text-[10.5px]">
             <div class="space-y-0.5">
-              <span class="font-bold text-sky-300 block text-[10px]">المعالم والأجزاء التشريحية:</span>
+              <span class="font-bold text-sky-300 block text-[10px]" data-i18n="card.landmarksLabel">المعالم والأجزاء التشريحية:</span>
               <p id="card-landmarks-text" class="text-slate-200 leading-snug"></p>
             </div>
             <div class="pt-1 border-t border-slate-800/80 space-y-0.5">
-              <span id="card-relations-label" class="font-bold text-cyan-300 block text-[10px]">المفاصل والعظام / العضلات والأعصاب:</span>
+              <span id="card-relations-label" class="font-bold text-cyan-300 block text-[10px]"></span>
               <p id="card-relations-text" class="text-slate-200 leading-snug"></p>
             </div>
           </div>
@@ -867,25 +910,25 @@
               <svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span>التلميحات الامتحانية (ثانوية عامة)</span>
+              <span data-i18n="card.examHeading">التلميحات الامتحانية (ثانوية عامة)</span>
             </div>
             <p id="card-exam-note" class="text-[11px] text-cyan-50/95 leading-snug"></p>
             <div id="card-curriculum-box" class="pt-1 border-t border-cyan-800/40 text-[10.5px] text-cyan-200/90 leading-tight">
-              <span class="font-bold text-cyan-300">الأهمية المنهجية: </span><span id="card-curriculum-importance"></span>
+              <span class="font-bold text-cyan-300" data-i18n="card.curriculumImportanceLabel">الأهمية المنهجية: </span><span id="card-curriculum-importance"></span>
             </div>
           </div>
         </div>
 
         <!-- أزرار التحكم المباشر بالعنصر داخل المشهد -->
         <div class="grid grid-cols-3 gap-1 pt-0.5 text-[10px]">
-          <button type="button" id="btn-card-isolate" onclick="toggleIsolateMode()" data-tip="عزل العنصر بمفرده في المشهد مع هالة الجزيئات" class="viewer-ctrl-btn py-1 px-1.5 rounded-lg font-bold flex items-center justify-center gap-1 min-h-[28px]">
-            <span id="isolate-btn-text">عزل العنصر</span>
+          <button type="button" id="btn-card-isolate" onclick="toggleIsolateMode()" data-tip="عزل العنصر بمفرده في المشهد مع هالة الجزيئات" data-i18n-tip="card.isolateTip" class="viewer-ctrl-btn py-1 px-1.5 rounded-lg font-bold flex items-center justify-center gap-1 min-h-[28px]">
+            <span id="isolate-btn-text" data-i18n="card.isolateItem">عزل العنصر</span>
           </button>
-          <button type="button" onclick="focusCurrentSelectedItem()" data-tip="تقريب وتركيز الكاميرا على العنصر" class="viewer-ctrl-btn py-1 px-1.5 rounded-lg font-bold flex items-center justify-center gap-1 min-h-[28px]">
-            <span>تركيز الكاميرا</span>
+          <button type="button" onclick="focusCurrentSelectedItem()" data-tip="تقريب وتركيز الكاميرا على العنصر" data-i18n-tip="card.focusCameraTip" class="viewer-ctrl-btn py-1 px-1.5 rounded-lg font-bold flex items-center justify-center gap-1 min-h-[28px]">
+            <span data-i18n="card.focusCamera">تركيز الكاميرا</span>
           </button>
-          <button type="button" onclick="resetSceneAndIsolation(true)" data-tip="إعادة تجميع المجسم بالكامل" class="viewer-ctrl-btn py-1 px-1.5 rounded-lg font-bold flex items-center justify-center gap-1 min-h-[28px]">
-            <span>إعادة التجميع</span>
+          <button type="button" onclick="resetSceneAndIsolation(true)" data-tip="إعادة تجميع المجسم بالكامل" data-i18n-tip="card.reGroupTip" class="viewer-ctrl-btn py-1 px-1.5 rounded-lg font-bold flex items-center justify-center gap-1 min-h-[28px]">
+            <span data-i18n="card.reGroup">إعادة التجميع</span>
           </button>
         </div>
       </div>
@@ -903,12 +946,12 @@
           </svg>
         </div>
         <div>
-          <h2 class="text-base font-extrabold text-white">أطلس الأحياء التفاعلي 3D</h2>
-          <p class="text-xs text-sky-300/90 mt-0.5">الأحياء للثانوية العامة • مس/ ندى بدوي</p>
+          <h2 class="text-base font-extrabold text-white" data-i18n="loading.title">أطلس الأحياء التفاعلي 3D</h2>
+          <p class="text-xs text-sky-300/90 mt-0.5" data-i18n="loading.subtitle">الأحياء للثانوية العامة • مس/ ندى بدوي</p>
         </div>
         <div class="space-y-2">
           <div class="flex items-center justify-between text-xs">
-            <span id="loading-status" class="text-slate-300 font-medium">جاري استيراد المجسمات التشريحية الواقعية...</span>
+            <span id="loading-status" class="text-slate-300 font-medium" data-i18n="loading.status">جاري استيراد المجسمات التشريحية الواقعية...</span>
             <span id="loading-percentage" class="font-mono font-bold text-sky-300 tabular-nums">12%</span>
           </div>
           <div class="h-2 w-full bg-slate-900 rounded-full overflow-hidden border border-slate-800">
@@ -923,15 +966,15 @@
   <!-- شريط تبديل الأجهزة المخصص للموبايل في أسفل الصفحة -->
   <div class="md:hidden bg-slate-950/90 border-t border-slate-800/80 px-2 pt-1.5 safe-bottom grid grid-cols-3 gap-1 z-20 shrink-0">
     <button type="button" onclick="switchSystem('skeletal')" data-sys-btn="skeletal" class="sys-tab-btn is-active py-1.5 px-1 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
-      <span>العظمي</span>
+      <span data-i18n="header.skeletalShort">العظمي</span>
       <span class="font-mono text-[9px] text-sky-300">206</span>
     </button>
     <button type="button" onclick="switchSystem('muscular')" data-sys-btn="muscular" class="sys-tab-btn py-1.5 px-1 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
-      <span>العضلي</span>
+      <span data-i18n="header.muscularShort">العضلي</span>
       <span class="font-mono text-[9px] text-rose-300">600+</span>
     </button>
     <button type="button" onclick="switchSystem('nervous')" data-sys-btn="nervous" class="sys-tab-btn py-1.5 px-1 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
-      <span>العصبي</span>
+      <span data-i18n="header.nervousShort">العصبي</span>
       <span class="font-mono text-[9px] text-amber-200">43</span>
     </button>
   </div>
@@ -945,25 +988,25 @@
       <div class="px-4 py-3 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2 shrink-0 bg-slate-950/60">
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span id="studio-bone-category" class="text-[11px] font-semibold text-sky-300">العمود الفقري • دراسة تشريحية</span>
-            <span id="studio-bone-counter" class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800 tabular-nums">1 / 16</span>
+            <span id="studio-bone-category" class="text-[11px] font-semibold text-sky-300"></span>
+            <span id="studio-bone-counter" class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800 tabular-nums">1 / 17</span>
           </div>
-          <h3 id="studio-bone-title" class="text-sm sm:text-base font-extrabold text-white truncate">الفقرة العنقية الأولى - الأطلس</h3>
+          <h3 id="studio-bone-title" class="text-sm sm:text-base font-extrabold text-white truncate"></h3>
         </div>
 
         <div class="flex items-center gap-1.5">
-          <button type="button" onclick="navigateExtractedBone(-1)" data-tip="العظمة أو الفقرة السابقة" class="px-2.5 py-1.5 rounded-lg viewer-ctrl-btn text-xs font-bold">السابق</button>
-          <button type="button" onclick="navigateExtractedBone(1)" data-tip="العظمة أو الفقرة التالية" class="px-2.5 py-1.5 rounded-lg viewer-ctrl-btn text-xs font-bold">التالي</button>
-          <button type="button" onclick="closeBoneExtractionStudio()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-200 text-xs font-bold">إغلاق ✕</button>
+          <button type="button" onclick="navigateExtractedBone(-1)" data-tip="العظمة أو الفقرة السابقة" data-i18n-tip="boneStudio.prevTip" data-i18n="boneStudio.prev" class="px-2.5 py-1.5 rounded-lg viewer-ctrl-btn text-xs font-bold">السابق</button>
+          <button type="button" onclick="navigateExtractedBone(1)" data-tip="العظمة أو الفقرة التالية" data-i18n-tip="boneStudio.nextTip" data-i18n="boneStudio.next" class="px-2.5 py-1.5 rounded-lg viewer-ctrl-btn text-xs font-bold">التالي</button>
+          <button type="button" onclick="closeBoneExtractionStudio()" data-i18n="boneStudio.close" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-200 text-xs font-bold">إغلاق ✕</button>
         </div>
       </div>
 
       <!-- شريط الفلترة واختيار العظمة -->
       <div class="px-4 py-2.5 border-b border-slate-800/80 bg-slate-900/40 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
         <div class="flex items-center gap-1.5 text-xs shrink-0">
-          <button type="button" data-bone-cat="all" onclick="filterExtractionCategory('all')" class="px-2.5 py-1 rounded-lg border border-sky-400/50 bg-sky-500/20 text-sky-300 font-bold">الكل</button>
-          <button type="button" data-bone-cat="vertebra" onclick="filterExtractionCategory('vertebra')" class="px-2.5 py-1 rounded-lg border border-slate-800 text-slate-400 font-bold">الفقرات</button>
-          <button type="button" data-bone-cat="bone" onclick="filterExtractionCategory('bone')" class="px-2.5 py-1 rounded-lg border border-slate-800 text-slate-400 font-bold">العظام</button>
+          <button type="button" data-bone-cat="all" onclick="filterExtractionCategory('all')" data-i18n="boneStudio.filterAll" class="px-2.5 py-1 rounded-lg border border-sky-400/50 bg-sky-500/20 text-sky-300 font-bold">الكل</button>
+          <button type="button" data-bone-cat="vertebra" onclick="filterExtractionCategory('vertebra')" data-i18n="boneStudio.filterVertebrae" class="px-2.5 py-1 rounded-lg border border-slate-800 text-slate-400 font-bold">الفقرات</button>
+          <button type="button" data-bone-cat="bone" onclick="filterExtractionCategory('bone')" data-i18n="boneStudio.filterBones" class="px-2.5 py-1 rounded-lg border border-slate-800 text-slate-400 font-bold">العظام</button>
         </div>
         <select id="studio-bone-select" onchange="loadExtractedBoneById(this.value)" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:border-sky-400 focus:outline-none"></select>
       </div>
@@ -971,23 +1014,23 @@
       <!-- محتوى الاستوديو: عارض 3D + المعالم التشريحية -->
       <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-y-auto lg:overflow-hidden">
         <!-- منطقة المجسم ثلاثي الأبعاد -->
-        <div id="studio-canvas-container" class="lg:col-span-7 relative min-h-[270px] sm:min-h-[340px] lg:h-full bg-[#030812] border-b lg:border-b-0 lg:border-l border-slate-800/90">
+        <div id="studio-canvas-container" dir="ltr" class="lg:col-span-7 relative min-h-[270px] sm:min-h-[340px] lg:h-full bg-[#030812] border-b lg:border-b-0 lg:border-e border-slate-800/90">
           <canvas id="bone-studio-canvas" class="w-full h-full block"></canvas>
 
-          <div class="absolute top-3 right-3 pointer-events-none">
-            <span id="studio-bone-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg med-glass text-cyan-200">C1 • إيماءة الرأس</span>
+          <div class="absolute top-3 start-3 pointer-events-none">
+            <span id="studio-bone-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg med-glass text-cyan-200"></span>
           </div>
 
           <!-- أزرار التحكم الواضحة داخل الاستوديو مع الأسماء والتلميحات -->
           <div class="absolute bottom-3 inset-x-3 flex flex-wrap items-center justify-center gap-2">
-            <button type="button" id="btn-studio-rotate" onclick="toggleStudioAutoRotate()" data-tip="تدوير تلقائي مستمر 360 درجة للعظمة" class="px-3 py-1.5 rounded-xl med-glass border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5">
-              <span>دوران 360°</span>
+            <button type="button" id="btn-studio-rotate" onclick="toggleStudioAutoRotate()" data-tip="تدوير تلقائي مستمر 360 درجة للعظمة" data-i18n-tip="boneStudio.rotate360Tip" class="px-3 py-1.5 rounded-xl med-glass border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5">
+              <span data-i18n="boneStudio.rotate360">دوران 360°</span>
             </button>
-            <button type="button" id="btn-studio-wireframe" onclick="toggleStudioWireframe()" data-tip="إظهار البنية الشبكية الهندسية للعظمة" class="px-3 py-1.5 rounded-xl med-glass border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5">
-              <span>الهيكل الشبكي</span>
+            <button type="button" id="btn-studio-wireframe" onclick="toggleStudioWireframe()" data-tip="إظهار البنية الشبكية الهندسية للعظمة" data-i18n-tip="boneStudio.wireframeTip" class="px-3 py-1.5 rounded-xl med-glass border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5">
+              <span data-i18n="boneStudio.wireframe">الهيكل الشبكي</span>
             </button>
-            <button type="button" onclick="resetStudioCamera()" data-tip="إعادة توجيه العظمة والكاميرا للوضع القياسي" class="px-3 py-1.5 rounded-xl med-glass border border-slate-700 text-sky-300 text-xs font-bold flex items-center gap-1.5">
-              <span>إعادة توجيه المجسم</span>
+            <button type="button" onclick="resetStudioCamera()" data-tip="إعادة توجيه العظمة والكاميرا للوضع القياسي" data-i18n-tip="boneStudio.resetCamTip" class="px-3 py-1.5 rounded-xl med-glass border border-slate-700 text-sky-300 text-xs font-bold flex items-center gap-1.5">
+              <span data-i18n="boneStudio.resetCam">إعادة توجيه المجسم</span>
             </button>
           </div>
         </div>
@@ -995,23 +1038,23 @@
         <!-- تفاصيل المعالم التشريحية والتلميحات -->
         <div class="lg:col-span-5 p-4 overflow-y-auto space-y-3.5">
           <div class="p-3 rounded-xl bg-sky-950/35 border border-sky-400/35 space-y-1">
-            <div class="text-[11px] font-bold text-sky-300">المعلم التشريحي المحدد (انقر على النقاط المضيئة أو الأزرار):</div>
-            <div id="landmark-detail-title" class="text-xs sm:text-sm font-extrabold text-white">القوس الأمامي</div>
+            <div class="text-[11px] font-bold text-sky-300" data-i18n="boneStudio.selectedLandmarkHeading">المعلم التشريحي المحدد (انقر على النقاط المضيئة أو الأزرار):</div>
+            <div id="landmark-detail-title" class="text-xs sm:text-sm font-extrabold text-white"></div>
             <p id="landmark-detail-desc" class="text-xs text-slate-300 leading-relaxed"></p>
           </div>
 
           <div class="space-y-1.5">
-            <div class="text-xs font-bold text-slate-300">المعالم التشريحية التفاعلية:</div>
+            <div class="text-xs font-bold text-slate-300" data-i18n="boneStudio.interactiveLandmarksHeading">المعالم التشريحية التفاعلية:</div>
             <div id="studio-landmarks-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5"></div>
           </div>
 
           <div class="p-3 rounded-xl bg-slate-900/85 border border-slate-800 space-y-1">
-            <div class="text-[11px] font-bold text-slate-300">التمفصل والاتصال التشريحي:</div>
+            <div class="text-[11px] font-bold text-slate-300" data-i18n="boneStudio.articulationHeading">التمفصل والاتصال التشريحي:</div>
             <p id="studio-articulation-desc" class="text-xs text-slate-300 leading-relaxed"></p>
           </div>
 
           <div class="p-3 rounded-xl bg-cyan-950/30 border border-cyan-500/35 space-y-1">
-            <div class="text-[11px] font-bold text-cyan-300">ملاحظة امتحانية هامة:</div>
+            <div class="text-[11px] font-bold text-cyan-300" data-i18n="boneStudio.examTriviaHeading">ملاحظة امتحانية هامة:</div>
             <p id="studio-exam-trivia" class="text-xs text-cyan-50/90 leading-relaxed"></p>
           </div>
         </div>
@@ -1027,15 +1070,15 @@
       <!-- رأس الاختبار + الدرجة الحالية -->
       <div class="px-5 py-4 border-b border-slate-800/90 flex items-center justify-between bg-slate-950/60 shrink-0">
         <div>
-          <h3 class="text-sm sm:text-base font-extrabold text-white">بنك أسئلة وتحديات الأحياء</h3>
-          <p class="text-[11px] text-sky-300">مراجعة تطبيقية • مس/ ندى بدوي</p>
+          <h3 class="text-sm sm:text-base font-extrabold text-white" data-i18n="quiz.title">بنك أسئلة وتحديات الأحياء</h3>
+          <p class="text-[11px] text-sky-300" data-i18n="quiz.subtitle">مراجعة تطبيقية • مس/ ندى بدوي</p>
         </div>
         <div class="flex items-center gap-2">
           <div class="px-3 py-1 rounded-xl bg-sky-500/15 border border-sky-400/35 text-xs font-bold text-sky-200">
-            <span>الدرجة: </span>
+            <span data-i18n="quiz.scoreLabel">الدرجة: </span>
             <span id="quiz-score" class="font-mono tabular-nums">0 / 5</span>
           </div>
-          <button type="button" onclick="closeQuizModal()" class="w-8 h-8 rounded-lg viewer-ctrl-btn flex items-center justify-center" aria-label="إغلاق الاختبار">✕</button>
+          <button type="button" onclick="closeQuizModal()" class="w-8 h-8 rounded-lg viewer-ctrl-btn flex items-center justify-center" aria-label="إغلاق الاختبار" data-i18n-aria="quiz.closeAria">✕</button>
         </div>
       </div>
 
@@ -1044,8 +1087,8 @@
         <!-- مؤشر التقدم -->
         <div class="space-y-2">
           <div class="flex items-center justify-between text-xs">
-            <span id="quiz-question-num" class="font-bold text-slate-300">السؤال 1 من 5</span>
-            <span id="quiz-topic-badge" class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-semibold text-[11px]">الهيكل العظمي</span>
+            <span id="quiz-question-num" class="font-bold text-slate-300"></span>
+            <span id="quiz-topic-badge" class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-semibold text-[11px]"></span>
           </div>
           <div class="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden">
             <div id="quiz-progress-bar" class="h-full bg-gradient-to-l from-cyan-400 to-sky-500 transition-all duration-300" style="width: 20%"></div>
@@ -1066,10 +1109,10 @@
 
         <!-- أزرار الانتقال بين الأسئلة -->
         <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
-          <button type="button" id="btn-quiz-prev" onclick="prevQuizQuestion()" class="px-4 py-2.5 rounded-xl viewer-ctrl-btn text-xs font-bold disabled:opacity-40 disabled:pointer-events-none">
+          <button type="button" id="btn-quiz-prev" onclick="prevQuizQuestion()" data-i18n="quiz.prevBtn" class="px-4 py-2.5 rounded-xl viewer-ctrl-btn text-xs font-bold disabled:opacity-40 disabled:pointer-events-none">
             → السؤال السابق
           </button>
-          <button type="button" id="btn-quiz-next" onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 text-xs font-extrabold shadow-[0_0_20px_rgba(14,165,233,0.3)]">
+          <button type="button" id="btn-quiz-next" onclick="nextQuizQuestion()" data-i18n="quiz.nextBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 text-xs font-extrabold shadow-[0_0_20px_rgba(14,165,233,0.3)]">
             السؤال التالي ←
           </button>
         </div>
@@ -1082,12 +1125,12 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <h4 class="text-lg font-extrabold text-white">اكتمل تحدي الأحياء التشريحي!</h4>
+        <h4 class="text-lg font-extrabold text-white" data-i18n="quiz.completedTitle">اكتمل تحدي الأحياء التشريحي!</h4>
         <div id="quiz-final-score" class="font-mono text-2xl font-black text-sky-300 tabular-nums">5 / 5 (100%)</div>
         <p id="quiz-final-message" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md mx-auto"></p>
         <div class="flex items-center justify-center gap-2.5 pt-2">
-          <button type="button" onclick="openQuizModal()" class="px-5 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-extrabold text-xs">إعادة الاختبار</button>
-          <button type="button" onclick="closeQuizModal()" class="px-5 py-2.5 rounded-xl viewer-ctrl-btn font-bold text-xs">العودة للأطلس 3D</button>
+          <button type="button" onclick="openQuizModal()" data-i18n="quiz.retryBtn" class="px-5 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-extrabold text-xs">إعادة الاختبار</button>
+          <button type="button" onclick="closeQuizModal()" data-i18n="quiz.backBtn" class="px-5 py-2.5 rounded-xl viewer-ctrl-btn font-bold text-xs">العودة للأطلس 3D</button>
         </div>
       </div>
     </div>
@@ -1107,13 +1150,13 @@
             </svg>
           </div>
           <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-white">الموسوعة التشريحية للأجهزة الحيوية</h3>
-            <p class="text-[11px] text-emerald-300/90">مرجع علمي شامل • مس/ ندى بدوي</p>
+            <h3 class="text-sm sm:text-base font-extrabold text-white" data-i18n="encyclopedia.title">الموسوعة التشريحية للأجهزة الحيوية</h3>
+            <p class="text-[11px] text-emerald-300/90" data-i18n="encyclopedia.subtitle">مرجع علمي شامل • مس/ ندى بدوي</p>
           </div>
         </div>
         
         <div class="flex items-center gap-2">
-          <button type="button" onclick="closeSystemsEncyclopedia()" class="w-10 h-10 rounded-xl viewer-ctrl-btn flex items-center justify-center text-slate-300 hover:text-white" aria-label="إغلاق الموسوعة">✕</button>
+          <button type="button" onclick="closeSystemsEncyclopedia()" class="w-10 h-10 rounded-xl viewer-ctrl-btn flex items-center justify-center text-slate-300 hover:text-white" aria-label="إغلاق الموسوعة" data-i18n-aria="encyclopedia.closeAria">✕</button>
         </div>
       </div>
 
@@ -1121,27 +1164,27 @@
       <div class="flex items-center gap-1.5 px-4 py-2 bg-slate-950/50 border-b border-slate-800/80 overflow-x-auto no-scrollbar shrink-0 text-xs">
         <button type="button" onclick="showEncyclopediaSystem('circulatory')" data-encyclopedia-sys="circulatory" class="encyclopedia-sys-tab is-active px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 shrink-0 transition-all">
           <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-          <span>الدوري والقلب</span>
+          <span data-i18n="encyclopedia.tabCirculatory">الدوري والقلب</span>
         </button>
         <button type="button" onclick="showEncyclopediaSystem('respiratory')" data-encyclopedia-sys="respiratory" class="encyclopedia-sys-tab px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 shrink-0 transition-all">
           <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-          <span>التنفسي والرئتان</span>
+          <span data-i18n="encyclopedia.tabRespiratory">التنفسي والرئتان</span>
         </button>
         <button type="button" onclick="showEncyclopediaSystem('digestive')" data-encyclopedia-sys="digestive" class="encyclopedia-sys-tab px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 shrink-0 transition-all">
           <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>الهضمي والكبد</span>
+          <span data-i18n="encyclopedia.tabDigestive">الهضمي والكبد</span>
         </button>
         <button type="button" onclick="showEncyclopediaSystem('urinary')" data-encyclopedia-sys="urinary" class="encyclopedia-sys-tab px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 shrink-0 transition-all">
           <span class="w-2 h-2 rounded-full bg-blue-400"></span>
-          <span>البولي والكليتان</span>
+          <span data-i18n="encyclopedia.tabUrinary">البولي والكليتان</span>
         </button>
         <button type="button" onclick="showEncyclopediaSystem('endocrine')" data-encyclopedia-sys="endocrine" class="encyclopedia-sys-tab px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 shrink-0 transition-all">
           <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-          <span>الغدد الصماء</span>
+          <span data-i18n="encyclopedia.tabEndocrine">الغدد الصماء</span>
         </button>
-        <button type="button" onclick="showEncyclopediaSystem('lymphatic')" data-encyclopedia-sys="lymphatic" class="encyclopedia-sys-tab px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 shrink-0 transition-all">
+        <button type="button" onclick="showEncyclopediaSystem('lymphatic_immune')" data-encyclopedia-sys="lymphatic_immune" class="encyclopedia-sys-tab px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 shrink-0 transition-all">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>المناعي والليمفاوي</span>
+          <span data-i18n="encyclopedia.tabLymphatic">المناعي والليمفاوي</span>
         </button>
       </div>
 
@@ -1153,62 +1196,63 @@
   <!-- ===================================================================== -->
   <!-- 6. نافذة تثبيت التطبيق والعمل دون إنترنت (PWA Install & Offline Modal) -->
   <!-- ===================================================================== -->
-  <div id="pwa-install-modal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-5" dir="rtl">
+  <div id="pwa-install-modal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-5">
     <div class="w-full max-w-md med-glass-strong rounded-3xl overflow-hidden flex flex-col border border-sky-400/35 shadow-2xl">
       <div class="px-5 py-4 border-b border-slate-800/90 flex items-center justify-between bg-slate-950/70">
         <div class="flex items-center gap-3 min-w-0">
-          <img src="/logo-atlas.png?v=2" alt="أطلس الأحياء التفاعلي 3D" class="w-10 h-10 rounded-xl border border-sky-400/40 object-cover shrink-0" />
+          <img src="/logo-atlas.png?v=2" alt="أطلس الأحياء التفاعلي 3D" data-i18n-alt="pwa.logoAlt" class="w-10 h-10 rounded-xl border border-sky-400/40 object-cover shrink-0" />
           <div class="min-w-0">
-            <h3 id="pwa-modal-title" class="text-sm sm:text-base font-extrabold text-white truncate">تنزيل وتثبيت أطلس الأحياء 3D</h3>
-            <p id="pwa-modal-subtitle" class="text-[11px] text-sky-300/90 truncate">استخدام كامل دون إنترنت وبشاشة مستقلة</p>
+            <h3 id="pwa-modal-title" class="text-sm sm:text-base font-extrabold text-white truncate" data-i18n="pwa.modalTitleDefault">تنزيل وتثبيت أطلس الأحياء 3D</h3>
+            <p id="pwa-modal-subtitle" class="text-[11px] text-sky-300/90 truncate" data-i18n="pwa.modalSubtitleDefault">استخدام كامل دون إنترنت وبشاشة مستقلة</p>
           </div>
         </div>
-        <button type="button" onclick="closePWAInstallModal()" class="w-8 h-8 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0" aria-label="إغلاق">✕</button>
+        <button type="button" onclick="closePWAInstallModal()" class="w-8 h-8 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0" aria-label="إغلاق" data-i18n-aria="pwa.closeAria">✕</button>
       </div>
 
       <div class="p-5 space-y-4 overflow-y-auto max-h-[75dvh]">
         <!-- تعليمات آيفون وآيباد (iOS) -->
         <div id="pwa-guide-ios" class="hidden p-3.5 rounded-2xl bg-slate-900/85 border border-sky-500/30 space-y-2 text-xs text-slate-200 leading-relaxed">
-          <div class="font-bold text-sky-300">خطوات التثبيت على iPhone و iPad (متصفح Safari):</div>
+          <div class="font-bold text-sky-300" data-i18n="pwa.iosStepsHeading">خطوات التثبيت على iPhone و iPad (متصفح Safari):</div>
           <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
-            <li>اضغط على زر <span class="text-white font-bold">المشاركة (Share)</span> أسفل الشاشة.</li>
-            <li>اسحب القائمة واختر <span class="text-white font-bold">«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</span>.</li>
-            <li>اضغط <span class="text-sky-300 font-bold">إضافة (Add)</span> ليظهر التطبيق بأيقونته الرسمية على شاشتك.</li>
+            <li data-i18n-html="pwa.iosStep1Html">اضغط على زر <span class="text-white font-bold">المشاركة (Share)</span> أسفل الشاشة.</li>
+            <li data-i18n-html="pwa.iosStep2Html">اسحب القائمة واختر <span class="text-white font-bold">«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</span>.</li>
+            <li data-i18n-html="pwa.iosStep3Html">اضغط <span class="text-sky-300 font-bold">إضافة (Add)</span> ليظهر التطبيق بأيقونته الرسمية على شاشتك.</li>
           </ol>
         </div>
 
         <!-- تعليمات أندرويد والكمبيوتر -->
         <div id="pwa-guide-android" class="hidden p-3.5 rounded-2xl bg-slate-900/85 border border-sky-500/30 space-y-2 text-xs text-slate-200 leading-relaxed">
-          <div class="font-bold text-sky-300">خطوات التثبيت السريع على الهاتف والكمبيوتر:</div>
+          <div class="font-bold text-sky-300" data-i18n="pwa.androidStepsHeading">خطوات التثبيت السريع على الهاتف والكمبيوتر:</div>
           <ul class="space-y-1.5 text-slate-300">
-            <li>• <span class="text-white font-bold">على Android (Chrome):</span> افتح قائمة المتصفح (⋮) واختر <span class="text-sky-300 font-bold">«تثبيت التطبيق»</span> أو <span class="text-sky-300 font-bold">«إضافة إلى الشاشة الرئيسية»</span>.</li>
-            <li>• <span class="text-white font-bold">على الكمبيوتر (Chrome / Edge):</span> اضغط على أيقونة التثبيت في شريط العنوان أعلى المتصفح.</li>
+            <li data-i18n-html="pwa.androidStep1Html">• <span class="text-white font-bold">على Android (Chrome):</span> افتح قائمة المتصفح (⋮) واختر <span class="text-sky-300 font-bold">«تثبيت التطبيق»</span> أو <span class="text-sky-300 font-bold">«إضافة إلى الشاشة الرئيسية»</span>.</li>
+            <li data-i18n-html="pwa.androidStep2Html">• <span class="text-white font-bold">على الكمبيوتر (Chrome / Edge):</span> اضغط على أيقونة التثبيت في شريط العنوان أعلى المتصفح.</li>
           </ul>
         </div>
 
         <!-- قسم تجهيز البيانات والمجسمات للعمل دون إنترنت -->
         <div class="p-3.5 rounded-2xl bg-slate-900/75 border border-cyan-500/25 space-y-2.5">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-cyan-300">حالة الحفظ للعمل دون إنترنت (Offline)</span>
+            <span class="font-bold text-cyan-300" data-i18n="pwa.offlineHeading">حالة الحفظ للعمل دون إنترنت (Offline)</span>
             <span id="pwa-offline-progress-pct" class="font-mono text-[11px] font-bold text-sky-300 tabular-nums">0%</span>
           </div>
           <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
             <div id="pwa-offline-progress-bar" class="h-full bg-gradient-to-l from-cyan-400 to-sky-500 transition-all duration-200" style="width: 0%"></div>
           </div>
-          <p id="pwa-offline-status-text" class="text-[11px] text-slate-300 leading-relaxed">
+          <p id="pwa-offline-status-text" class="text-[11px] text-slate-300 leading-relaxed" data-i18n="pwa.offlineDefaultStatus">
             اضغط لتنزيل جميع المجسمات والملفات للعمل دون إنترنت
           </p>
           <button
             type="button"
             id="btn-precache-offline"
             onclick="precacheAllForOffline()"
+            data-i18n="pwa.precacheBtn"
             class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-l from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 font-extrabold text-xs shadow-[0_0_20px_rgba(14,165,233,0.3)] transition-all"
           >
             تنزيل وحفظ جميع المجسمات 3D دون إنترنت
           </button>
         </div>
 
-        <button type="button" onclick="closePWAInstallModal()" class="w-full py-2.5 rounded-xl viewer-ctrl-btn text-xs font-bold">
+        <button type="button" onclick="closePWAInstallModal()" data-i18n="pwa.closeBtn" class="w-full py-2.5 rounded-xl viewer-ctrl-btn text-xs font-bold">
           إغلاق
         </button>
       </div>
@@ -1218,7 +1262,8 @@
   <!-- تلميح عائم ذكي للعناصر والأزرار (Hover & Mobile Long-Press Tooltip) -->
   <div id="hover-tooltip" class="hidden fixed pointer-events-none z-50 px-3.5 py-1.5 rounded-lg med-glass-strong text-[11px] font-semibold text-sky-100 shadow-xl max-w-[240px]"></div>
 
-  <!-- ربط الوحدات البرمجية المنظمة (البيانات العلمية + موسوعة الأجهزة + سجل التشريح الموحد + استوديو العظام + محرك الأطلس 3D + إدارة PWA) -->
+  <!-- ربط الوحدات البرمجية المنظمة (نظام الترجمة + البيانات العلمية + موسوعة الأجهزة + سجل التشريح الموحد + استوديو العظام + محرك الأطلس 3D + إدارة PWA) -->
+  <script src="/js/i18n.js"></script>
   <script src="/js/curriculum-data.js"></script>
   <script src="/js/encyclopedic-systems.js"></script>
   <script src="/js/anatomical-registry.js"></script>

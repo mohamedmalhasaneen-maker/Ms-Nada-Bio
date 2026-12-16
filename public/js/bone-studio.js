@@ -790,20 +790,45 @@
     return group;
   }
 
+  function tStudio(key, vars, fallback) {
+    if (window.i18n && window.i18n.t) {
+      const val = window.i18n.t(key, vars);
+      if (val && val !== key) return val;
+    }
+    return fallback;
+  }
+
+  function formatStudioNum(n) {
+    if (window.i18n && window.i18n.formatNumber) return window.i18n.formatNumber(n);
+    return String(n);
+  }
+
+  function getLocalizedBone(rawBone) {
+    if (!rawBone) return rawBone;
+    if (window.i18n && window.i18n.getBoneEntry) {
+      return window.i18n.getBoneEntry(rawBone);
+    }
+    return rawBone;
+  }
+
+  let currentActiveLandmarkId = null;
+
   function populateBoneSelectorDropdown(catFilter) {
     const filter = catFilter || currentCategoryFilter || "all";
     const select = document.getElementById("studio-bone-select");
     if (!select) return;
+    const prevValue = select.value;
     select.innerHTML = "";
 
     const vertOptGroup = document.createElement("optgroup");
-    vertOptGroup.label = "── فقرات العمود الفقري (33 فقرة) ──";
+    vertOptGroup.label = tStudio("boneStudio.optgroupVertebrae", null, "── فقرات العمود الفقري (33 فقرة) ──");
 
     const boneOptGroup = document.createElement("optgroup");
-    boneOptGroup.label = "── عظام الهيكل المحوري والطرفي ──";
+    boneOptGroup.label = tStudio("boneStudio.optgroupBones", null, "── عظام الهيكل المحوري والطرفي ──");
 
-    BONE_REGISTRY.forEach((b) => {
-      if (filter !== "all" && b.category !== filter) return;
+    BONE_REGISTRY.forEach((rawB) => {
+      if (filter !== "all" && rawB.category !== filter) return;
+      const b = getLocalizedBone(rawB);
       const opt = document.createElement("option");
       opt.value = b.id;
       opt.innerText = b.name;
@@ -813,6 +838,10 @@
 
     if (vertOptGroup.children.length > 0) select.appendChild(vertOptGroup);
     if (boneOptGroup.children.length > 0) select.appendChild(boneOptGroup);
+
+    if (prevValue && Array.from(select.options).some((o) => o.value === prevValue)) {
+      select.value = prevValue;
+    }
   }
 
   function filterExtractionCategory(cat) {
@@ -846,6 +875,7 @@
   }
 
   function highlightLandmarkInStudio(landmark, pinMesh, btnEl) {
+    if (landmark && landmark.id) currentActiveLandmarkId = landmark.id;
     const activeTitle = document.getElementById("landmark-detail-title");
     if (activeTitle) activeTitle.innerText = landmark.name;
     const activeDesc = document.getElementById("landmark-detail-desc");
@@ -884,12 +914,12 @@
     );
   }
 
-  function loadExtractedBoneById(boneId) {
+  function refreshStudioTextsOnly() {
     if (!BONE_REGISTRY || BONE_REGISTRY.length === 0) return;
-    let boneIndex = BONE_REGISTRY.findIndex((b) => b.id === boneId);
-    if (boneIndex === -1) boneIndex = 0;
-    currentExtractedBoneIndex = boneIndex;
-    const bone = BONE_REGISTRY[boneIndex];
+    const rawBone = BONE_REGISTRY[currentExtractedBoneIndex] || BONE_REGISTRY[0];
+    const bone = getLocalizedBone(rawBone);
+
+    populateBoneSelectorDropdown(currentCategoryFilter);
 
     const titleEl = document.getElementById("studio-bone-title");
     if (titleEl) titleEl.innerText = bone.name;
@@ -901,12 +931,70 @@
     if (categoryEl) {
       categoryEl.innerText =
         bone.category === "vertebra"
-          ? "العمود الفقري • دراسة تشريحية للفقرة المستخرجة"
-          : "الهيكل العظمي • دراسة تشريحية للعظمة المستخرجة";
+          ? tStudio("boneStudio.categoryVertebra", null, "العمود الفقري • دراسة تشريحية للفقرة المستخرجة")
+          : tStudio("boneStudio.categoryBone", null, "الهيكل العظمي • دراسة تشريحية للعظمة المستخرجة");
     }
 
     const counterEl = document.getElementById("studio-bone-counter");
-    if (counterEl) counterEl.innerText = `${boneIndex + 1} / ${BONE_REGISTRY.length}`;
+    if (counterEl) {
+      counterEl.innerText = `${formatStudioNum(currentExtractedBoneIndex + 1)} / ${formatStudioNum(BONE_REGISTRY.length)}`;
+    }
+
+    const articEl = document.getElementById("studio-articulation-desc");
+    if (articEl) articEl.innerText = bone.articulation;
+
+    const triviaEl = document.getElementById("studio-exam-trivia");
+    if (triviaEl) triviaEl.innerText = bone.examTrivia;
+
+    const landmarkList = document.getElementById("studio-landmarks-container");
+    if (landmarkList && bone.landmarks && bone.landmarks.length) {
+      const targetLm =
+        bone.landmarks.find((l) => l.id === currentActiveLandmarkId) || bone.landmarks[0];
+      const activeTitle = document.getElementById("landmark-detail-title");
+      if (activeTitle) activeTitle.innerText = targetLm.name;
+      const activeDesc = document.getElementById("landmark-detail-desc");
+      if (activeDesc) activeDesc.innerText = targetLm.desc;
+
+      Array.from(landmarkList.children).forEach((btn, idx) => {
+        const lm = bone.landmarks[idx];
+        if (!lm) return;
+        const labelSpan = btn.querySelector("span:last-child");
+        if (labelSpan) labelSpan.innerText = lm.name;
+        const pinMesh = studioPinMeshes[idx];
+        if (pinMesh && pinMesh.userData) {
+          pinMesh.userData.landmark = lm;
+        }
+        btn.onclick = () => highlightLandmarkInStudio(lm, pinMesh, btn);
+      });
+    }
+  }
+
+  function loadExtractedBoneById(boneId) {
+    if (!BONE_REGISTRY || BONE_REGISTRY.length === 0) return;
+    let boneIndex = BONE_REGISTRY.findIndex((b) => b.id === boneId);
+    if (boneIndex === -1) boneIndex = 0;
+    currentExtractedBoneIndex = boneIndex;
+    const bone = getLocalizedBone(BONE_REGISTRY[boneIndex]);
+    currentActiveLandmarkId = bone.landmarks && bone.landmarks[0] ? bone.landmarks[0].id : null;
+
+    const titleEl = document.getElementById("studio-bone-title");
+    if (titleEl) titleEl.innerText = bone.name;
+
+    const badgeEl = document.getElementById("studio-bone-badge");
+    if (badgeEl) badgeEl.innerText = bone.badge;
+
+    const categoryEl = document.getElementById("studio-bone-category");
+    if (categoryEl) {
+      categoryEl.innerText =
+        bone.category === "vertebra"
+          ? tStudio("boneStudio.categoryVertebra", null, "العمود الفقري • دراسة تشريحية للفقرة المستخرجة")
+          : tStudio("boneStudio.categoryBone", null, "الهيكل العظمي • دراسة تشريحية للعظمة المستخرجة");
+    }
+
+    const counterEl = document.getElementById("studio-bone-counter");
+    if (counterEl) {
+      counterEl.innerText = `${formatStudioNum(boneIndex + 1)} / ${formatStudioNum(BONE_REGISTRY.length)}`;
+    }
 
     const articEl = document.getElementById("studio-articulation-desc");
     if (articEl) articEl.innerText = bone.articulation;
@@ -974,7 +1062,7 @@
           const lmBtn = document.createElement("button");
           lmBtn.type = "button";
           lmBtn.className =
-            "p-2.5 rounded-xl bg-slate-900/80 border border-slate-800/90 hover:border-sky-400/60 text-right transition-all group flex items-center gap-2";
+            "p-2.5 rounded-xl bg-slate-900/80 border border-slate-800/90 hover:border-sky-400/60 text-start transition-all group flex items-center gap-2";
           lmBtn.innerHTML = `
             <span class="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm" style="background-color: #${(lm.color || 0x00f0ff).toString(16).padStart(6, "0")}"></span>
             <span class="font-semibold text-xs text-slate-200 group-hover:text-sky-200 truncate">${lm.name}</span>
@@ -1093,16 +1181,23 @@
       if (selectedItem.boneId) {
         targetId = selectedItem.boneId;
       } else {
-        const match = BONE_REGISTRY.find(
-          (b) =>
+        const match = BONE_REGISTRY.find((rawB) => {
+          const b = getLocalizedBone(rawB);
+          return (
             b.name.includes(selectedItem.name) ||
-            (selectedItem.keys && selectedItem.keys.some((k) => b.id.includes(k)))
-        );
+            rawB.name.includes(selectedItem.name) ||
+            (selectedItem.keys && selectedItem.keys.some((k) => rawB.id.includes(k)))
+          );
+        });
         if (match) targetId = match.id;
       }
     }
     openBoneExtractionStudio(targetId);
   }
+
+  window.addEventListener("languageChanged", () => {
+    refreshStudioTextsOnly();
+  });
 
   window.initBoneStudio = initBoneStudio;
   window.openBoneExtractionStudio = openBoneExtractionStudio;

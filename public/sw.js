@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bio-atlas-offline-v5';
+const CACHE_NAME = 'bio-atlas-offline-v6';
 
 const SAME_ORIGIN_ASSETS = [
   '/',
@@ -13,11 +13,15 @@ const SAME_ORIGIN_ASSETS = [
   '/pwa-512x512.png?v=2',
   '/pwa-maskable-512x512.png?v=2',
   '/logo-atlas.png?v=2',
+  '/locales/ar.json',
+  '/locales/en.json',
+  '/js/i18n.js',
   '/js/curriculum-data.js',
   '/js/encyclopedic-systems.js',
   '/js/anatomical-registry.js',
   '/js/bone-studio.js',
   '/js/atlas-engine.js',
+  '/js/pwa-manager.js',
   '/models/skeleton.glb',
   '/models/skeletal_system.glb',
   '/models/muscles.glb',
