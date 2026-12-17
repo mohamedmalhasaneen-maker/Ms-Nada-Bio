@@ -2,7 +2,7 @@
 // نظام إدارة التطبيق التقدمي PWA والعمل دون إنترنت (Offline-First Manager)
 // =========================================================================
 (function () {
-  const OFFLINE_CACHE_NAME = 'bio-atlas-offline-v6';
+  const OFFLINE_CACHE_NAME = 'bio-atlas-offline-v10';
   const CRITICAL_OFFLINE_ASSETS = [
     '/',
     '/index.html',
@@ -25,6 +25,13 @@
     '/js/bone-studio.js',
     '/js/atlas-engine.js',
     '/js/pwa-manager.js',
+    '/data/human-anatomy-db.json',
+    '/data/model-audit-report.json',
+    '/js/human-anatomy-db.js',
+    '/js/human-anatomy-atlas.js',
+    '/libs/draco/gltf/draco_decoder.js',
+    '/libs/draco/gltf/draco_decoder.wasm',
+    '/libs/draco/gltf/draco_wasm_wrapper.js',
     '/models/skeleton.glb',
     '/models/skeletal_system.glb',
     '/models/muscles.glb',
@@ -33,7 +40,15 @@
     '/models/nervous_system.glb',
     '/models/brain.glb',
     '/models/brain_standalone.glb',
-    '/models/organs.glb'
+    '/models/organs.glb',
+    '/models/cardiovascular.glb',
+    '/models/lymphatic.glb',
+    '/models/male_skin.glb',
+    '/models/male_hypodermis.glb',
+    '/models/female_skin.glb',
+    '/models/female_pelvis.glb',
+    '/models/female_reproductive.glb',
+    '/models/female_hypodermis.glb'
   ];
 
   function tPwa(key, vars, fallback) {

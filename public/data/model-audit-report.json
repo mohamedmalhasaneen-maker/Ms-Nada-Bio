@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-12-17T10:42:50.788Z",
+  "schema_version": "3.0.0",
+  "summary": {
+    "total_systems": 11,
+    "total_structures": 173,
+    "before_3d_mapped_structures": 122,
+    "after_3d_mapped_structures": 143,
+    "macroscopic_3d_coverage_pct": 82.7,
+    "glb_files_count": 12,
+    "draco_compressed_models": [
+      "nervous_system.glb",
+      "cardiovascular.glb",
+      "lymphatic.glb",
+      "male_skin.glb",
+      "male_hypodermis.glb",
+      "female_skin.glb",
+      "female_pelvis.glb",
+      "female_reproductive.glb",
+      "female_hypodermis.glb"
+    ]
+  },
+  "resolved_gaps": [
+    {
+      "id": "GAP-SKIN",
+      "title_ar": "الجلد الخارجي والطبقات (ذكر وأنثى) + النسيج تحت الجلد",
+      "title_en": "Full-Body Skin (Male & Female) + Subcutaneous Hypodermis",
+      "status": "resolved_macroscopic",
+      "files": [
+        "/models/male_skin.glb",
+        "/models/female_skin.glb",
+        "/models/male_hypodermis.glb",
+        "/models/female_hypodermis.glb"
+      ],
+      "detail_ar": "تمت إضافة غلاف جلدي كامل للجسم للرجل والمرأة مع أداة استكشاف الطبقات (البشرة / الأدمة / تحت الجلد) وشريط شفافية فوري.",
+      "detail_en": "Added full-body Male & Female skin envelopes plus authentic NIH abdominal Hypodermis meshes and interactive Skin Layer & Opacity Explorer."
+    },
+    {
+      "id": "GAP-CARDIOVASCULAR",
+      "title_ar": "القلب بغرفه وصماماته والشريان الأورطي والأجوف والجذع الرئوي و676 وعاءً دموياً",
+      "title_en": "Heart Chambers, Valves, Aorta, Vena Cava, Pulmonary Trunk & 676 Vessels",
+      "status": "resolved_full",
+      "files": [
+        "/models/cardiovascular.glb"
+      ],
+      "detail_ar": "تم دمج مجسم الجهاز الدوري الكامل من Z-Anatomy مع تلوين شرياني/وريدي/عضلي قلبي وربط الجذع الرئوي مباشرة بالبطين الأيمن والرئتين.",
+      "detail_en": "Integrated full 676-node Z-Anatomy cardiovascular system with oxygenated/deoxygenated coloring and direct Pulmonary Trunk attachment."
+    },
+    {
+      "id": "GAP-LYMPHATIC",
+      "title_ar": "الجهاز الليمفاوي: الطحال والغدة الزعترية واللوزتان وأكثر من 155 عقدة ليمفاوية",
+      "title_en": "Lymphatic System: Spleen, Bilateral Thymus, Palatine Tonsils & 155+ Lymph Nodes",
+      "status": "resolved_macroscopic",
+      "files": [
+        "/models/lymphatic.glb"
+      ],
+      "detail_ar": "تمت إضافة الطحال وفصي الزعترية واللوزتين وسلاسل العقد الليمفاوية في الرأس والعنق والإبطين والصدر والبطن والحوض والأربية.",
+      "detail_en": "Added Spleen, bilateral Thymus lobes, Palatine Tonsils, and 155+ regional lymph node groups across the entire body."
+    },
+    {
+      "id": "GAP-FEMALE-ANATOMY",
+      "title_ar": "نموذج جسم المرأة المستقل (الحوض الأنثوي، الرحم، المبايض، قناتا فالوب، الغدد الثديية، الجلد)",
+      "title_en": "Full Female Body Switch (Female Pelvis, Uterus, Ovaries, Fallopian Tubes, Mammary Glands, Skin)",
+      "status": "resolved_full",
+      "files": [
+        "/models/female_skin.glb",
+        "/models/female_pelvis.glb",
+        "/models/female_reproductive.glb",
+        "/models/female_hypodermis.glb"
+      ],
+      "detail_ar": "تمت مواءمة مجسمات NIH HuBMAP VH_F التشريحية بدقة ميليمترية مع الإطار المرجعي للجسم للتبديل الفوري بين الرجل والمرأة.",
+      "detail_en": "Aligned NIH HuBMAP Visible Human Female meshes to the shared reference space for instant Male/Female body switching."
+    }
+  ],
+  "transparent_unavailable_microscopic": [
+    {
+      "id": "cardiovascular_010",
+      "name_ar": "الشعيرات الدموية المجهرية وكريات الدم",
+      "name_en": "Microscopic Capillaries & Blood Cells (RBC/WBC/Platelets)",
+      "reason_ar": "تراكيب خلوية ومجهرية لا يمكن فصلها كمجسم عياني على مقياس الجسم الكامل؛ موثقة بالبيانات العلمية الكاملة.",
+      "reason_en": "Microscopic cellular and capillary networks below whole-body macroscopic GLB scale; fully documented in reference cards."
+    },
+    {
+      "id": "lymphatic_immune_001",
+      "name_ar": "القناة الصدرية والشعيرات الليمفاوية الدقيقة",
+      "name_en": "Thoracic Duct & Microscopic Lymphatic Vessels",
+      "reason_ar": "مجموعة Z-Anatomy/BodyParts3D تشمل العقد الليمفاوية والطحال والزعترية واللوزتين ولا تتضمن قنوات ليمفاوية مجهرية مستقلة.",
+      "reason_en": "Open-license Z-Anatomy/BodyParts3D datasets include lymph node chains, spleen, thymus, and tonsils without standalone thoracic duct capillary meshes."
+    },
+    {
+      "id": "reproductive_female_lower",
+      "name_ar": "المهبل وبطانة الرحم المجهرية",
+      "name_en": "Vagina & Microscopic Endometrium/Myometrium Strata",
+      "reason_ar": "مجسمات NIH VH_F تغطي الرحم وعنق الرحم وقناتي فالوب والمبايض والثديين والحوض والجلد؛ الطبقات النسيجية المجهرية موثقة علمياً.",
+      "reason_en": "NIH VH_F dataset covers Uterus, Cervix, Fallopian tubes, Ovaries, Mammary glands, Pelvis, and Skin; histological strata are documented scientifically."
+    }
+  ]
+}

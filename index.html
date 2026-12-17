@@ -37,6 +37,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
   <!-- الخطوط العربية والرقمية الاحترافية -->
@@ -316,6 +317,121 @@
 
     .safe-top { padding-top: env(safe-area-inset-top, 0px); }
     .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px)); }
+
+    /* ===================================================================== */
+    /* Independent 3D Human Anatomy Atlas Section (Scoped Dark/Light Modes)  */
+    /* ===================================================================== */
+    #human-anatomy-atlas-section {
+      --ha-bg: radial-gradient(circle at 50% 42%, rgba(14, 165, 233, 0.14) 0%, rgba(6, 182, 212, 0.05) 36%, rgba(4, 9, 20, 0.99) 78%), linear-gradient(180deg, #061020 0%, #030711 100%);
+      --ha-surface: rgba(7, 15, 29, 0.88);
+      --ha-card: rgba(15, 23, 42, 0.78);
+      --ha-border: rgba(56, 189, 248, 0.2);
+      --ha-text: #f8fafc;
+      --ha-muted: #94a3b8;
+      --ha-accent: #38bdf8;
+      --ha-badge-bg: rgba(30, 41, 59, 0.85);
+      background: var(--ha-bg);
+      color: var(--ha-text);
+    }
+    #human-anatomy-atlas-section[data-atlas-theme="light"] {
+      --ha-bg: radial-gradient(circle at 50% 42%, rgba(14, 165, 233, 0.12) 0%, rgba(224, 242, 254, 0.45) 40%, #f1f5f9 85%), linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      --ha-surface: rgba(255, 255, 255, 0.92);
+      --ha-card: rgba(248, 250, 252, 0.96);
+      --ha-border: rgba(14, 165, 233, 0.22);
+      --ha-text: #0f172a;
+      --ha-muted: #475569;
+      --ha-accent: #0284c7;
+      --ha-badge-bg: rgba(226, 232, 240, 0.85);
+    }
+    #human-anatomy-atlas-section .ha-surface {
+      background: var(--ha-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--ha-border);
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.35);
+    }
+    #human-anatomy-atlas-section .ha-organ-card {
+      background: var(--ha-card);
+      border: 1px solid var(--ha-border);
+    }
+    #human-anatomy-atlas-section .ha-text-muted { color: var(--ha-muted); }
+    #human-anatomy-atlas-section .ha-accent-text { color: var(--ha-accent); }
+    #human-anatomy-atlas-section .ha-border-b { border-color: var(--ha-border); }
+    #human-anatomy-atlas-section .ha-badge-muted {
+      background: var(--ha-badge-bg);
+      color: var(--ha-muted);
+    }
+    #human-anatomy-atlas-section .ha-icon-btn {
+      background: var(--ha-card);
+      border: 1px solid var(--ha-border);
+      color: var(--ha-text);
+      transition: all 0.18s ease;
+    }
+    #human-anatomy-atlas-section .ha-icon-btn:hover {
+      border-color: var(--ha-accent);
+    }
+    #human-anatomy-atlas-section .ha-icon-btn.is-active,
+    #human-anatomy-atlas-section .ha-pill-btn.is-active {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: var(--ha-accent);
+      color: var(--ha-accent);
+    }
+    #human-anatomy-atlas-section .ha-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--ha-card);
+      border: 1px solid var(--ha-border);
+      color: var(--ha-text);
+      transition: all 0.18s ease;
+    }
+    #human-anatomy-atlas-section .ha-layer-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.75rem;
+      background: var(--ha-card);
+      border: 1px solid var(--ha-border);
+      color: var(--ha-text);
+      transition: all 0.18s ease;
+    }
+    #human-anatomy-atlas-section .ha-layer-btn.is-active {
+      border-color: var(--ha-accent);
+      background: rgba(14, 165, 233, 0.16);
+    }
+    #human-anatomy-atlas-section .ha-search-item {
+      border-color: var(--ha-border);
+      color: var(--ha-text);
+    }
+    #human-anatomy-atlas-section .ha-search-item:hover {
+      background: rgba(14, 165, 233, 0.14);
+    }
+    #human-anatomy-atlas-section .ha-input {
+      background: var(--ha-card);
+      border: 1px solid var(--ha-border);
+      color: var(--ha-text);
+    }
+    #human-anatomy-atlas-section .ha-input::placeholder { color: var(--ha-muted); }
+    #ha-canvas-container { touch-action: none !important; }
+    @media (max-width: 767px) {
+      #ha-side-panel { display: none; }
+      #ha-side-panel.is-mobile-open {
+        display: flex;
+        position: fixed;
+        inset-inline: 0.75rem;
+        top: 7.25rem;
+        max-height: 55dvh;
+        z-index: 30;
+      }
+    }
   </style>
 </head>
 <body class="medical-stage-bg select-none flex flex-col antialiased safe-top">
@@ -362,6 +478,13 @@
         </svg>
         <span data-i18n="layers.nervous">الجهاز العصبي</span>
         <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900/90 text-amber-200" data-i18n="header.nervousCountBadge">43 زوج</span>
+      </button>
+      <button type="button" onclick="openHumanAnatomyAtlas()" data-sys-btn="human-atlas" class="sys-tab-btn px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 border border-cyan-400/30 bg-cyan-500/10 text-cyan-200">
+        <svg class="w-4 h-4 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <span data-i18n="header.humanAtlasNav">التشريح البشري 3D</span>
+        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900/90 text-cyan-300" data-i18n="header.humanAtlasCountBadge">11 جهاز</span>
       </button>
     </nav>
 
@@ -592,6 +715,34 @@
               <span class="text-emerald-300 font-medium" data-i18n="hero.encyclopediaBadge">موسوعة علمية مدققة وشرح تفصيلي</span>
             </div>
             <span class="text-emerald-300 font-semibold" data-i18n="hero.openEncyclopedia">فتح الموسوعة ←</span>
+          </div>
+        </button>
+
+        <!-- بطاقة أطلس التشريح البشري 3D المتكامل (11 جهازاً) -->
+        <button type="button" onclick="openHumanAnatomyAtlas()" class="w-full p-3 rounded-xl bg-slate-900/80 hover:bg-cyan-950/40 border border-cyan-500/35 hover:border-cyan-400/60 text-start transition-all group">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-lg bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-300 shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-200 group-hover:text-cyan-200" data-i18n="hero.humanAtlasTitle">أطلس التشريح البشري ثلاثي الأبعاد</div>
+                <div class="text-[11px] text-slate-400" data-i18n="hero.humanAtlasMeta">جسم بشري كامل 3D • 11 جهازاً حيوياً • 8 طبقات • بحث تفاعلي</div>
+              </div>
+            </div>
+            <div class="text-end shrink-0">
+              <div class="font-mono text-base font-extrabold text-cyan-300 tabular-nums">11</div>
+              <div class="text-[10px] text-slate-400" data-i18n="hero.humanAtlasCountUnit">جهازاً حيوياً</div>
+            </div>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between text-[10px] text-slate-400">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <span class="text-cyan-300 font-medium" data-i18n="hero.humanAtlasBadge">نهاري/ليلي • عربي/إنجليزي • 163 تركيباً</span>
+            </div>
+            <span class="text-cyan-300 font-semibold" data-i18n="hero.openHumanAtlas">دخول الأطلس الكامل ←</span>
           </div>
         </button>
       </div>
@@ -964,18 +1115,22 @@
   </main>
 
   <!-- شريط تبديل الأجهزة المخصص للموبايل في أسفل الصفحة -->
-  <div class="md:hidden bg-slate-950/90 border-t border-slate-800/80 px-2 pt-1.5 safe-bottom grid grid-cols-3 gap-1 z-20 shrink-0">
-    <button type="button" onclick="switchSystem('skeletal')" data-sys-btn="skeletal" class="sys-tab-btn is-active py-1.5 px-1 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
+  <div class="md:hidden bg-slate-950/90 border-t border-slate-800/80 px-2 pt-1.5 safe-bottom grid grid-cols-4 gap-1 z-20 shrink-0">
+    <button type="button" onclick="switchSystem('skeletal')" data-sys-btn="skeletal" class="sys-tab-btn is-active py-1.5 px-1 rounded-lg text-[10.5px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
       <span data-i18n="header.skeletalShort">العظمي</span>
       <span class="font-mono text-[9px] text-sky-300">206</span>
     </button>
-    <button type="button" onclick="switchSystem('muscular')" data-sys-btn="muscular" class="sys-tab-btn py-1.5 px-1 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
+    <button type="button" onclick="switchSystem('muscular')" data-sys-btn="muscular" class="sys-tab-btn py-1.5 px-1 rounded-lg text-[10.5px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
       <span data-i18n="header.muscularShort">العضلي</span>
       <span class="font-mono text-[9px] text-rose-300">600+</span>
     </button>
-    <button type="button" onclick="switchSystem('nervous')" data-sys-btn="nervous" class="sys-tab-btn py-1.5 px-1 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
+    <button type="button" onclick="switchSystem('nervous')" data-sys-btn="nervous" class="sys-tab-btn py-1.5 px-1 rounded-lg text-[10.5px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
       <span data-i18n="header.nervousShort">العصبي</span>
       <span class="font-mono text-[9px] text-amber-200">43</span>
+    </button>
+    <button type="button" onclick="openHumanAnatomyAtlas()" data-sys-btn="human-atlas" class="sys-tab-btn py-1.5 px-1 rounded-lg text-[10.5px] font-bold flex items-center justify-center gap-1 min-h-[38px] border border-cyan-400/35 bg-cyan-500/10 text-cyan-200">
+      <span data-i18n="header.humanAtlasShort">التشريح</span>
+      <span class="font-mono text-[9px] text-cyan-300">11</span>
     </button>
   </div>
 
@@ -1262,7 +1417,195 @@
   <!-- تلميح عائم ذكي للعناصر والأزرار (Hover & Mobile Long-Press Tooltip) -->
   <div id="hover-tooltip" class="hidden fixed pointer-events-none z-50 px-3.5 py-1.5 rounded-lg med-glass-strong text-[11px] font-semibold text-sky-100 shadow-xl max-w-[240px]"></div>
 
-  <!-- ربط الوحدات البرمجية المنظمة (نظام الترجمة + البيانات العلمية + موسوعة الأجهزة + سجل التشريح الموحد + استوديو العظام + محرك الأطلس 3D + إدارة PWA) -->
+  <!-- ===================================================================== -->
+  <!-- 7. القسم المستقل: أطلس التشريح البشري ثلاثي الأبعاد (11 جهازاً)       -->
+  <!-- ===================================================================== -->
+  <section id="human-anatomy-atlas-section" data-atlas-theme="dark" aria-label="3D Human Anatomy Atlas" class="hidden fixed inset-0 z-40 flex flex-col overflow-hidden select-none">
+    <!-- Top Section Header -->
+    <div class="ha-surface border-t-0 border-x-0 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 z-20">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" id="ha-close-atlas" class="ha-pill-btn text-xs">
+          <span>←</span>
+          <span id="ha-back-label">الأطلس المنهجي</span>
+        </button>
+        <div class="min-w-0">
+          <h2 id="ha-brand-title" class="text-xs sm:text-base font-black truncate">أطلس التشريح البشري ثلاثي الأبعاد</h2>
+          <p id="ha-brand-subtitle" class="text-[10px] sm:text-xs ha-text-muted truncate">نظام تشريحي متكامل • 11 جهازاً حيوياً</p>
+        </div>
+      </div>
+
+      <!-- Sub-view Navigation + Body Sex Quick Switcher -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-ha-view-btn="explorer" class="ha-pill-btn is-active">
+          <span id="ha-nav-explorer-label">المستكشف 3D</span>
+        </button>
+        <button type="button" data-ha-view-btn="systems" class="ha-pill-btn">
+          <span id="ha-nav-systems-label">الأجهزة الـ 11</span>
+        </button>
+        <button type="button" data-ha-view-btn="reference" class="ha-pill-btn">
+          <span id="ha-nav-reference-label">المرجع التشريحي</span>
+        </button>
+        <span class="w-px h-5 bg-slate-600/40 mx-0.5 shrink-0 hidden sm:inline-block"></span>
+        <div class="ha-organ-card rounded-xl p-0.5 flex items-center gap-0.5 shrink-0" role="group" aria-label="Body Model">
+          <button type="button" data-ha-body-sex="male" class="ha-pill-btn !py-1 !px-2 !rounded-lg text-[11px] is-active">
+            <span id="ha-sex-male-hdr">رجل</span>
+          </button>
+          <button type="button" data-ha-body-sex="female" class="ha-pill-btn !py-1 !px-2 !rounded-lg text-[11px]">
+            <span id="ha-sex-female-hdr">امرأة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Controls: Search + Theme Toggle + Language -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="relative w-36 sm:w-60">
+          <input id="ha-search-input" type="search" placeholder="ابحث عن عضو، عظمة، عضلة..." class="ha-input w-full px-3 py-1.5 rounded-xl text-xs focus:outline-none focus:border-sky-400" />
+          <div id="ha-search-results" class="hidden absolute top-full mt-1.5 inset-x-0 ha-surface rounded-2xl max-h-72 overflow-y-auto z-50 shadow-2xl"></div>
+        </div>
+        <button type="button" id="ha-perf-toggle" class="ha-icon-btn px-2 h-9 rounded-xl font-mono text-[11px] font-bold flex items-center justify-center shrink-0" title="Developer Diagnostics HUD">⚡ FPS</button>
+        <button type="button" id="ha-theme-toggle" class="ha-icon-btn w-9 h-9 rounded-xl flex items-center justify-center shrink-0" aria-label="Toggle Light/Dark Theme"></button>
+        <button type="button" id="ha-lang-toggle" class="ha-icon-btn px-2.5 h-9 rounded-xl font-mono text-xs font-extrabold flex items-center justify-center shrink-0">
+          <span id="ha-lang-label">EN</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content Body -->
+    <div class="relative flex-1 overflow-hidden">
+
+      <!-- VIEW 1: 3D Explorer -->
+      <div id="ha-explorer-view" class="relative w-full h-full">
+        <div id="ha-canvas-container" dir="ltr" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+        <!-- Developer Diagnostics HUD -->
+        <div id="ha-perf-hud" class="hidden absolute top-14 end-3 z-30 ha-surface rounded-2xl p-3 font-mono text-[11px] space-y-1 shadow-2xl w-56 border border-sky-400/30">
+          <div class="flex items-center justify-between border-b ha-border-b pb-1 font-bold text-sky-400">
+            <span>3D Engine Diagnostics</span>
+            <button type="button" id="ha-perf-close" class="hover:text-white">✕</button>
+          </div>
+          <div class="flex justify-between"><span>FPS:</span><span id="hud-fps" class="font-bold text-emerald-400">60</span></div>
+          <div class="flex justify-between"><span>Frame Time:</span><span id="hud-frametime">1.2ms</span></div>
+          <div class="flex justify-between"><span>Draw Calls:</span><span id="hud-drawcalls">12</span></div>
+          <div class="flex justify-between"><span>Triangles:</span><span id="hud-tris">45,210</span></div>
+          <div class="flex justify-between"><span>Textures:</span><span id="hud-textures">0</span></div>
+          <div class="flex justify-between"><span>Geometries:</span><span id="hud-geoms">120</span></div>
+          <div class="flex justify-between"><span>Load Time:</span><span id="hud-loadtime">340ms</span></div>
+          <div class="flex justify-between"><span>Interaction:</span><span id="hud-latency">4ms</span></div>
+        </div>
+
+        <!-- Status Pill -->
+        <div class="absolute top-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none max-w-[92%] flex items-center gap-2">
+          <div class="ha-surface pointer-events-auto px-3.5 py-1.5 rounded-full flex items-center gap-2 text-[11px] sm:text-xs font-semibold">
+            <span id="ha-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span id="ha-status-text" class="truncate">المجسم التشريحي التفاعلي جاهز</span>
+            <button type="button" id="ha-status-retry" class="hidden px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-400 font-bold text-[10px]">
+              <span id="ha-status-retry-label">إعادة المحاولة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Layers Button -->
+        <button type="button" id="ha-mobile-layers-toggle" class="md:hidden absolute top-14 start-3 z-20 ha-pill-btn text-xs">
+          <span id="ha-mobile-layers-label">الطبقات (8)</span>
+        </button>
+
+        <!-- Side Layer Control Panel -->
+        <aside id="ha-side-panel" class="ha-surface md:flex flex-col gap-2.5 md:w-76 rounded-2xl p-3.5 md:absolute md:top-3 md:start-3 md:max-h-[calc(100%-5.5rem)] overflow-y-auto z-20">
+          <!-- Body Model Type Selector -->
+          <div class="ha-organ-card rounded-xl p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="ha-sex-title" class="text-[11px] font-extrabold ha-accent-text">نوع الجسم</span>
+              <span id="ha-sex-active-badge" class="text-[10px] font-mono ha-text-muted">Male (Z-Anatomy)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1">
+              <button type="button" data-ha-body-sex="male" class="ha-icon-btn py-1.5 px-2 rounded-lg text-[11px] font-extrabold is-active text-center">
+                <span id="ha-sex-male-btn">جسم رجل</span>
+              </button>
+              <button type="button" data-ha-body-sex="female" class="ha-icon-btn py-1.5 px-2 rounded-lg text-[11px] font-extrabold text-center">
+                <span id="ha-sex-female-btn">جسم امرأة</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pb-1.5 border-b ha-border-b">
+            <span id="ha-layers-title" class="text-xs font-extrabold ha-accent-text">طبقات الجسم التشريحية (8)</span>
+          </div>
+          <div id="ha-layers-list" class="space-y-1.5"></div>
+
+          <!-- Skin Layer & Opacity Explorer (visible when Skin layer is active) -->
+          <div id="ha-skin-panel" class="hidden ha-organ-card rounded-xl p-2.5 space-y-2 border border-amber-400/30">
+            <div class="flex items-center justify-between gap-2">
+              <span id="ha-skin-panel-title" class="text-[11px] font-extrabold text-amber-400">مستكشف طبقات الجلد</span>
+              <span id="ha-skin-opacity-val" class="text-[10px] font-mono ha-text-muted">62%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" data-ha-skin-layer="epidermis" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold is-active text-center">
+                <span id="ha-skin-epidermis-btn">البشرة</span>
+              </button>
+              <button type="button" data-ha-skin-layer="dermis" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center">
+                <span id="ha-skin-dermis-btn">الأدمة</span>
+              </button>
+              <button type="button" data-ha-skin-layer="hypodermis" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center">
+                <span id="ha-skin-hypodermis-btn">تحت الجلد</span>
+              </button>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[10px] ha-text-muted">
+                <span id="ha-skin-opacity-label">الشفافية</span>
+                <button type="button" id="ha-skin-solid-toggle" class="underline text-sky-400 font-bold">100%</button>
+              </div>
+              <input id="ha-skin-opacity-slider" type="range" min="15" max="100" step="1" value="62" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 pt-1 text-[11px] font-bold">
+            <button type="button" id="ha-btn-show-all" class="ha-icon-btn py-1.5 px-2 rounded-xl text-center">
+              <span id="ha-btn-show-all-label">إظهار الكل</span>
+            </button>
+            <button type="button" id="ha-btn-hide-all" class="ha-icon-btn py-1.5 px-2 rounded-xl text-center">
+              <span id="ha-btn-hide-all-label">إخفاء الكل</span>
+            </button>
+            <button type="button" id="ha-btn-xray" class="ha-icon-btn py-1.5 px-2 rounded-xl text-center">
+              <span id="ha-btn-xray-label">أشعة سينية</span>
+            </button>
+            <button type="button" id="ha-btn-reset" class="ha-icon-btn py-1.5 px-2 rounded-xl text-center">
+              <span id="ha-btn-reset-label">إعادة الضبط</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Floating Quick Info Card (End/Bottom) -->
+        <div id="ha-quick-card" class="hidden ha-surface rounded-2xl p-4 space-y-3 z-20 absolute bottom-16 md:bottom-4 inset-x-3 md:inset-x-auto md:end-4 md:w-80 max-h-[45dvh] overflow-y-auto shadow-2xl"></div>
+
+        <!-- Bottom Camera Toolbar -->
+        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 ha-surface px-2 py-1.5 rounded-2xl flex items-center gap-1 overflow-x-auto no-scrollbar max-w-[95%]">
+          <button type="button" data-ha-cam="front" class="ha-icon-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0"><span id="ha-cam-front-label">أمامي</span></button>
+          <button type="button" data-ha-cam="back" class="ha-icon-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0"><span id="ha-cam-back-label">خلفي</span></button>
+          <button type="button" data-ha-cam="right" class="ha-icon-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0"><span id="ha-cam-right-label">أيمن</span></button>
+          <button type="button" data-ha-cam="left" class="ha-icon-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0"><span id="ha-cam-left-label">أيسر</span></button>
+          <span class="w-px h-5 bg-slate-600/40 mx-0.5 shrink-0"></span>
+          <button type="button" id="ha-cam-zoom-in" class="ha-icon-btn w-8 h-8 rounded-xl text-xs font-black shrink-0" aria-label="Zoom In">+</button>
+          <button type="button" id="ha-cam-zoom-out" class="ha-icon-btn w-8 h-8 rounded-xl text-xs font-black shrink-0" aria-label="Zoom Out">−</button>
+          <button type="button" id="ha-cam-rotate" class="ha-icon-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0"><span id="ha-cam-rotate-label">دوران 360°</span></button>
+          <button type="button" id="ha-cam-reset" class="ha-icon-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0">↺</button>
+        </div>
+      </div>
+
+      <!-- VIEW 2: 11-System Atlas Browser -->
+      <div id="ha-systems-view" class="hidden w-full h-full overflow-y-auto select-text"></div>
+
+      <!-- VIEW 3: Anatomical Position, Planes, Levels & References -->
+      <div id="ha-reference-view" class="hidden w-full h-full overflow-y-auto select-text"></div>
+
+    </div>
+
+    <!-- Independent Structure Detail Page Modal -->
+    <div id="ha-detail-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-2.5 sm:p-5 select-text">
+      <div id="ha-detail-modal-body" class="ha-surface w-full max-w-4xl max-h-[92dvh] overflow-y-auto rounded-3xl p-5 sm:p-7 shadow-2xl"></div>
+    </div>
+  </section>
+
+  <!-- ربط الوحدات البرمجية المنظمة (نظام الترجمة + البيانات العلمية + موسوعة الأجهزة + سجل التشريح الموحد + استوديو العظام + محرك الأطلس 3D + إدارة PWA + أطلس التشريح البشري الكامل) -->
   <script src="/js/i18n.js"></script>
   <script src="/js/curriculum-data.js"></script>
   <script src="/js/encyclopedic-systems.js"></script>
@@ -1270,5 +1613,7 @@
   <script src="/js/bone-studio.js"></script>
   <script src="/js/atlas-engine.js"></script>
   <script src="/js/pwa-manager.js"></script>
+  <script src="/js/human-anatomy-db.js"></script>
+  <script src="/js/human-anatomy-atlas.js"></script>
 </body>
 </html>

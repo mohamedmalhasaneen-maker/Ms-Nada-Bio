@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bio-atlas-offline-v6';
+const CACHE_NAME = 'bio-atlas-offline-v10';
 
 const SAME_ORIGIN_ASSETS = [
   '/',
@@ -22,6 +22,13 @@ const SAME_ORIGIN_ASSETS = [
   '/js/bone-studio.js',
   '/js/atlas-engine.js',
   '/js/pwa-manager.js',
+  '/data/human-anatomy-db.json',
+  '/data/model-audit-report.json',
+  '/js/human-anatomy-db.js',
+  '/js/human-anatomy-atlas.js',
+  '/libs/draco/gltf/draco_decoder.js',
+  '/libs/draco/gltf/draco_decoder.wasm',
+  '/libs/draco/gltf/draco_wasm_wrapper.js',
   '/models/skeleton.glb',
   '/models/skeletal_system.glb',
   '/models/muscles.glb',
@@ -30,7 +37,15 @@ const SAME_ORIGIN_ASSETS = [
   '/models/nervous_system.glb',
   '/models/brain.glb',
   '/models/brain_standalone.glb',
-  '/models/organs.glb'
+  '/models/organs.glb',
+  '/models/cardiovascular.glb',
+  '/models/lymphatic.glb',
+  '/models/male_skin.glb',
+  '/models/male_hypodermis.glb',
+  '/models/female_skin.glb',
+  '/models/female_pelvis.glb',
+  '/models/female_reproductive.glb',
+  '/models/female_hypodermis.glb'
 ];
 
 const EXTERNAL_CDN_ASSETS = [
@@ -38,6 +53,7 @@ const EXTERNAL_CDN_ASSETS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js',
   'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js',
+  'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js',
   'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js',
   'https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Readex+Pro:wght@400;500;600;700&display=swap'
 ];

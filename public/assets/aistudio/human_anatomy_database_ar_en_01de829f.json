@@ -1,0 +1,2955 @@
+{
+  "dataset_id": "human_anatomy_school_ar_en_v1",
+  "title_ar": "قاعدة بيانات التشريح البشري",
+  "title_en": "Human Anatomy Database",
+  "language": [
+    "ar",
+    "en"
+  ],
+  "target_level": "الثانوية العامة والبكالوريا",
+  "detail_level": "تفصيلي تعليمي",
+  "schema_version": "1.0.0",
+  "notes": [
+    "قاعدة تعليمية وليست مرجعًا للتشخيص أو العلاج.",
+    "الأعداد والتقسيمات الشائعة تخص الإنسان البالغ وقد توجد اختلافات طبيعية.",
+    "تم فصل الجهاز الليمفاوي/المناعي لتسهيل الدراسة، وقد تختلف طريقة تصنيف أجهزة الجسم بين المراجع.",
+    "لا تتضمن القاعدة روابط صور أو نماذج ثلاثية الأبعاد تخمينية؛ تضاف فقط بعد التحقق من المصدر والترخيص."
+  ],
+  "anatomical_position": {
+    "name_ar": "الوضع التشريحي القياسي",
+    "name_en": "Standard anatomical position",
+    "description_ar": "الجسم منتصب، الوجه والعينان للأمام، الذراعان بجانب الجسم، راحتا اليدين للأمام، والقدمان متجهتان للأمام.",
+    "planes": [
+      {
+        "ar": "السهمي",
+        "en": "Sagittal",
+        "meaning": "يقسم الجسم إلى يمين ويسار."
+      },
+      {
+        "ar": "الإكليلي/الجبهي",
+        "en": "Coronal/Frontal",
+        "meaning": "يقسم الجسم إلى أمام وخلف."
+      },
+      {
+        "ar": "المستعرض",
+        "en": "Transverse",
+        "meaning": "يقسم الجسم إلى علوي وسفلي."
+      }
+    ],
+    "directional_terms": [
+      [
+        "علوي",
+        "Superior",
+        "أقرب إلى الرأس."
+      ],
+      [
+        "سفلي",
+        "Inferior",
+        "أقرب إلى القدمين."
+      ],
+      [
+        "أمامي",
+        "Anterior",
+        "باتجاه مقدمة الجسم."
+      ],
+      [
+        "خلفي",
+        "Posterior",
+        "باتجاه مؤخرة الجسم."
+      ],
+      [
+        "إنسي",
+        "Medial",
+        "أقرب إلى الخط الناصف."
+      ],
+      [
+        "وحشي",
+        "Lateral",
+        "أبعد عن الخط الناصف."
+      ],
+      [
+        "قريب",
+        "Proximal",
+        "أقرب إلى منشأ الطرف."
+      ],
+      [
+        "بعيد",
+        "Distal",
+        "أبعد عن منشأ الطرف."
+      ],
+      [
+        "سطحي",
+        "Superficial",
+        "أقرب إلى سطح الجسم."
+      ],
+      [
+        "عميق",
+        "Deep",
+        "أبعد عن سطح الجسم."
+      ]
+    ]
+  },
+  "organization_levels": [
+    [
+      "المستوى الكيميائي",
+      "Chemical level",
+      "ذرات وجزيئات."
+    ],
+    [
+      "المستوى الخلوي",
+      "Cellular level",
+      "الخلايا هي الوحدات الأساسية الحية."
+    ],
+    [
+      "مستوى الأنسجة",
+      "Tissue level",
+      "مجموعات خلايا متشابهة تؤدي وظيفة."
+    ],
+    [
+      "مستوى العضو",
+      "Organ level",
+      "تركيب يتكون من نوعين أو أكثر من الأنسجة."
+    ],
+    [
+      "مستوى الجهاز",
+      "Organ-system level",
+      "أعضاء تعمل معًا لأداء وظائف كبرى."
+    ],
+    [
+      "مستوى الكائن الحي",
+      "Organism level",
+      "الجسم كاملًا."
+    ]
+  ],
+  "systems": [
+    {
+      "id": "integumentary",
+      "name_ar": "الجهاز اللحافي (الجلدي)",
+      "name_en": "Integumentary System",
+      "overview_ar": "يغطي الجسم ويحميه، وينظم الحرارة والإحساس ويقلل فقد الماء.",
+      "organs": [
+        {
+          "id": "integumentary_001",
+          "name_ar": "الجلد",
+          "name_en": "Skin",
+          "location_ar": "يغطي سطح الجسم؛ يتكون من البشرة والأدمة وتحت الجلد.",
+          "function_ar": "الحماية والإحساس وتنظيم الحرارة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "integumentary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "integumentary_002",
+          "name_ar": "البشرة",
+          "name_en": "Epidermis",
+          "location_ar": "الطبقة الخارجية من الجلد.",
+          "function_ar": "حاجز واقٍ وتتجدد خلاياها باستمرار.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "integumentary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "integumentary_003",
+          "name_ar": "الأدمة",
+          "name_en": "Dermis",
+          "location_ar": "تقع أسفل البشرة وتحتوي أوعية وأعصابًا وغددًا وبصيلات شعر.",
+          "function_ar": "تغذية البشرة وتوفير الإحساس والمرونة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "integumentary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "integumentary_004",
+          "name_ar": "الغدد العرقية",
+          "name_en": "Sweat glands",
+          "location_ar": "داخل الأدمة وتفتح قنواتها على سطح الجلد.",
+          "function_ar": "إفراز العرق والمساعدة في تبريد الجسم.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "integumentary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "integumentary_005",
+          "name_ar": "الغدد الدهنية",
+          "name_en": "Sebaceous glands",
+          "location_ar": "ترتبط غالبًا ببصيلات الشعر.",
+          "function_ar": "إفراز الزهم لترطيب الجلد والشعر.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "integumentary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "integumentary_006",
+          "name_ar": "الشعر وبصيلاته",
+          "name_en": "Hair and hair follicles",
+          "location_ar": "ينشأ الشعر من بصيلات داخل الجلد.",
+          "function_ar": "الحماية والإحساس والمساهمة في حفظ الحرارة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "integumentary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "integumentary_007",
+          "name_ar": "الأظافر",
+          "name_en": "Nails",
+          "location_ar": "صفائح كيراتينية تغطي نهايات الأصابع.",
+          "function_ar": "حماية أطراف الأصابع والمساعدة في التقاط الأشياء الدقيقة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "integumentary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        }
+      ]
+    },
+    {
+      "id": "skeletal",
+      "name_ar": "الجهاز الهيكلي",
+      "name_en": "Skeletal System",
+      "overview_ar": "يدعم الجسم ويحمي الأعضاء ويساعد على الحركة ويخزن المعادن ويحتوي نخاع العظم.",
+      "organs": [
+        {
+          "id": "skeletal_001",
+          "name_ar": "الجمجمة",
+          "name_en": "Skull",
+          "location_ar": "عظام الرأس؛ تشمل القحف وعظام الوجه.",
+          "function_ar": "تحمي الدماغ وتدعم تراكيب الوجه.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_002",
+          "name_ar": "العظم الجبهي",
+          "name_en": "Frontal bone",
+          "location_ar": "يشكل الجبهة وسقف محجري العين وجزءًا من قاعدة الجمجمة.",
+          "function_ar": "يحمي الجزء الأمامي من الدماغ.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_003",
+          "name_ar": "العظمان الجداريان",
+          "name_en": "Parietal bones",
+          "location_ar": "يشكلان معظم سقف وجانبي القحف.",
+          "function_ar": "حماية الدماغ.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_004",
+          "name_ar": "العظم الصدغي",
+          "name_en": "Temporal bone",
+          "location_ar": "على جانبي الجمجمة قرب الأذنين.",
+          "function_ar": "يحتوي تراكيب الأذن ويساهم في قاعدة القحف.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_005",
+          "name_ar": "العظم القذالي",
+          "name_en": "Occipital bone",
+          "location_ar": "خلف وأسفل الجمجمة.",
+          "function_ar": "يحوي الثقبة العظمى لمرور اتصال الدماغ بالحبل الشوكي.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_006",
+          "name_ar": "الفك السفلي",
+          "name_en": "Mandible",
+          "location_ar": "عظم الفك المتحرك.",
+          "function_ar": "يحمل الأسنان السفلية ويساعد في المضغ والكلام.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_007",
+          "name_ar": "العمود الفقري",
+          "name_en": "Vertebral column",
+          "location_ar": "يمتد من قاعدة الجمجمة إلى الحوض؛ نحو 33 فقرة أولية.",
+          "function_ar": "يدعم الجذع ويحمي الحبل الشوكي ويسمح بالحركة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_008",
+          "name_ar": "الفقرات العنقية",
+          "name_en": "Cervical vertebrae",
+          "location_ar": "سبع فقرات في الرقبة C1–C7.",
+          "function_ar": "دعم الرأس والسماح بحركته.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_009",
+          "name_ar": "الأطلس والمحور",
+          "name_en": "Atlas and Axis",
+          "location_ar": "أول فقرتين عنقيتين؛ C1 وC2.",
+          "function_ar": "إيماء الرأس ودورانه.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_010",
+          "name_ar": "الفقرات الصدرية",
+          "name_en": "Thoracic vertebrae",
+          "location_ar": "اثنتا عشرة فقرة تتصل بها الأضلاع.",
+          "function_ar": "دعم القفص الصدري.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_011",
+          "name_ar": "الفقرات القطنية",
+          "name_en": "Lumbar vertebrae",
+          "location_ar": "خمس فقرات كبيرة أسفل الظهر.",
+          "function_ar": "تحمل قدرًا كبيرًا من وزن الجسم.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_012",
+          "name_ar": "العجز والعصعص",
+          "name_en": "Sacrum and Coccyx",
+          "location_ar": "فقرات ملتحمة غالبًا في نهاية العمود الفقري.",
+          "function_ar": "ربط العمود الفقري بالحوض وارتكاز بعض العضلات.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_013",
+          "name_ar": "القفص الصدري",
+          "name_en": "Thoracic cage",
+          "location_ar": "القص والأضلاع وغضاريفها والفقرات الصدرية.",
+          "function_ar": "يحمي القلب والرئتين ويساعد في التنفس.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_014",
+          "name_ar": "عظم القص",
+          "name_en": "Sternum",
+          "location_ar": "عظم مسطح بمنتصف مقدمة الصدر.",
+          "function_ar": "يرتبط بمعظم الأضلاع ويحمي محتويات الصدر.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_015",
+          "name_ar": "الأضلاع",
+          "name_en": "Ribs",
+          "location_ar": "12 زوجًا: 7 حقيقية و3 كاذبة و2 عائمة.",
+          "function_ar": "حماية الصدر والمساعدة في التنفس.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_016",
+          "name_ar": "الترقوة ولوح الكتف",
+          "name_en": "Clavicle and Scapula",
+          "location_ar": "يشكلان حزام الكتف.",
+          "function_ar": "ربط الطرف العلوي بالهيكل المحوري.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_017",
+          "name_ar": "عظم العضد",
+          "name_en": "Humerus",
+          "location_ar": "عظم الذراع بين الكتف والمرفق.",
+          "function_ar": "يساهم في مفصلي الكتف والمرفق.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_018",
+          "name_ar": "الكعبرة والزند",
+          "name_en": "Radius and Ulna",
+          "location_ar": "عظما الساعد؛ الكعبرة جهة الإبهام والزند جهة الخنصر.",
+          "function_ar": "حركة الساعد والمرفق والرسغ.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_019",
+          "name_ar": "عظام الرسغ والمشط والسلاميات",
+          "name_en": "Carpals, Metacarpals and Phalanges",
+          "location_ar": "عظام الرسغ وراحة اليد والأصابع.",
+          "function_ar": "دعم اليد والحركات الدقيقة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_020",
+          "name_ar": "الحوض العظمي",
+          "name_en": "Bony pelvis",
+          "location_ar": "عظما الورك مع العجز والعصعص.",
+          "function_ar": "يحمل وزن الجذع ويحمي أعضاء الحوض.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_021",
+          "name_ar": "عظم الفخذ",
+          "name_en": "Femur",
+          "location_ar": "عظم طويل في الفخذ.",
+          "function_ar": "يحمل وزن الجسم ويشارك في مفصلي الورك والركبة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_022",
+          "name_ar": "الرضفة",
+          "name_en": "Patella",
+          "location_ar": "عظم سمسمي أمام الركبة.",
+          "function_ar": "يحمي الركبة ويحسن كفاءة العضلة رباعية الرؤوس.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_023",
+          "name_ar": "الظنبوب والشظية",
+          "name_en": "Tibia and Fibula",
+          "location_ar": "عظما الساق؛ الظنبوب إنسي أكبر والشظية وحشية أرفع.",
+          "function_ar": "حمل الوزن وتثبيت الكاحل.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_024",
+          "name_ar": "عظام الرصغ والمشط والسلاميات",
+          "name_en": "Tarsals, Metatarsals and Phalanges",
+          "location_ar": "عظام الكاحل والقدم والأصابع.",
+          "function_ar": "دعم القدم وتوزيع الوزن والمشي.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "skeletal_025",
+          "name_ar": "المفاصل والغضاريف والأربطة",
+          "name_en": "Joints, Cartilage and Ligaments",
+          "location_ar": "مواضع اتصال العظام وأنسجة تغطي النهايات أو تربط العظام.",
+          "function_ar": "الحركة وتقليل الاحتكاك وتثبيت المفاصل.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "skeletal"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        }
+      ]
+    },
+    {
+      "id": "muscular",
+      "name_ar": "الجهاز العضلي",
+      "name_en": "Muscular System",
+      "overview_ar": "يحدث الحركة ويثبت الوضعية ويحرك المواد داخل الأعضاء وينتج الحرارة.",
+      "organs": [
+        {
+          "id": "muscular_001",
+          "name_ar": "العضلة الهيكلية",
+          "name_en": "Skeletal muscle",
+          "location_ar": "عضلات مخططة ترتبط غالبًا بالعظام بواسطة الأوتار.",
+          "function_ar": "الحركة الإرادية والمحافظة على الوضعية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_002",
+          "name_ar": "العضلة الملساء",
+          "name_en": "Smooth muscle",
+          "location_ar": "في جدران الأعضاء المجوفة والأوعية.",
+          "function_ar": "تحريك المحتويات وتنظيم قطر الأوعية والممرات.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_003",
+          "name_ar": "العضلة القلبية",
+          "name_en": "Cardiac muscle",
+          "location_ar": "تكوّن معظم جدار القلب.",
+          "function_ar": "ضخ الدم.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_004",
+          "name_ar": "العضلة الدالية",
+          "name_en": "Deltoid",
+          "location_ar": "تغطي مفصل الكتف.",
+          "function_ar": "رفع الذراع والمساهمة في حركاته.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_005",
+          "name_ar": "ذات الرأسين العضدية",
+          "name_en": "Biceps brachii",
+          "location_ar": "مقدمة العضد.",
+          "function_ar": "ثني المرفق والمساعدة في استلقاء الساعد.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_006",
+          "name_ar": "ثلاثية الرؤوس العضدية",
+          "name_en": "Triceps brachii",
+          "location_ar": "خلف العضد.",
+          "function_ar": "بسط المرفق.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_007",
+          "name_ar": "الصدرية الكبرى",
+          "name_en": "Pectoralis major",
+          "location_ar": "مقدمة الصدر.",
+          "function_ar": "تقريب الذراع وثنيها وتدويرها للداخل.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_008",
+          "name_ar": "شبه المنحرفة",
+          "name_en": "Trapezius",
+          "location_ar": "مؤخرة الرقبة وأعلى الظهر.",
+          "function_ar": "تحريك لوح الكتف ودعم الرقبة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_009",
+          "name_ar": "الظهرية العريضة",
+          "name_en": "Latissimus dorsi",
+          "location_ar": "أسفل وجانبا الظهر.",
+          "function_ar": "بسط الذراع وتقريبه وتدويره للداخل.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_010",
+          "name_ar": "المستقيمة البطنية",
+          "name_en": "Rectus abdominis",
+          "location_ar": "جدار البطن الأمامي.",
+          "function_ar": "ثني الجذع والمساعدة في ضغط البطن.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_011",
+          "name_ar": "الحجاب الحاجز",
+          "name_en": "Diaphragm",
+          "location_ar": "عضلة قُبّبية تفصل الصدر عن البطن.",
+          "function_ar": "العضلة الرئيسية للشهيق.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_012",
+          "name_ar": "الألوية الكبرى",
+          "name_en": "Gluteus maximus",
+          "location_ar": "منطقة الإلية.",
+          "function_ar": "بسط مفصل الورك.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_013",
+          "name_ar": "رباعية الرؤوس الفخذية",
+          "name_en": "Quadriceps femoris",
+          "location_ar": "مقدمة الفخذ؛ أربع عضلات.",
+          "function_ar": "بسط الركبة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_014",
+          "name_ar": "أوتار المأبض",
+          "name_en": "Hamstrings",
+          "location_ar": "خلف الفخذ.",
+          "function_ar": "ثني الركبة وبسط الورك.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "muscular_015",
+          "name_ar": "التوأمية والنعليّة",
+          "name_en": "Gastrocnemius and Soleus",
+          "location_ar": "خلف الساق.",
+          "function_ar": "بسط القدم إلى أسفل ورفع الكعب.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "muscular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        }
+      ]
+    },
+    {
+      "id": "nervous",
+      "name_ar": "الجهاز العصبي",
+      "name_en": "Nervous System",
+      "overview_ar": "يستقبل المعلومات الحسية ويعالجها وينسق الاستجابات والحركة والوظائف الداخلية.",
+      "organs": [
+        {
+          "id": "nervous_001",
+          "name_ar": "الدماغ",
+          "name_en": "Brain",
+          "location_ar": "داخل التجويف القحفي؛ المخ والمخيخ وجذع الدماغ.",
+          "function_ar": "معالجة المعلومات والتحكم والتنسيق.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_002",
+          "name_ar": "المخ",
+          "name_en": "Cerebrum",
+          "location_ar": "أكبر أجزاء الدماغ وله نصفا كرة.",
+          "function_ar": "الإدراك والذاكرة والتفكير والحركة والإحساس.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_003",
+          "name_ar": "الفص الجبهي",
+          "name_en": "Frontal lobe",
+          "location_ar": "الجزء الأمامي من المخ.",
+          "function_ar": "التخطيط واتخاذ القرار والحركة الإرادية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_004",
+          "name_ar": "الفص الجداري",
+          "name_en": "Parietal lobe",
+          "location_ar": "خلف الفص الجبهي.",
+          "function_ar": "معالجة الإحساس الجسدي والمعلومات المكانية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_005",
+          "name_ar": "الفص الصدغي",
+          "name_en": "Temporal lobe",
+          "location_ar": "جانبا المخ.",
+          "function_ar": "السمع والذاكرة وفهم اللغة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_006",
+          "name_ar": "الفص القذالي",
+          "name_en": "Occipital lobe",
+          "location_ar": "مؤخرة المخ.",
+          "function_ar": "معالجة المعلومات البصرية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_007",
+          "name_ar": "المخيخ",
+          "name_en": "Cerebellum",
+          "location_ar": "خلف وأسفل المخ.",
+          "function_ar": "تنسيق الحركة والتوازن ودقة الأداء.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_008",
+          "name_ar": "جذع الدماغ",
+          "name_en": "Brainstem",
+          "location_ar": "الدماغ الأوسط والجسر والنخاع المستطيل.",
+          "function_ar": "يربط الدماغ بالحبل الشوكي ويسهم في تنظيم الوظائف الحيوية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_009",
+          "name_ar": "النخاع المستطيل",
+          "name_en": "Medulla oblongata",
+          "location_ar": "الجزء السفلي من جذع الدماغ.",
+          "function_ar": "يسهم في تنظيم التنفس ومعدل القلب والبلع.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_010",
+          "name_ar": "الحبل الشوكي",
+          "name_en": "Spinal cord",
+          "location_ar": "داخل القناة الفقرية.",
+          "function_ar": "نقل الإشارات العصبية وتنفيذ المنعكسات.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_011",
+          "name_ar": "السحايا",
+          "name_en": "Meninges",
+          "location_ar": "الأم الجافية والعنكبوتية والأم الحنون.",
+          "function_ar": "حماية الدماغ والحبل الشوكي.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_012",
+          "name_ar": "السائل الدماغي الشوكي",
+          "name_en": "Cerebrospinal fluid",
+          "location_ar": "يدور في البطينات والحيز تحت العنكبوتية.",
+          "function_ar": "وسادة واقية ويساعد في ثبات البيئة الكيميائية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_013",
+          "name_ar": "الأعصاب القحفية والشوكية",
+          "name_en": "Cranial and Spinal nerves",
+          "location_ar": "12 زوجًا قحفيًا و31 زوجًا شوكيًا.",
+          "function_ar": "نقل المعلومات الحسية والحركية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_014",
+          "name_ar": "العصبون والخلايا الدبقية",
+          "name_en": "Neuron and Glial cells",
+          "location_ar": "الخلايا الأساسية والداعمة للنسيج العصبي.",
+          "function_ar": "نقل الإشارات العصبية ودعم العصبونات.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "nervous_015",
+          "name_ar": "الجهاز العصبي الذاتي",
+          "name_en": "Autonomic nervous system",
+          "location_ar": "الودي ونظير الودي ضمن الجهاز الطرفي.",
+          "function_ar": "تنظيم وظائف لا إرادية مثل القلب والهضم.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "nervous"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        }
+      ]
+    },
+    {
+      "id": "endocrine",
+      "name_ar": "جهاز الغدد الصماء",
+      "name_en": "Endocrine System",
+      "overview_ar": "ينظم الجسم بالهرمونات؛ مثل النمو والأيض والتكاثر وتوازن الماء والسكر.",
+      "organs": [
+        {
+          "id": "endocrine_001",
+          "name_ar": "تحت المهاد",
+          "name_en": "Hypothalamus",
+          "location_ar": "منطقة دماغية أسفل المهاد وتتصل بالنخامية.",
+          "function_ar": "يربط الجهاز العصبي بالغدد الصماء وينظم الاتزان الداخلي.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "endocrine"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "endocrine_002",
+          "name_ar": "الغدة النخامية",
+          "name_en": "Pituitary gland",
+          "location_ar": "قاعدة الدماغ داخل السرج التركي.",
+          "function_ar": "تنظم النمو ووظائف غدد أخرى.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "endocrine"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "endocrine_003",
+          "name_ar": "الفص الأمامي للنخامية",
+          "name_en": "Anterior pituitary",
+          "location_ar": "الجزء الغدي الأمامي.",
+          "function_ar": "يفرز GH وTSH وACTH وFSH وLH والبرولاكتين.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "endocrine"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "endocrine_004",
+          "name_ar": "الفص الخلفي للنخامية",
+          "name_en": "Posterior pituitary",
+          "location_ar": "الجزء العصبي الخلفي.",
+          "function_ar": "يخزن ويطلق ADH والأوكسيتوسين المصنوعين في تحت المهاد.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "endocrine"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "endocrine_005",
+          "name_ar": "الغدة الصنوبرية",
+          "name_en": "Pineal gland",
+          "location_ar": "في الدماغ قرب مركزه.",
+          "function_ar": "إفراز الميلاتونين وتنظيم الإيقاع اليومي.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "endocrine"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "endocrine_006",
+          "name_ar": "الغدة الدرقية",
+          "name_en": "Thyroid gland",
+          "location_ar": "أمام الرقبة أسفل الحنجرة.",
+          "function_ar": "إفراز T3 وT4 لتنظيم الأيض.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "endocrine"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "endocrine_007",
+          "name_ar": "جارات الدرقية",
+          "name_en": "Parathyroid glands",
+          "location_ar": "غالبًا أربع غدد خلف الدرقية.",
+          "function_ar": "إفراز PTH لتنظيم كالسيوم الدم.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "endocrine"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "endocrine_008",
+          "name_ar": "الغدتان الكظريتان",
+          "name_en": "Adrenal glands",
+          "location_ar": "فوق الكليتين؛ قشرة ونخاع.",
+          "function_ar": "هرمونات الاستجابة للضغط وتنظيم الأملاح والأيض.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "endocrine"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "endocrine_009",
+          "name_ar": "قشرة ونخاع الكظر",
+          "name_en": "Adrenal cortex and medulla",
+          "location_ar": "الطبقة الخارجية والجزء الداخلي للكظر.",
+          "function_ar": "القشرة تفرز الستيرويدات والنخاع الأدرينالين والنورأدرينالين.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "endocrine"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "endocrine_010",
+          "name_ar": "جزر البنكرياس",
+          "name_en": "Pancreatic islets",
+          "location_ar": "مجموعات خلايا صماء داخل البنكرياس.",
+          "function_ar": "إفراز الإنسولين والجلوكاجون.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "endocrine"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "endocrine_011",
+          "name_ar": "المبيضان والخصيتان",
+          "name_en": "Ovaries and Testes",
+          "location_ar": "الغدد التناسلية الأنثوية والذكرية.",
+          "function_ar": "إنتاج الأمشاج والهرمونات الجنسية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "endocrine"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        }
+      ]
+    },
+    {
+      "id": "cardiovascular",
+      "name_ar": "الجهاز الدوري",
+      "name_en": "Cardiovascular System",
+      "overview_ar": "ينقل الأكسجين والمغذيات والهرمونات ويساعد على إزالة الفضلات وتوزيع الحرارة.",
+      "organs": [
+        {
+          "id": "cardiovascular_001",
+          "name_ar": "القلب",
+          "name_en": "Heart",
+          "location_ar": "عضو عضلي أجوف في المنصف بين الرئتين.",
+          "function_ar": "ضخ الدم في الدورتين الرئوية والجهازية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_002",
+          "name_ar": "الأذين الأيمن",
+          "name_en": "Right atrium",
+          "location_ar": "الحجرة العلوية اليمنى.",
+          "function_ar": "استقبال الدم من الوريدين الأجوفين والجيب التاجي.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_003",
+          "name_ar": "البطين الأيمن",
+          "name_en": "Right ventricle",
+          "location_ar": "الحجرة السفلية اليمنى.",
+          "function_ar": "ضخ الدم إلى الرئتين.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_004",
+          "name_ar": "الأذين الأيسر",
+          "name_en": "Left atrium",
+          "location_ar": "الحجرة العلوية اليسرى.",
+          "function_ar": "استقبال الدم المؤكسج من الأوردة الرئوية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_005",
+          "name_ar": "البطين الأيسر",
+          "name_en": "Left ventricle",
+          "location_ar": "الحجرة السفلية اليسرى وجدارها أسمك.",
+          "function_ar": "ضخ الدم إلى الجسم عبر الأبهر.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_006",
+          "name_ar": "الصمامات القلبية",
+          "name_en": "Heart valves",
+          "location_ar": "ثلاثي الشرفات والرئوي والتاجي والأبهري.",
+          "function_ar": "ضمان مرور الدم في اتجاه واحد.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_007",
+          "name_ar": "الحاجز القلبي",
+          "name_en": "Cardiac septum",
+          "location_ar": "جدار يفصل الجانب الأيمن عن الأيسر.",
+          "function_ar": "منع اختلاط الدم بين جانبي القلب.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_008",
+          "name_ar": "الشريان الأبهر",
+          "name_en": "Aorta",
+          "location_ar": "أكبر شريان يخرج من البطين الأيسر.",
+          "function_ar": "توزيع الدم المؤكسج إلى الجسم.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_009",
+          "name_ar": "الشرايين والأوردة",
+          "name_en": "Arteries and Veins",
+          "location_ar": "أوعية تنقل الدم بعيدًا عن القلب أو تعيده إليه.",
+          "function_ar": "توزيع الدم وإرجاعه للقلب.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_010",
+          "name_ar": "الشعيرات الدموية",
+          "name_en": "Capillaries",
+          "location_ar": "أوعية دقيقة تصل بين الشُرينات والوُريدات.",
+          "function_ar": "تبادل الغازات والمواد مع الأنسجة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_011",
+          "name_ar": "الدم",
+          "name_en": "Blood",
+          "location_ar": "بلازما وخلايا دم وصفائح.",
+          "function_ar": "النقل والدفاع وتنظيم الحرارة والتجلط.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_012",
+          "name_ar": "كريات الدم الحمراء",
+          "name_en": "Red blood cells",
+          "location_ar": "خلايا تحتوي الهيموجلوبين.",
+          "function_ar": "نقل معظم الأكسجين.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_013",
+          "name_ar": "كريات الدم البيضاء",
+          "name_en": "White blood cells",
+          "location_ar": "خلايا مناعية متعددة الأنواع.",
+          "function_ar": "الدفاع عن الجسم.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "cardiovascular_014",
+          "name_ar": "الصفائح الدموية",
+          "name_en": "Platelets",
+          "location_ar": "شظايا خلوية صغيرة.",
+          "function_ar": "المساهمة في إيقاف النزيف.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "cardiovascular"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        }
+      ]
+    },
+    {
+      "id": "lymphatic_immune",
+      "name_ar": "الجهاز الليمفاوي والمناعي",
+      "name_en": "Lymphatic and Immune System",
+      "overview_ar": "يعيد السوائل الزائدة إلى الدم ويمتص بعض الدهون ويسهم في الدفاع المناعي.",
+      "organs": [
+        {
+          "id": "lymphatic_immune_001",
+          "name_ar": "الأوعية الليمفاوية",
+          "name_en": "Lymphatic vessels",
+          "location_ar": "شبكة أوعية تبدأ بشعيرات في الأنسجة.",
+          "function_ar": "جمع الليمف وإعادته للدورة الدموية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "lymphatic_immune"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "lymphatic_immune_002",
+          "name_ar": "العقد الليمفاوية",
+          "name_en": "Lymph nodes",
+          "location_ar": "تجمعات على مسار الأوعية؛ في الرقبة والإبط والأربية.",
+          "function_ar": "ترشيح الليمف وتنشيط الخلايا المناعية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "lymphatic_immune"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "lymphatic_immune_003",
+          "name_ar": "الطحال",
+          "name_en": "Spleen",
+          "location_ar": "أعلى يسار البطن أسفل الحجاب الحاجز.",
+          "function_ar": "ترشيح الدم والمساهمة في المناعة وإزالة خلايا الدم القديمة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "lymphatic_immune"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "lymphatic_immune_004",
+          "name_ar": "الغدة الزعترية",
+          "name_en": "Thymus",
+          "location_ar": "المنصف الأمامي خلف القص.",
+          "function_ar": "نضج الخلايا التائية، وتنشط أكثر في الطفولة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "lymphatic_immune"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "lymphatic_immune_005",
+          "name_ar": "اللوزتان",
+          "name_en": "Tonsils",
+          "location_ar": "أنسجة لمفاوية حول مدخل البلعوم.",
+          "function_ar": "رصد مسببات المرض الداخلة عبر الفم والأنف.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "lymphatic_immune"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "lymphatic_immune_006",
+          "name_ar": "نخاع العظم",
+          "name_en": "Bone marrow",
+          "location_ar": "داخل تجاويف بعض العظام.",
+          "function_ar": "تكوين خلايا الدم ونضج بعض الخلايا المناعية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "lymphatic_immune"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        }
+      ]
+    },
+    {
+      "id": "respiratory",
+      "name_ar": "الجهاز التنفسي",
+      "name_en": "Respiratory System",
+      "overview_ar": "يدخل الأكسجين إلى الجسم ويتخلص من ثاني أكسيد الكربون عبر تبادل الغازات.",
+      "organs": [
+        {
+          "id": "respiratory_001",
+          "name_ar": "الأنف والتجويف الأنفي",
+          "name_en": "Nose and Nasal cavity",
+          "location_ar": "مدخل الهواء في الوجه.",
+          "function_ar": "تنقية الهواء وترطيبه وتدفئته والشم.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "respiratory"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "respiratory_002",
+          "name_ar": "الجيوب حول الأنفية",
+          "name_en": "Paranasal sinuses",
+          "location_ar": "تجاويف هوائية في بعض عظام الجمجمة.",
+          "function_ar": "تخفيف وزن الجمجمة والمساهمة في رنين الصوت.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "respiratory"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "respiratory_003",
+          "name_ar": "البلعوم",
+          "name_en": "Pharynx",
+          "location_ar": "قناة خلف الأنف والفم والحنجرة.",
+          "function_ar": "ممر مشترك للهواء والطعام.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "respiratory"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "respiratory_004",
+          "name_ar": "الحنجرة",
+          "name_en": "Larynx",
+          "location_ar": "بين البلعوم والقصبة الهوائية.",
+          "function_ar": "مرور الهواء وإنتاج الصوت وحماية مجرى التنفس.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "respiratory"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "respiratory_005",
+          "name_ar": "لسان المزمار",
+          "name_en": "Epiglottis",
+          "location_ar": "غضروف عند مدخل الحنجرة.",
+          "function_ar": "يساعد في حماية مدخل الحنجرة أثناء البلع.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "respiratory"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "respiratory_006",
+          "name_ar": "القصبة الهوائية",
+          "name_en": "Trachea",
+          "location_ar": "أنبوب مدعم بحلقات غضروفية.",
+          "function_ar": "نقل الهواء إلى الشعبتين.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "respiratory"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "respiratory_007",
+          "name_ar": "الشعب والشعيبات الهوائية",
+          "name_en": "Bronchi and Bronchioles",
+          "location_ar": "تفرعات القصبة داخل الرئتين.",
+          "function_ar": "توزيع الهواء وتنظيم تدفقه.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "respiratory"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "respiratory_008",
+          "name_ar": "الحويصلات الهوائية",
+          "name_en": "Alveoli",
+          "location_ar": "أكياس مجهرية في نهايات الشعيبات التنفسية.",
+          "function_ar": "تبادل الأكسجين وثاني أكسيد الكربون.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "respiratory"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "respiratory_009",
+          "name_ar": "الرئة اليمنى",
+          "name_en": "Right lung",
+          "location_ar": "في يمين الصدر وتتكون عادة من ثلاثة فصوص.",
+          "function_ar": "تبادل الغازات.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "respiratory"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "respiratory_010",
+          "name_ar": "الرئة اليسرى",
+          "name_en": "Left lung",
+          "location_ar": "في يسار الصدر وتتكون عادة من فصين وبها ثلمة قلبية.",
+          "function_ar": "تبادل الغازات وإفساح مساحة للقلب.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "respiratory"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "respiratory_011",
+          "name_ar": "غشاء الجنب",
+          "name_en": "Pleura",
+          "location_ar": "غشاء حشوي وجداري وبينهما سائل رقيق.",
+          "function_ar": "تقليل الاحتكاك أثناء التنفس.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "respiratory"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        }
+      ]
+    },
+    {
+      "id": "digestive",
+      "name_ar": "الجهاز الهضمي",
+      "name_en": "Digestive System",
+      "overview_ar": "يتناول الطعام ويهضمه ويمتص المغذيات والماء ويتخلص من الفضلات.",
+      "organs": [
+        {
+          "id": "digestive_001",
+          "name_ar": "الفم",
+          "name_en": "Mouth / Oral cavity",
+          "location_ar": "بداية القناة الهضمية.",
+          "function_ar": "استقبال الطعام والمضغ وبدء هضم النشويات.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_002",
+          "name_ar": "الأسنان",
+          "name_en": "Teeth",
+          "location_ar": "مثبتة في عظام الفك.",
+          "function_ar": "تقطيع وطحن الطعام.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_003",
+          "name_ar": "اللسان",
+          "name_en": "Tongue",
+          "location_ar": "عضو عضلي في أرضية الفم.",
+          "function_ar": "تحريك الطعام والتذوق والبلع والكلام.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_004",
+          "name_ar": "الغدد اللعابية",
+          "name_en": "Salivary glands",
+          "location_ar": "النكفية وتحت الفك وتحت اللسان.",
+          "function_ar": "إفراز اللعاب وترطيب الطعام وبدء هضم النشا.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_005",
+          "name_ar": "البلعوم",
+          "name_en": "Pharynx",
+          "location_ar": "خلف الفم.",
+          "function_ar": "تمرير اللقمة أثناء البلع.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_006",
+          "name_ar": "المريء",
+          "name_en": "Esophagus",
+          "location_ar": "أنبوب عضلي يصل البلعوم بالمعدة.",
+          "function_ar": "نقل الطعام بالحركة الدودية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_007",
+          "name_ar": "المعدة",
+          "name_en": "Stomach",
+          "location_ar": "كيس عضلي أعلى البطن غالبًا يسارًا.",
+          "function_ar": "خلط الطعام وبدء هضم البروتين وتكوين الكيموس.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_008",
+          "name_ar": "الفؤاد وقاع وجسم المعدة والبواب",
+          "name_en": "Cardia, Fundus, Body and Pylorus",
+          "location_ar": "مناطق المعدة من مدخلها إلى مخرجها.",
+          "function_ar": "استقبال الطعام وتخزينه وخلطه وتنظيم انتقاله للاثني عشر.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_009",
+          "name_ar": "الأمعاء الدقيقة",
+          "name_en": "Small intestine",
+          "location_ar": "الاثنا عشر والصائم واللفائفي.",
+          "function_ar": "إتمام معظم الهضم وامتصاص معظم المغذيات.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_010",
+          "name_ar": "الزغابات المعوية",
+          "name_en": "Intestinal villi",
+          "location_ar": "نتوءات في بطانة الأمعاء الدقيقة.",
+          "function_ar": "زيادة مساحة سطح الامتصاص.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_011",
+          "name_ar": "الأمعاء الغليظة",
+          "name_en": "Large intestine",
+          "location_ar": "الأعور والقولون والمستقيم والقناة الشرجية.",
+          "function_ar": "امتصاص الماء والأملاح وتكوين البراز.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_012",
+          "name_ar": "الأعور والزائدة الدودية",
+          "name_en": "Cecum and Appendix",
+          "location_ar": "بداية الأمعاء الغليظة أسفل يمين البطن.",
+          "function_ar": "استقبال محتوى اللفائفي؛ للزائدة نسيج لمفاوي.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_013",
+          "name_ar": "القولون",
+          "name_en": "Colon",
+          "location_ar": "صاعد ومستعرض ونازل وسيني.",
+          "function_ar": "امتصاص الماء والأملاح ونقل البراز.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_014",
+          "name_ar": "المستقيم والقناة الشرجية",
+          "name_en": "Rectum and Anal canal",
+          "location_ar": "الجزء النهائي من الأمعاء الغليظة.",
+          "function_ar": "تخزين البراز والتحكم في إخراجه.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_015",
+          "name_ar": "الكبد",
+          "name_en": "Liver",
+          "location_ar": "أعلى يمين البطن تحت الحجاب الحاجز.",
+          "function_ar": "إنتاج الصفراء ومعالجة المغذيات وتخزين مواد.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_016",
+          "name_ar": "المرارة",
+          "name_en": "Gallbladder",
+          "location_ar": "كيس صغير أسفل الكبد.",
+          "function_ar": "تخزين وتركيز الصفراء.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_017",
+          "name_ar": "البنكرياس",
+          "name_en": "Pancreas",
+          "location_ar": "غدة خلف المعدة.",
+          "function_ar": "إنزيمات هضمية وبيكربونات وهرمونات.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "digestive_018",
+          "name_ar": "القنوات الصفراوية",
+          "name_en": "Bile ducts",
+          "location_ar": "قنوات بين الكبد والمرارة والاثني عشر.",
+          "function_ar": "نقل الصفراء إلى الأمعاء الدقيقة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "digestive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        }
+      ]
+    },
+    {
+      "id": "urinary",
+      "name_ar": "الجهاز البولي",
+      "name_en": "Urinary System",
+      "overview_ar": "يرشح الدم ويكوّن البول وينظم الماء والأملاح والحموضة ويسهم في ضبط ضغط الدم.",
+      "organs": [
+        {
+          "id": "urinary_001",
+          "name_ar": "الكليتان",
+          "name_en": "Kidneys",
+          "location_ar": "خلف الغشاء البريتوني على جانبي العمود الفقري؛ اليمنى أخفض غالبًا.",
+          "function_ar": "ترشيح الدم وتكوين البول وتنظيم السوائل والأملاح.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "urinary_002",
+          "name_ar": "القشرة الكلوية",
+          "name_en": "Renal cortex",
+          "location_ar": "الطبقة الخارجية للكلية.",
+          "function_ar": "تحتوي أجسامًا كلوية وأجزاء من الأنابيب.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "urinary_003",
+          "name_ar": "النخاع الكلوي",
+          "name_en": "Renal medulla",
+          "location_ar": "المنطقة الداخلية وتضم الأهرامات.",
+          "function_ar": "تركيز البول ونقله للكؤيسات.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "urinary_004",
+          "name_ar": "النيفرون",
+          "name_en": "Nephron",
+          "location_ar": "الوحدة الوظيفية المجهرية للكلية.",
+          "function_ar": "ترشيح الدم وإعادة الامتصاص والإفراز.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "urinary_005",
+          "name_ar": "الكبيبة ومحفظة بومان",
+          "name_en": "Glomerulus and Bowman's capsule",
+          "location_ar": "شبكة شعيرات داخل محفظة في بداية النيفرون.",
+          "function_ar": "ترشيح البلازما واستقبال الراشح.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "urinary_006",
+          "name_ar": "النبيب القريب",
+          "name_en": "Proximal tubule",
+          "location_ar": "بعد محفظة بومان.",
+          "function_ar": "إعادة امتصاص معظم الماء والأملاح والجلوكوز.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "urinary_007",
+          "name_ar": "عروة هنلي",
+          "name_en": "Loop of Henle",
+          "location_ar": "جزء على شكل U يمتد إلى النخاع.",
+          "function_ar": "إنشاء تدرج أسموزي يساعد على تركيز البول.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "urinary_008",
+          "name_ar": "النبيب البعيد والقنوات الجامعة",
+          "name_en": "Distal tubule and Collecting ducts",
+          "location_ar": "الأجزاء النهائية من مسار النيفرون.",
+          "function_ar": "ضبط الأملاح والحموضة وتركيز البول.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "urinary_009",
+          "name_ar": "حوض الكلية",
+          "name_en": "Renal pelvis",
+          "location_ar": "تجويف قمعي داخل الكلية.",
+          "function_ar": "جمع البول وتوجيهه للحالب.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "urinary_010",
+          "name_ar": "الحالبان",
+          "name_en": "Ureters",
+          "location_ar": "أنبوبان يصلان الكليتين بالمثانة.",
+          "function_ar": "نقل البول بالحركة الدودية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "urinary_011",
+          "name_ar": "المثانة البولية",
+          "name_en": "Urinary bladder",
+          "location_ar": "عضو عضلي أجوف في الحوض.",
+          "function_ar": "تخزين البول مؤقتًا.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "urinary_012",
+          "name_ar": "الإحليل",
+          "name_en": "Urethra",
+          "location_ar": "قناة من المثانة إلى خارج الجسم.",
+          "function_ar": "إخراج البول؛ ويمر عبره السائل المنوي لدى الذكر.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "urinary"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        }
+      ]
+    },
+    {
+      "id": "reproductive",
+      "name_ar": "الجهاز التناسلي",
+      "name_en": "Reproductive System",
+      "overview_ar": "ينتج الأمشاج والهرمونات الجنسية ويمكّن التكاثر؛ وتختلف أعضاؤه بين الذكر والأنثى.",
+      "organs": [
+        {
+          "id": "reproductive_001",
+          "name_ar": "الخصيتان",
+          "name_en": "Testes",
+          "location_ar": "غدتان داخل كيس الصفن.",
+          "function_ar": "إنتاج الحيوانات المنوية والتستوستيرون.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_002",
+          "name_ar": "الأنابيب المنوية",
+          "name_en": "Seminiferous tubules",
+          "location_ar": "أنابيب ملتفة داخل الخصية.",
+          "function_ar": "موقع تكوين الحيوانات المنوية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_003",
+          "name_ar": "البربخ",
+          "name_en": "Epididymis",
+          "location_ar": "أنبوب ملتف على السطح الخلفي للخصية.",
+          "function_ar": "نضج الحيوانات المنوية وتخزينها.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_004",
+          "name_ar": "الأسهر",
+          "name_en": "Vas deferens",
+          "location_ar": "قناة عضلية من البربخ.",
+          "function_ar": "نقل الحيوانات المنوية.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_005",
+          "name_ar": "الحويصلتان المنويتان",
+          "name_en": "Seminal vesicles",
+          "location_ar": "غدتان خلف المثانة.",
+          "function_ar": "إفراز سائل يشكل جزءًا من السائل المنوي.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_006",
+          "name_ar": "البروستاتا",
+          "name_en": "Prostate gland",
+          "location_ar": "أسفل المثانة وتحيط بجزء من الإحليل.",
+          "function_ar": "إضافة إفرازات إلى السائل المنوي.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_007",
+          "name_ar": "الغدتان البصليتان الإحليليتان",
+          "name_en": "Bulbourethral glands",
+          "location_ar": "غدتان صغيرتان أسفل البروستاتا.",
+          "function_ar": "إفراز مخاط يساعد على التزليق.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_008",
+          "name_ar": "القضيب وكيس الصفن",
+          "name_en": "Penis and Scrotum",
+          "location_ar": "الأعضاء التناسلية الخارجية للذكر.",
+          "function_ar": "نقل السائل المنوي وإخراج البول وتنظيم حرارة الخصيتين.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_009",
+          "name_ar": "المبيضان",
+          "name_en": "Ovaries",
+          "location_ar": "في الحوض على جانبي الرحم.",
+          "function_ar": "إنتاج البويضات والإستروجين والبروجستيرون.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_010",
+          "name_ar": "قناتا الرحم (فالوب)",
+          "name_en": "Uterine tubes",
+          "location_ar": "تمتدان من قرب المبيض إلى الرحم.",
+          "function_ar": "التقاط البويضة؛ ويحدث الإخصاب غالبًا في الأمبولة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_011",
+          "name_ar": "الرحم",
+          "name_en": "Uterus",
+          "location_ar": "عضو عضلي أجوف في الحوض.",
+          "function_ar": "انغراس الجنين ونموه خلال الحمل.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_012",
+          "name_ar": "بطانة وعضل الرحم",
+          "name_en": "Endometrium and Myometrium",
+          "location_ar": "الطبقة الداخلية والعضلية للرحم.",
+          "function_ar": "الانغراس والتغيرات الدورية والانقباض.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_013",
+          "name_ar": "عنق الرحم",
+          "name_en": "Cervix",
+          "location_ar": "الجزء السفلي الضيق من الرحم.",
+          "function_ar": "يربط الرحم بالمهبل ويتسع أثناء الولادة.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_014",
+          "name_ar": "المهبل",
+          "name_en": "Vagina",
+          "location_ar": "قناة عضلية مرنة تصل عنق الرحم بالخارج.",
+          "function_ar": "قناة الجماع والولادة وخروج دم الحيض.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        },
+        {
+          "id": "reproductive_015",
+          "name_ar": "الفرج",
+          "name_en": "Vulva",
+          "location_ar": "الأعضاء التناسلية الخارجية للأنثى.",
+          "function_ar": "حماية فتحات الجهاز التناسلي والبولي.",
+          "structure_ar": null,
+          "substructures": [],
+          "related_system_ids": [
+            "reproductive"
+          ],
+          "media": {
+            "image_url": null,
+            "model_3d_url": null,
+            "image_attribution": null
+          },
+          "education_level": "ثانوي"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_001",
+      "from": "respiratory_008",
+      "to": "cardiovascular_010",
+      "type": "gas_exchange",
+      "description_ar": "تبادل الغازات بين الحويصلات الهوائية والشعيرات الدموية الرئوية."
+    },
+    {
+      "id": "rel_002",
+      "from": "urinary_004",
+      "to": "urinary_001",
+      "type": "functional_unit",
+      "description_ar": "النيفرون هو الوحدة الوظيفية المجهرية للكلية."
+    },
+    {
+      "id": "rel_003",
+      "from": "muscular_010",
+      "to": "respiratory_001",
+      "type": "movement",
+      "description_ar": "انقباض الحجاب الحاجز يغير حجم التجويف الصدري ويساعد على الشهيق."
+    },
+    {
+      "id": "rel_004",
+      "from": "skeletal_007",
+      "to": "nervous_010",
+      "type": "protection",
+      "description_ar": "القناة الفقرية تحيط بالحبل الشوكي وتحميه."
+    },
+    {
+      "id": "rel_005",
+      "from": "digestive_016",
+      "to": "digestive_017",
+      "type": "bile_storage",
+      "description_ar": "الكبد ينتج الصفراء والمرارة تخزنها وتركزها."
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStax Anatomy and Physiology 2e",
+      "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+    },
+    {
+      "name": "NCBI Bookshelf – Medical Terminology, Chapter 2",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK607445/"
+    },
+    {
+      "name": "NCBI Bookshelf – Anatomy, Bones",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537199/"
+    },
+    {
+      "name": "NCBI Bookshelf – Anatomy, Central Nervous System",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK542179/"
+    },
+    {
+      "name": "MedlinePlus – Anatomy",
+      "url": "https://medlineplus.gov/anatomy.html"
+    }
+  ]
+}
