@@ -68,8 +68,8 @@
     :root {
       --bg-deep: #040914;
       --bg-stage: #071427;
-      --glass-surface: rgba(7, 15, 29, 0.84);
-      --glass-strong: rgba(5, 11, 22, 0.92);
+      --glass-surface: rgba(7, 15, 29, 0.93);
+      --glass-strong: rgba(5, 11, 22, 0.96);
       --border-subtle: rgba(56, 189, 248, 0.16);
       --border-glow: rgba(14, 165, 233, 0.48);
       --med-blue: #0ea5e9;
@@ -109,19 +109,15 @@
         linear-gradient(180deg, #061020 0%, #030711 100%);
     }
 
-    /* أسطح Glassmorphism متوازنة */
+    /* أسطح زجاجية خالية من blur لمنع تجميد WebGL على الأجهزة اللوحية */
     .med-glass {
       background: var(--glass-surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-subtle);
       box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.65);
     }
 
     .med-glass-strong {
       background: var(--glass-strong);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(56, 189, 248, 0.22);
       box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.8);
     }
@@ -323,30 +319,28 @@
     /* ===================================================================== */
     #human-anatomy-atlas-section {
       --ha-bg: radial-gradient(circle at 50% 42%, rgba(14, 165, 233, 0.14) 0%, rgba(6, 182, 212, 0.05) 36%, rgba(4, 9, 20, 0.99) 78%), linear-gradient(180deg, #061020 0%, #030711 100%);
-      --ha-surface: rgba(7, 15, 29, 0.88);
-      --ha-card: rgba(15, 23, 42, 0.78);
+      --ha-surface: rgba(7, 15, 29, 0.94);
+      --ha-card: rgba(15, 23, 42, 0.86);
       --ha-border: rgba(56, 189, 248, 0.2);
       --ha-text: #f8fafc;
       --ha-muted: #94a3b8;
       --ha-accent: #38bdf8;
-      --ha-badge-bg: rgba(30, 41, 59, 0.85);
+      --ha-badge-bg: rgba(30, 41, 59, 0.88);
       background: var(--ha-bg);
       color: var(--ha-text);
     }
     #human-anatomy-atlas-section[data-atlas-theme="light"] {
       --ha-bg: radial-gradient(circle at 50% 42%, rgba(14, 165, 233, 0.12) 0%, rgba(224, 242, 254, 0.45) 40%, #f1f5f9 85%), linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
-      --ha-surface: rgba(255, 255, 255, 0.92);
-      --ha-card: rgba(248, 250, 252, 0.96);
+      --ha-surface: rgba(255, 255, 255, 0.96);
+      --ha-card: rgba(248, 250, 252, 0.98);
       --ha-border: rgba(14, 165, 233, 0.22);
       --ha-text: #0f172a;
       --ha-muted: #475569;
       --ha-accent: #0284c7;
-      --ha-badge-bg: rgba(226, 232, 240, 0.85);
+      --ha-badge-bg: rgba(226, 232, 240, 0.88);
     }
     #human-anatomy-atlas-section .ha-surface {
       background: var(--ha-surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--ha-border);
       box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.35);
     }
@@ -496,7 +490,7 @@
         onclick="handlePWAInstallClick()"
         data-tip="تثبيت التطبيق والعمل دون إنترنت"
         data-i18n-tip="header.downloadAppTip"
-        class="w-9 h-9 rounded-xl bg-gradient-to-l from-sky-500/20 to-cyan-500/15 hover:from-sky-500/35 hover:to-cyan-500/25 border border-sky-400/45 text-sky-100 backdrop-blur-md flex items-center justify-center shadow-[0_0_16px_rgba(14,165,233,0.2)] transition-all shrink-0"
+        class="w-9 h-9 rounded-xl bg-gradient-to-l from-sky-500/20 to-cyan-500/15 hover:from-sky-500/35 hover:to-cyan-500/25 border border-sky-400/45 text-sky-100 flex items-center justify-center shadow-[0_0_16px_rgba(14,165,233,0.2)] transition-all shrink-0"
         aria-label="تنزيل التطبيق"
       >
         <svg class="w-4 h-4 text-cyan-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -541,6 +535,8 @@
         </svg>
       </button>
 
+      <button type="button" id="btn-main-perf" onclick="toggleMainPerfHud()" class="hidden sm:flex px-2 h-9 rounded-lg viewer-ctrl-btn font-mono text-[11px] font-bold items-center justify-center shrink-0" title="3D Engine Diagnostics">⚡ FPS</button>
+
       <button type="button" id="btn-fullscreen" onclick="toggleFullscreen()" data-tip="وضع ملء الشاشة" data-i18n-tip="header.fullscreenTip" class="w-9 h-9 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0" aria-label="ملء الشاشة" data-i18n-aria="header.fullscreen">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
@@ -572,6 +568,22 @@
         <span id="model-error-text" data-i18n="status.modelErrorFallback">تعذر تحميل أحد المجسمات.</span>
         <button type="button" onclick="retryFailedModels()" data-i18n="status.retry" class="px-2.5 py-1 rounded-lg bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 font-bold text-white shrink-0">إعادة المحاولة</button>
       </div>
+    </div>
+
+    <!-- Main Engine Developer Diagnostics HUD (Zero Backdrop-Filter) -->
+    <div id="main-perf-hud" dir="ltr" class="hidden absolute top-14 end-3 z-30 bg-slate-950/95 rounded-2xl p-3 font-mono text-[11px] text-slate-200 space-y-1 shadow-2xl w-64 border border-sky-400/35">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-1 font-bold text-sky-400">
+        <span>3D Engine Diagnostics</span>
+        <button type="button" onclick="toggleMainPerfHud(false)" class="hover:text-white px-1">✕</button>
+      </div>
+      <div class="flex justify-between"><span>System:</span><span id="main-hud-sys" class="font-bold text-cyan-300">SKELETAL</span></div>
+      <div class="flex justify-between"><span>FPS:</span><span id="main-hud-fps" class="font-bold text-emerald-400">60</span></div>
+      <div class="flex justify-between"><span>Frame Time:</span><span id="main-hud-frametime">1.2ms</span></div>
+      <div class="flex justify-between"><span>Draw Calls:</span><span id="main-hud-drawcalls">0</span></div>
+      <div class="flex justify-between"><span>Triangles:</span><span id="main-hud-tris">0</span></div>
+      <div class="flex justify-between"><span>Active Meshes:</span><span id="main-hud-meshes">0</span></div>
+      <div class="flex justify-between"><span>Interaction:</span><span id="main-hud-latency">0ms</span></div>
+      <div class="flex justify-between"><span>Quality / DPR:</span><span id="main-hud-quality" class="text-sky-400">BALANCED</span></div>
     </div>
 
     <!-- =================================================================== -->
@@ -1463,6 +1475,11 @@
           <div id="ha-search-results" class="hidden absolute top-full mt-1.5 inset-x-0 ha-surface rounded-2xl max-h-72 overflow-y-auto z-50 shadow-2xl"></div>
         </div>
         <button type="button" id="ha-perf-toggle" class="ha-icon-btn px-2 h-9 rounded-xl font-mono text-[11px] font-bold flex items-center justify-center shrink-0" title="Developer Diagnostics HUD">⚡ FPS</button>
+        <button type="button" id="ha-fullscreen-toggle" class="ha-icon-btn w-9 h-9 rounded-xl flex items-center justify-center shrink-0" title="ملء الشاشة" aria-label="ملء الشاشة">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+          </svg>
+        </button>
         <button type="button" id="ha-theme-toggle" class="ha-icon-btn w-9 h-9 rounded-xl flex items-center justify-center shrink-0" aria-label="Toggle Light/Dark Theme"></button>
         <button type="button" id="ha-lang-toggle" class="ha-icon-btn px-2.5 h-9 rounded-xl font-mono text-xs font-extrabold flex items-center justify-center shrink-0">
           <span id="ha-lang-label">EN</span>
@@ -1478,19 +1495,21 @@
         <div id="ha-canvas-container" dir="ltr" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
 
         <!-- Developer Diagnostics HUD -->
-        <div id="ha-perf-hud" class="hidden absolute top-14 end-3 z-30 ha-surface rounded-2xl p-3 font-mono text-[11px] space-y-1 shadow-2xl w-56 border border-sky-400/30">
+        <div id="ha-perf-hud" class="hidden absolute top-14 end-3 z-30 ha-surface rounded-2xl p-3 font-mono text-[11px] space-y-1 shadow-2xl w-60 border border-sky-400/30">
           <div class="flex items-center justify-between border-b ha-border-b pb-1 font-bold text-sky-400">
             <span>3D Engine Diagnostics</span>
             <button type="button" id="ha-perf-close" class="hover:text-white">✕</button>
           </div>
           <div class="flex justify-between"><span>FPS:</span><span id="hud-fps" class="font-bold text-emerald-400">60</span></div>
           <div class="flex justify-between"><span>Frame Time:</span><span id="hud-frametime">1.2ms</span></div>
-          <div class="flex justify-between"><span>Draw Calls:</span><span id="hud-drawcalls">12</span></div>
-          <div class="flex justify-between"><span>Triangles:</span><span id="hud-tris">45,210</span></div>
-          <div class="flex justify-between"><span>Textures:</span><span id="hud-textures">0</span></div>
-          <div class="flex justify-between"><span>Geometries:</span><span id="hud-geoms">120</span></div>
-          <div class="flex justify-between"><span>Load Time:</span><span id="hud-loadtime">340ms</span></div>
-          <div class="flex justify-between"><span>Interaction:</span><span id="hud-latency">4ms</span></div>
+          <div class="flex justify-between"><span>Draw Calls:</span><span id="hud-drawcalls">0</span></div>
+          <div class="flex justify-between"><span>Triangles:</span><span id="hud-tris">0</span></div>
+          <div class="flex justify-between"><span>Active Meshes:</span><span id="hud-meshes">0</span></div>
+          <div class="flex justify-between"><span>Textures / Geoms:</span><span><span id="hud-textures">0</span> / <span id="hud-geoms">0</span></span></div>
+          <div class="flex justify-between"><span>Load Time:</span><span id="hud-loadtime">0ms</span></div>
+          <div class="flex justify-between"><span>Interaction:</span><span id="hud-latency">0ms</span></div>
+          <div class="flex justify-between"><span>Quality / DPR:</span><span id="hud-quality" class="text-sky-400">BALANCED</span></div>
+          <div class="flex justify-between"><span>WebGL Context:</span><span id="hud-context" class="text-emerald-400">OK (0 lost)</span></div>
         </div>
 
         <!-- Status Pill -->
@@ -1506,7 +1525,7 @@
 
         <!-- Mobile Layers Button -->
         <button type="button" id="ha-mobile-layers-toggle" class="md:hidden absolute top-14 start-3 z-20 ha-pill-btn text-xs">
-          <span id="ha-mobile-layers-label">الطبقات (8)</span>
+          <span id="ha-mobile-layers-label">الطبقات (10)</span>
         </button>
 
         <!-- Side Layer Control Panel -->
@@ -1527,12 +1546,87 @@
             </div>
           </div>
 
+          <!-- Primary Anatomical Display Modes -->
+          <div id="ha-view-modes-card" class="ha-organ-card rounded-xl p-2 space-y-1.5 border border-sky-400/25">
+            <div class="flex items-center justify-between gap-2">
+              <span id="ha-view-modes-title" class="text-[11px] font-extrabold text-sky-300">أوضاع العرض التشريحي</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1">
+              <button type="button" data-ha-view-mode="skin-only" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center truncate">
+                <span id="ha-mode-skin-only">الجلد فقط</span>
+              </button>
+              <button type="button" data-ha-view-mode="full-anatomy" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center truncate">
+                <span id="ha-mode-full-anatomy">الجسم الكامل</span>
+              </button>
+              <button type="button" data-ha-view-mode="skeleton-only" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center truncate is-active">
+                <span id="ha-mode-skeleton-only">الهيكل العظمي</span>
+              </button>
+              <button type="button" data-ha-view-mode="muscles-only" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center truncate">
+                <span id="ha-mode-muscles-only">العضلات فقط</span>
+              </button>
+              <button type="button" data-ha-view-mode="internal-anatomy" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center truncate">
+                <span id="ha-mode-internal-anatomy">الأعضاء الداخلية</span>
+              </button>
+              <button type="button" data-ha-view-mode="cutaway" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center truncate">
+                <span id="ha-mode-cutaway">مقطع تشريحي</span>
+              </button>
+              <button type="button" data-ha-view-mode="skin-skeleton" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center truncate">
+                <span id="ha-mode-skin-skeleton">جلد + هيكل</span>
+              </button>
+              <button type="button" data-ha-view-mode="reproductive-only" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center truncate">
+                <span id="ha-mode-reproductive-only">الجهاز التناسلي</span>
+              </button>
+            </div>
+            <!-- Interactive 3D Anatomical Section Controls -->
+            <div id="ha-cutaway-controls" class="hidden pt-2 border-t border-sky-400/25 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[10px]">
+                <span id="ha-cutaway-label" class="font-extrabold text-sky-300">مستوى القطع التشريحي</span>
+                <span id="ha-cutaway-val" class="font-mono font-bold text-sky-300">52%</span>
+              </div>
+              <div id="ha-cutaway-landmark" class="text-[10px] ha-text-muted truncate font-medium">المقطع الإكليلي الأوسط (القلب والرئتان)</div>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" data-ha-cutaway-axis="coronal" class="ha-icon-btn py-1 px-1 rounded-lg text-[10px] font-bold is-active text-center truncate">
+                  <span id="ha-cut-coronal">إكليلي</span>
+                </button>
+                <button type="button" data-ha-cutaway-axis="sagittal" class="ha-icon-btn py-1 px-1 rounded-lg text-[10px] font-bold text-center truncate">
+                  <span id="ha-cut-sagittal">سهمي</span>
+                </button>
+                <button type="button" data-ha-cutaway-axis="transverse" class="ha-icon-btn py-1 px-1 rounded-lg text-[10px] font-bold text-center truncate">
+                  <span id="ha-cut-trans">مستعرض</span>
+                </button>
+              </div>
+              <input id="ha-cutaway-slider" type="range" min="0" max="100" step="1" value="52" aria-label="Cutaway depth" class="w-full accent-sky-400 cursor-pointer" />
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" id="ha-cutaway-flip" class="ha-icon-btn py-1 px-1 rounded-lg text-[9px] font-bold text-center truncate">
+                  <span id="ha-cutaway-flip-label">عكس الاتجاه</span>
+                </button>
+                <button type="button" id="ha-cutaway-guide" class="ha-icon-btn py-1 px-1 rounded-lg text-[9px] font-bold is-active text-center truncate">
+                  <span id="ha-cutaway-guide-label">إطار القطع</span>
+                </button>
+                <button type="button" id="ha-cutaway-reset" class="ha-icon-btn py-1 px-1 rounded-lg text-[9px] font-bold text-center truncate">
+                  <span id="ha-cutaway-reset-label">إعادة المقطع</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" data-ha-cutaway-scope="all" class="ha-icon-btn py-0.5 px-1 rounded text-[9px] font-bold is-active text-center truncate">
+                  <span id="ha-cut-scope-all">قطع شامل</span>
+                </button>
+                <button type="button" data-ha-cutaway-scope="keep-bones" class="ha-icon-btn py-0.5 px-1 rounded text-[9px] font-bold text-center truncate">
+                  <span id="ha-cut-scope-bones">حفظ العظام</span>
+                </button>
+                <button type="button" data-ha-cutaway-scope="skin-muscles" class="ha-icon-btn py-0.5 px-1 rounded text-[9px] font-bold text-center truncate">
+                  <span id="ha-cut-scope-wall">جلد وعضلات</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
           <div class="flex items-center justify-between gap-2 pb-1.5 border-b ha-border-b">
-            <span id="ha-layers-title" class="text-xs font-extrabold ha-accent-text">طبقات الجسم التشريحية (8)</span>
+            <span id="ha-layers-title" class="text-xs font-extrabold ha-accent-text">طبقات الجسم التشريحية (10)</span>
           </div>
           <div id="ha-layers-list" class="space-y-1.5"></div>
 
-          <!-- Skin Layer & Opacity Explorer (visible when Skin layer is active) -->
+          <!-- Skin Layer, Tone & Opacity Explorer (visible when Skin layer is active) -->
           <div id="ha-skin-panel" class="hidden ha-organ-card rounded-xl p-2.5 space-y-2 border border-amber-400/30">
             <div class="flex items-center justify-between gap-2">
               <span id="ha-skin-panel-title" class="text-[11px] font-extrabold text-amber-400">مستكشف طبقات الجلد</span>
@@ -1549,12 +1643,51 @@
                 <span id="ha-skin-hypodermis-btn">تحت الجلد</span>
               </button>
             </div>
+            <div class="grid grid-cols-2 gap-1">
+              <button type="button" data-ha-skin-preset="skin-only" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center">
+                <span id="ha-skin-only-btn">الجلد فقط</span>
+              </button>
+              <button type="button" data-ha-skin-preset="skin-muscles" class="ha-icon-btn py-1 px-1.5 rounded-lg text-[10px] font-bold text-center">
+                <span id="ha-skin-muscles-btn">جلد + عضلات</span>
+              </button>
+            </div>
+            <div class="space-y-1.5 pt-0.5">
+              <div class="flex items-center justify-between gap-2 text-[10px]">
+                <span id="ha-skin-tone-label" class="ha-text-muted">درجة البشرة</span>
+                <span id="ha-skin-tone-name" class="font-bold text-amber-300">بشرة قمحية</span>
+              </div>
+              <div class="flex items-center justify-between gap-1.5" role="group" aria-label="Skin Tone Palette">
+                <button type="button" data-ha-skin-tone="very_light" title="بشرة فاتحة جدًا / Very Light (#E8C2AD)" class="w-6 h-6 rounded-full border-2 border-slate-500/40 cursor-pointer transition-transform" style="background:#E8C2AD"></button>
+                <button type="button" data-ha-skin-tone="light" title="بشرة فاتحة / Light (#E6B99B)" class="w-6 h-6 rounded-full border-2 border-slate-500/40 cursor-pointer transition-transform" style="background:#E6B99B"></button>
+                <button type="button" data-ha-skin-tone="wheatish" title="بشرة قمحية / Wheatish (#C98F75)" class="w-6 h-6 rounded-full border-2 border-amber-400 scale-110 cursor-pointer transition-transform" style="background:#C98F75"></button>
+                <button type="button" data-ha-skin-tone="tan" title="بشرة سمراء / Tan (#A66C55)" class="w-6 h-6 rounded-full border-2 border-slate-500/40 cursor-pointer transition-transform" style="background:#A66C55"></button>
+                <button type="button" data-ha-skin-tone="dark" title="بشرة داكنة / Dark (#765044)" class="w-6 h-6 rounded-full border-2 border-slate-500/40 cursor-pointer transition-transform" style="background:#765044"></button>
+              </div>
+            </div>
             <div class="space-y-1">
               <div class="flex items-center justify-between text-[10px] ha-text-muted">
                 <span id="ha-skin-opacity-label">الشفافية</span>
                 <button type="button" id="ha-skin-solid-toggle" class="underline text-sky-400 font-bold">100%</button>
               </div>
               <input id="ha-skin-opacity-slider" type="range" min="15" max="100" step="1" value="62" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+            <div class="space-y-1.5 pt-0.5">
+              <div class="flex items-center justify-between gap-2 text-[10px]">
+                <span id="ha-skin-hair-color-label" class="ha-text-muted">لون الشعر</span>
+                <span id="ha-skin-hair-color-name" class="font-bold text-amber-300">بني داكن</span>
+              </div>
+              <div class="flex items-center justify-between gap-1.5" role="group" aria-label="Hair Color Palette">
+                <button type="button" data-ha-hair-color="black" title="أسود طبيعي / Natural Black (#1E1A18)" class="w-6 h-6 rounded-full border-2 border-slate-500/40 cursor-pointer transition-transform" style="background:#1E1A18"></button>
+                <button type="button" data-ha-hair-color="espresso" title="بني داكن / Espresso (#3B2820)" class="w-6 h-6 rounded-full border-2 border-amber-400 scale-110 cursor-pointer transition-transform" style="background:#3B2820"></button>
+                <button type="button" data-ha-hair-color="chestnut" title="كستنائي / Chestnut (#6B3F26)" class="w-6 h-6 rounded-full border-2 border-slate-500/40 cursor-pointer transition-transform" style="background:#6B3F26"></button>
+                <button type="button" data-ha-hair-color="dark_blonde" title="أشقر داكن / Dark Blonde (#9D7648)" class="w-6 h-6 rounded-full border-2 border-slate-500/40 cursor-pointer transition-transform" style="background:#9D7648"></button>
+                <button type="button" data-ha-hair-color="auburn" title="نحاسي داكن / Auburn (#7A3420)" class="w-6 h-6 rounded-full border-2 border-slate-500/40 cursor-pointer transition-transform" style="background:#7A3420"></button>
+              </div>
+            </div>
+            <div class="pt-0.5">
+              <button type="button" id="ha-skin-hair-toggle" class="ha-icon-btn is-active w-full py-1 px-2 rounded-lg text-[10px] font-bold text-center">
+                <span id="ha-skin-hair-label">إخفاء الشعر</span>
+              </button>
             </div>
           </div>
 
@@ -1574,8 +1707,10 @@
           </div>
         </aside>
 
+        <!-- Overlapping Structures Disambiguation Picker -->
+        <div id="ha-hit-picker" class="hidden ha-surface rounded-2xl p-2.5 space-y-1.5 z-30 absolute bottom-20 md:bottom-auto md:top-16 inset-x-3 md:inset-x-auto md:end-4 md:w-72 max-h-48 overflow-y-auto shadow-2xl border border-sky-400/35"></div>
         <!-- Floating Quick Info Card (End/Bottom) -->
-        <div id="ha-quick-card" class="hidden ha-surface rounded-2xl p-4 space-y-3 z-20 absolute bottom-16 md:bottom-4 inset-x-3 md:inset-x-auto md:end-4 md:w-80 max-h-[45dvh] overflow-y-auto shadow-2xl"></div>
+        <div id="ha-quick-card" class="hidden ha-surface rounded-2xl p-4 space-y-3 z-20 absolute bottom-16 md:bottom-4 inset-x-3 md:inset-x-auto md:end-4 md:w-80 lg:w-96 max-h-[52dvh] overflow-y-auto shadow-2xl"></div>
 
         <!-- Bottom Camera Toolbar -->
         <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 ha-surface px-2 py-1.5 rounded-2xl flex items-center gap-1 overflow-x-auto no-scrollbar max-w-[95%]">
@@ -1610,6 +1745,7 @@
   <script src="/js/curriculum-data.js"></script>
   <script src="/js/encyclopedic-systems.js"></script>
   <script src="/js/anatomical-registry.js"></script>
+  <script src="/js/anatomy-shared-core.js"></script>
   <script src="/js/bone-studio.js"></script>
   <script src="/js/atlas-engine.js"></script>
   <script src="/js/pwa-manager.js"></script>

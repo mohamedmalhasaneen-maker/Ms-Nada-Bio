@@ -283,16 +283,185 @@
   let isStudioWireframe = false;
   let currentCategoryFilter = "all";
 
+  let studioAnimFrameId = null;
+  let studioNeedsRender = false;
+  let studioLastFrameTime = 0;
+  let studioQualityTier = "BALANCED";
+  let studioDpr = 1.25;
+  let studioCameraTween = null;
+  let studioPulseAnim = null;
+  let studioHoverTime = 0;
+
+  let sharedStudioPinGeo = null;
+  let sharedStudioHaloGeo = null;
+  let sharedStudioHaloMat = null;
+  const localStudioMaterialPool = new Map();
+
   const studioRaycaster = new THREE.Raycaster();
   const studioMouse = new THREE.Vector2();
+  const _studioTmpVec = typeof THREE !== "undefined" ? new THREE.Vector3() : null;
+
+  function getPooledStudioMaterial(opts) {
+    if (window.AnatomySharedCore && window.AnatomySharedCore.getPooledMaterial) {
+      const m = window.AnatomySharedCore.getPooledMaterial(opts);
+      if (m) {
+        m.userData = m.userData || {};
+        m.userData.sharedPooled = true;
+      }
+      return m;
+    }
+    const o = opts || {};
+    const key = [
+      o.color ?? 0xfbf8ee,
+      o.emissive ?? 0,
+      Number(o.emissiveIntensity ?? 0).toFixed(2),
+      Number(o.roughness ?? 0.4).toFixed(2),
+      Number(o.metalness ?? 0.05).toFixed(2),
+      o.transparent ? 1 : 0,
+      Number(o.opacity ?? 1).toFixed(2),
+      o.wireframe ? 1 : 0
+    ].join("_");
+    if (localStudioMaterialPool.has(key)) return localStudioMaterialPool.get(key);
+    const mat = new THREE.MeshStandardMaterial({
+      color: o.color ?? 0xfbf8ee,
+      emissive: o.emissive ?? 0x000000,
+      emissiveIntensity: o.emissiveIntensity ?? 0,
+      roughness: o.roughness ?? 0.4,
+      metalness: o.metalness ?? 0.05,
+      transparent: Boolean(o.transparent),
+      opacity: o.opacity ?? 1.0,
+      depthWrite: o.depthWrite !== undefined ? Boolean(o.depthWrite) : !o.transparent,
+      wireframe: Boolean(o.wireframe)
+    });
+    mat.userData = { sharedPooled: true };
+    localStudioMaterialPool.set(key, mat);
+    return mat;
+  }
+
+  function requestStudioRender() {
+    studioNeedsRender = true;
+    if (isStudioOpen && !document.hidden && !studioAnimFrameId) {
+      studioLastFrameTime = performance.now();
+      studioAnimFrameId = window.requestAnimationFrame(studioRenderTick);
+    }
+  }
+
+  function studioRenderTick(now) {
+    studioAnimFrameId = null;
+    if (!isStudioOpen || document.hidden || !boneStudioRenderer || !boneStudioScene || !boneStudioCamera) return;
+
+    const dt = Math.min(0.05, Math.max(0.001, (now - (studioLastFrameTime || now)) / 1000));
+    studioLastFrameTime = now;
+    let keepGoing = false;
+
+    if (studioCameraTween) {
+      const elapsed = now - studioCameraTween.startTime;
+      const t = Math.min(1, elapsed / studioCameraTween.duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      boneStudioCamera.position.lerpVectors(studioCameraTween.startPos, studioCameraTween.endPos, ease);
+      if (boneStudioControls && boneStudioControls.target) {
+        boneStudioControls.target.lerpVectors(studioCameraTween.startTarget, studioCameraTween.endTarget, ease);
+        if (typeof boneStudioControls.syncFromCamera === "function") {
+          boneStudioControls.syncFromCamera();
+        } else if (typeof boneStudioControls.update === "function") {
+          boneStudioControls.update();
+        }
+      }
+      if (currentStudioMeshGroup) {
+        currentStudioMeshGroup.rotation.set(
+          THREE.MathUtils.lerp(studioCameraTween.startRot.x, 0, ease),
+          THREE.MathUtils.lerp(studioCameraTween.startRot.y, 0, ease),
+          THREE.MathUtils.lerp(studioCameraTween.startRot.z, 0, ease)
+        );
+      }
+      studioNeedsRender = true;
+      if (t >= 1) studioCameraTween = null;
+      else keepGoing = true;
+    } else if (boneStudioControls) {
+      if (typeof boneStudioControls.step === "function") {
+        const moved = boneStudioControls.step(dt, Boolean(isStudioRotating), 0.72);
+        if (moved) studioNeedsRender = true;
+        if (boneStudioControls.isDragging() || boneStudioControls.hasInertia() || isStudioRotating) {
+          keepGoing = true;
+        }
+      } else {
+        if (isStudioRotating && currentStudioMeshGroup) {
+          currentStudioMeshGroup.rotation.y += 0.65 * dt;
+          studioNeedsRender = true;
+          keepGoing = true;
+        }
+        if (boneStudioControls.update()) studioNeedsRender = true;
+      }
+    }
+
+    if (studioPulseAnim && studioPulseAnim.mesh) {
+      const pElapsed = now - studioPulseAnim.startTime;
+      const pT = Math.min(1, pElapsed / studioPulseAnim.duration);
+      const wave = 1 + Math.sin(pT * Math.PI * 4) * (1 - pT) * 0.95;
+      studioPulseAnim.mesh.scale.setScalar(wave);
+      studioNeedsRender = true;
+      if (pT >= 1) {
+        studioPulseAnim.mesh.scale.setScalar(1);
+        studioPulseAnim = null;
+      } else {
+        keepGoing = true;
+      }
+    }
+
+    if (studioNeedsRender) {
+      studioNeedsRender = false;
+      boneStudioRenderer.render(boneStudioScene, boneStudioCamera);
+    }
+
+    if (keepGoing) {
+      studioAnimFrameId = window.requestAnimationFrame(studioRenderTick);
+    }
+  }
+
+  function tweenStudioCamera(endPosArr, endTargetArr, durationMs) {
+    if (!boneStudioCamera) return;
+    const endPos = new THREE.Vector3(endPosArr[0], endPosArr[1], endPosArr[2]);
+    const endTarget = new THREE.Vector3(endTargetArr[0], endTargetArr[1], endTargetArr[2]);
+    const curTarget =
+      boneStudioControls && boneStudioControls.target
+        ? boneStudioControls.target.clone()
+        : new THREE.Vector3(0, 0, 0);
+    const curRot = currentStudioMeshGroup
+      ? currentStudioMeshGroup.rotation.clone()
+      : new THREE.Euler(0, 0, 0);
+
+    if (boneStudioControls && typeof boneStudioControls.stopInertia === "function") {
+      boneStudioControls.stopInertia();
+    }
+
+    studioCameraTween = {
+      startTime: performance.now(),
+      duration: durationMs || 600,
+      startPos: boneStudioCamera.position.clone(),
+      endPos,
+      startTarget: curTarget,
+      endTarget,
+      startRot: curRot
+    };
+    requestStudioRender();
+  }
 
   function disposeObject3D(obj) {
     if (!obj) return;
     obj.traverse((child) => {
-      if (child.geometry) child.geometry.dispose();
+      if (child.geometry && !(child.geometry.userData && child.geometry.userData.sharedResource)) {
+        child.geometry.dispose();
+      }
       if (child.material) {
-        if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
-        else child.material.dispose();
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        mats.forEach((m) => {
+          if (m && !(m.userData && m.userData.sharedPooled)) {
+            m.dispose();
+          }
+        });
+      }
+      if (child.isInstancedMesh && typeof child.dispose === "function") {
+        child.dispose();
       }
     });
   }
@@ -305,7 +474,21 @@
       boneStudioCamera.aspect = rect.width / rect.height;
       boneStudioCamera.updateProjectionMatrix();
       boneStudioRenderer.setSize(rect.width, rect.height);
+      requestStudioRender();
     }
+  }
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (studioAnimFrameId) {
+          window.cancelAnimationFrame(studioAnimFrameId);
+          studioAnimFrameId = null;
+        }
+      } else if (isStudioOpen) {
+        requestStudioRender();
+      }
+    });
   }
 
   function initBoneStudio() {
@@ -324,25 +507,78 @@
     boneStudioCamera = new THREE.PerspectiveCamera(44, width / height, 0.1, 100);
     boneStudioCamera.position.set(0, 0.55, 2.15);
 
-    boneStudioRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+    const isTouchOrSmall =
+      Math.min(window.innerWidth, window.innerHeight) <= 1024 ||
+      "ontouchstart" in window ||
+      (navigator.maxTouchPoints || 0) > 0;
+
+    boneStudioRenderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: !isTouchOrSmall,
+      alpha: false,
+      powerPreference: "high-performance"
+    });
+
+    if (window.AnatomySharedCore && window.AnatomySharedCore.detectDeviceProfile) {
+      const profile = window.AnatomySharedCore.detectDeviceProfile(boneStudioRenderer);
+      studioQualityTier = profile.tier.toUpperCase();
+      studioDpr = profile.dpr;
+    } else {
+      studioQualityTier = isTouchOrSmall ? "BALANCED" : "HIGH";
+      studioDpr = Math.min(window.devicePixelRatio || 1, isTouchOrSmall ? 1.35 : 1.75);
+    }
+
     boneStudioRenderer.setSize(width, height);
-    boneStudioRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    boneStudioRenderer.shadowMap.enabled = true;
+    boneStudioRenderer.setPixelRatio(studioDpr);
+    boneStudioRenderer.shadowMap.enabled = false;
     boneStudioRenderer.toneMapping = THREE.ACESFilmicToneMapping;
     boneStudioRenderer.toneMappingExposure = 1.25;
 
-    boneStudioControls = new THREE.OrbitControls(boneStudioCamera, boneStudioRenderer.domElement);
-    boneStudioControls.enableDamping = true;
-    boneStudioControls.dampingFactor = 0.06;
-    boneStudioControls.maxDistance = 5.5;
-    boneStudioControls.minDistance = 0.55;
+    if (window.AnatomySharedCore && window.AnatomySharedCore.DirectOrbitController) {
+      boneStudioControls = new window.AnatomySharedCore.DirectOrbitController(
+        boneStudioCamera,
+        boneStudioRenderer.domElement,
+        {
+          target: new THREE.Vector3(0, 0, 0),
+          minDistance: 0.55,
+          maxDistance: 5.5,
+          targetBounds: { x: 0.55, y: 0.65, z: 0.55 },
+          rotScaleMultiplier: 2.35,
+          onInteractStart: () => {
+            studioCameraTween = null;
+            requestStudioRender();
+          },
+          onChange: () => {
+            requestStudioRender();
+          },
+          onTap: (e) => {
+            if (!studioPinMeshes.length) return;
+            const r = canvas.getBoundingClientRect();
+            studioMouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+            studioMouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+            studioRaycaster.setFromCamera(studioMouse, boneStudioCamera);
+            const hits = studioRaycaster.intersectObjects(studioPinMeshes, false);
+            if (hits.length > 0 && hits[0].object.userData && hits[0].object.userData.landmark) {
+              const hitPin = hits[0].object;
+              highlightLandmarkInStudio(hitPin.userData.landmark, hitPin, hitPin.userData.btnEl);
+            }
+          }
+        }
+      );
+    } else {
+      boneStudioControls = new THREE.OrbitControls(boneStudioCamera, boneStudioRenderer.domElement);
+      boneStudioControls.enableDamping = true;
+      boneStudioControls.dampingFactor = 0.08;
+      boneStudioControls.maxDistance = 5.5;
+      boneStudioControls.minDistance = 0.55;
+      boneStudioControls.addEventListener("change", requestStudioRender);
+    }
 
     const ambientLight = new THREE.AmbientLight(0xe2e8f0, 1.15);
     boneStudioScene.add(ambientLight);
 
     const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.35);
     keyLight.position.set(3, 4, 3);
-    keyLight.castShadow = true;
     boneStudioScene.add(keyLight);
 
     const fillLight = new THREE.DirectionalLight(0x38bdf8, 1.45);
@@ -364,28 +600,14 @@
     currentStudioMeshGroup = new THREE.Group();
     boneStudioScene.add(currentStudioMeshGroup);
 
-    // Direct 3D Raycast click on anatomical landmark pins
-    let downX = 0, downY = 0;
-    canvas.addEventListener("pointerdown", (e) => {
-      downX = e.clientX;
-      downY = e.clientY;
-    });
-    canvas.addEventListener("pointerup", (e) => {
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
-      if (!studioPinMeshes.length) return;
-      const r = canvas.getBoundingClientRect();
-      studioMouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-      studioMouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-      studioRaycaster.setFromCamera(studioMouse, boneStudioCamera);
-      const hits = studioRaycaster.intersectObjects(studioPinMeshes, false);
-      if (hits.length > 0 && hits[0].object.userData && hits[0].object.userData.landmark) {
-        const hitPin = hits[0].object;
-        highlightLandmarkInStudio(hitPin.userData.landmark, hitPin, hitPin.userData.btnEl);
-      }
-    });
-
     canvas.addEventListener("pointermove", (e) => {
-      if (!isStudioOpen || !studioPinMeshes.length) return;
+      if (!isStudioOpen || !studioPinMeshes.length || e.pointerType === "touch") return;
+      if (boneStudioControls && typeof boneStudioControls.isDragging === "function" && boneStudioControls.isDragging()) {
+        return;
+      }
+      const now = performance.now();
+      if (now - studioHoverTime < 90) return;
+      studioHoverTime = now;
       const r = canvas.getBoundingClientRect();
       studioMouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
       studioMouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
@@ -394,33 +616,39 @@
       canvas.style.cursor = hits.length > 0 ? "pointer" : "grab";
     });
 
-    function studioAnimate() {
-      requestAnimationFrame(studioAnimate);
-      if (!isStudioOpen) return;
-      if (isStudioRotating && currentStudioMeshGroup) {
-        currentStudioMeshGroup.rotation.y += 0.011;
+    canvas.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      if (studioAnimFrameId) {
+        window.cancelAnimationFrame(studioAnimFrameId);
+        studioAnimFrameId = null;
       }
-      if (boneStudioControls) boneStudioControls.update();
-      if (boneStudioRenderer && boneStudioScene && boneStudioCamera) {
-        boneStudioRenderer.render(boneStudioScene, boneStudioCamera);
-      }
+    });
+    canvas.addEventListener("webglcontextrestored", () => {
+      if (isStudioOpen) requestStudioRender();
+    });
+
+    if (typeof ResizeObserver !== "undefined") {
+      const studioRo = new ResizeObserver(() => {
+        if (isStudioOpen) resizeStudioViewport();
+      });
+      studioRo.observe(container);
     }
-    studioAnimate();
 
     window.addEventListener("resize", () => {
       if (isStudioOpen) resizeStudioViewport();
     });
 
     isStudioInitialized = true;
+    requestStudioRender();
   }
 
   function createBone3DGeometry(generatorType) {
-    const boneMat = new THREE.MeshStandardMaterial({
+    const boneBaseStyle = {
       color: 0xfbf8ee,
       roughness: 0.36,
-      metalness: 0.06,
-      wireframe: isStudioWireframe
-    });
+      metalness: 0.06
+    };
+    const boneMat = getPooledStudioMaterial({ ...boneBaseStyle, wireframe: isStudioWireframe });
 
     const group = new THREE.Group();
 
@@ -565,11 +793,13 @@
         promontory.position.set(0, 0.34, 0.08);
         group.add(promontory);
 
-        const holeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9, wireframe: isStudioWireframe });
+        const holeBaseStyle = { color: 0x0f172a, roughness: 0.9, metalness: 0.02 };
+        const holeMat = getPooledStudioMaterial({ ...holeBaseStyle, wireframe: isStudioWireframe });
         [-0.15, 0.15].forEach((x) => {
           [0.2, 0.08, -0.04, -0.16].forEach((y) => {
             const hole = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 12), holeMat);
             hole.position.set(x, y, 0.14);
+            hole.userData = { studioMatOpts: holeBaseStyle };
             group.add(hole);
           });
         });
@@ -625,17 +855,18 @@
         body.position.set(0, -0.04, 0.03);
         group.add(body);
 
-        const xiphoidMat = new THREE.MeshStandardMaterial({
+        const xiphoidBaseStyle = {
           color: 0x93c5fd,
           roughness: 0.2,
           metalness: 0.1,
           transparent: true,
-          opacity: 0.85,
-          wireframe: isStudioWireframe
-        });
+          opacity: 0.85
+        };
+        const xiphoidMat = getPooledStudioMaterial({ ...xiphoidBaseStyle, wireframe: isStudioWireframe });
         const xiphoid = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.2, 16), xiphoidMat);
         xiphoid.rotation.x = Math.PI;
         xiphoid.position.set(0, -0.36, 0.02);
+        xiphoid.userData = { studioMatOpts: xiphoidBaseStyle };
         group.add(xiphoid);
         break;
       }
@@ -787,6 +1018,13 @@
       }
     }
 
+    group.traverse((c) => {
+      if (c.isMesh && (!c.userData || !c.userData.studioMatOpts)) {
+        c.userData = c.userData || {};
+        c.userData.studioMatOpts = boneBaseStyle;
+      }
+    });
+
     return group;
   }
 
@@ -885,33 +1123,18 @@
 
     if (!pinMesh || !boneStudioControls || !boneStudioCamera) return;
 
-    // Ensure group rotation is aligned so landmark local coordinates match camera focus
-    if (currentStudioMeshGroup) {
-      gsap.to(currentStudioMeshGroup.rotation, { x: 0, y: 0, z: 0, duration: 0.55, ease: "power2.out" });
-    }
-
-    gsap.to(boneStudioControls.target, {
-      x: landmark.pos[0],
-      y: landmark.pos[1],
-      z: landmark.pos[2],
-      duration: 0.75,
-      ease: "power2.inOut",
-      onUpdate: () => boneStudioControls.update()
-    });
-
-    gsap.to(boneStudioCamera.position, {
-      x: landmark.pos[0] + 0.16,
-      y: landmark.pos[1] + 0.14,
-      z: landmark.pos[2] + 0.82,
-      duration: 0.75,
-      ease: "power2.inOut"
-    });
-
-    gsap.fromTo(
-      pinMesh.scale,
-      { x: 1, y: 1, z: 1 },
-      { x: 2.15, y: 2.15, z: 2.15, duration: 0.22, yoyo: true, repeat: 3 }
+    tweenStudioCamera(
+      [landmark.pos[0] + 0.16, landmark.pos[1] + 0.14, landmark.pos[2] + 0.82],
+      [landmark.pos[0], landmark.pos[1], landmark.pos[2]],
+      680
     );
+
+    studioPulseAnim = {
+      mesh: pinMesh,
+      startTime: performance.now(),
+      duration: 950
+    };
+    requestStudioRender();
   }
 
   function refreshStudioTextsOnly() {
@@ -1037,34 +1260,56 @@
         const activeDesc = document.getElementById("landmark-detail-desc");
         if (activeDesc) activeDesc.innerText = firstLm.desc;
 
-        bone.landmarks.forEach((lm, idx) => {
-          const pinGeo = new THREE.SphereGeometry(0.036, 16, 16);
-          const pinMat = new THREE.MeshStandardMaterial({
-            color: lm.color || 0x00f0ff,
-            emissive: lm.color || 0x00f0ff,
-            emissiveIntensity: 0.85,
-            roughness: 0.15
-          });
-          const pinMesh = new THREE.Mesh(pinGeo, pinMat);
-          pinMesh.position.set(lm.pos[0], lm.pos[1], lm.pos[2]);
-
-          const haloGeo = new THREE.RingGeometry(0.048, 0.068, 24);
-          const haloMat = new THREE.MeshBasicMaterial({
-            color: lm.color || 0x00f0ff,
+        if (!sharedStudioPinGeo) {
+          sharedStudioPinGeo = new THREE.SphereGeometry(0.036, 14, 14);
+          sharedStudioPinGeo.userData = { sharedResource: true };
+        }
+        if (!sharedStudioHaloGeo) {
+          sharedStudioHaloGeo = new THREE.RingGeometry(0.048, 0.068, 20);
+          sharedStudioHaloGeo.userData = { sharedResource: true };
+        }
+        if (!sharedStudioHaloMat) {
+          sharedStudioHaloMat = new THREE.MeshBasicMaterial({
+            color: 0xffffff,
             side: THREE.DoubleSide,
             transparent: true,
             opacity: 0.65
           });
-          const haloMesh = new THREE.Mesh(haloGeo, haloMat);
-          haloMesh.position.set(lm.pos[0], lm.pos[1], lm.pos[2]);
-          haloMesh.userData = { isLandmark: true };
+          sharedStudioHaloMat.userData = { sharedPooled: true };
+        }
+
+        // Single InstancedMesh for all landmark halos (cuts N draw calls down to 1)
+        const haloInstanced = new THREE.InstancedMesh(sharedStudioHaloGeo, sharedStudioHaloMat, bone.landmarks.length);
+        haloInstanced.userData = { isLandmark: true };
+        const dummy = new THREE.Object3D();
+        const cTmp = new THREE.Color();
+
+        bone.landmarks.forEach((lm, idx) => {
+          const hexColor = lm.color || 0x00f0ff;
+          const pinMat = getPooledStudioMaterial({
+            color: hexColor,
+            emissive: hexColor,
+            emissiveIntensity: 0.85,
+            roughness: 0.15,
+            metalness: 0.08
+          });
+          const pinMesh = new THREE.Mesh(sharedStudioPinGeo, pinMat);
+          pinMesh.position.set(lm.pos[0], lm.pos[1], lm.pos[2]);
+
+          dummy.position.set(lm.pos[0], lm.pos[1], lm.pos[2]);
+          dummy.updateMatrix();
+          haloInstanced.setMatrixAt(idx, dummy.matrix);
+          cTmp.setHex(hexColor);
+          if (typeof haloInstanced.setColorAt === "function") {
+            haloInstanced.setColorAt(idx, cTmp);
+          }
 
           const lmBtn = document.createElement("button");
           lmBtn.type = "button";
           lmBtn.className =
             "p-2.5 rounded-xl bg-slate-900/80 border border-slate-800/90 hover:border-sky-400/60 text-start transition-all group flex items-center gap-2";
           lmBtn.innerHTML = `
-            <span class="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm" style="background-color: #${(lm.color || 0x00f0ff).toString(16).padStart(6, "0")}"></span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm" style="background-color: #${hexColor.toString(16).padStart(6, "0")}"></span>
             <span class="font-semibold text-xs text-slate-200 group-hover:text-sky-200 truncate">${lm.name}</span>
           `;
 
@@ -1073,27 +1318,22 @@
 
           if (currentStudioMeshGroup) {
             currentStudioMeshGroup.add(pinMesh);
-            currentStudioMeshGroup.add(haloMesh);
           }
           studioPinMeshes.push(pinMesh);
           landmarkList.appendChild(lmBtn);
 
           if (idx === 0) setLandmarkButtonActive(lmBtn);
         });
+
+        haloInstanced.instanceMatrix.needsUpdate = true;
+        if (haloInstanced.instanceColor) haloInstanced.instanceColor.needsUpdate = true;
+        if (currentStudioMeshGroup) {
+          currentStudioMeshGroup.add(haloInstanced);
+        }
       }
     }
 
-    if (boneStudioControls && boneStudioCamera) {
-      gsap.to(boneStudioCamera.position, { x: 0, y: 0.5, z: 2.05, duration: 0.7, ease: "power2.out" });
-      gsap.to(boneStudioControls.target, {
-        x: 0,
-        y: 0,
-        z: 0,
-        duration: 0.7,
-        ease: "power2.out",
-        onUpdate: () => boneStudioControls.update()
-      });
-    }
+    tweenStudioCamera([0, 0.5, 2.05], [0, 0, 0], 620);
   }
 
   function openBoneExtractionStudio(preferredBoneId) {
@@ -1116,6 +1356,7 @@
     requestAnimationFrame(() => {
       resizeStudioViewport();
       setTimeout(resizeStudioViewport, 90);
+      requestStudioRender();
     });
   }
 
@@ -1123,6 +1364,12 @@
     const modal = document.getElementById("bone-extraction-modal");
     if (modal) modal.classList.add("hidden");
     isStudioOpen = false;
+    studioCameraTween = null;
+    studioPulseAnim = null;
+    if (studioAnimFrameId) {
+      window.cancelAnimationFrame(studioAnimFrameId);
+      studioAnimFrameId = null;
+    }
   }
 
   function toggleStudioAutoRotate() {
@@ -1133,6 +1380,7 @@
       btn.classList.toggle("text-sky-200", isStudioRotating);
       btn.classList.toggle("border-sky-400/60", isStudioRotating);
     }
+    if (isStudioRotating) requestStudioRender();
   }
 
   function toggleStudioWireframe() {
@@ -1146,26 +1394,17 @@
     if (currentStudioMeshGroup) {
       currentStudioMeshGroup.traverse((child) => {
         if (child.isMesh && child.material && !child.userData.isLandmark) {
-          child.material.wireframe = isStudioWireframe;
+          const baseOpts = child.userData.studioMatOpts || { color: 0xfbf8ee, roughness: 0.36, metalness: 0.06 };
+          child.material = getPooledStudioMaterial({ ...baseOpts, wireframe: isStudioWireframe });
         }
       });
     }
+    requestStudioRender();
   }
 
   function resetStudioCamera() {
     if (!boneStudioControls || !boneStudioCamera) return;
-    if (currentStudioMeshGroup) {
-      gsap.to(currentStudioMeshGroup.rotation, { x: 0, y: 0, z: 0, duration: 0.6, ease: "power2.out" });
-    }
-    gsap.to(boneStudioCamera.position, { x: 0, y: 0.5, z: 2.05, duration: 0.75, ease: "power2.out" });
-    gsap.to(boneStudioControls.target, {
-      x: 0,
-      y: 0,
-      z: 0,
-      duration: 0.75,
-      ease: "power2.out",
-      onUpdate: () => boneStudioControls.update()
-    });
+    tweenStudioCamera([0, 0.5, 2.05], [0, 0, 0], 650);
   }
 
   function navigateExtractedBone(direction) {
@@ -1198,6 +1437,21 @@
   window.addEventListener("languageChanged", () => {
     refreshStudioTextsOnly();
   });
+
+  window.__boneStudioDiagnostics = function () {
+    return {
+      isInitialized: isStudioInitialized,
+      isOpen: isStudioOpen,
+      usesDirectOrbitController: Boolean(boneStudioControls && typeof boneStudioControls.step === "function"),
+      onDemandLoop: true,
+      shadowMapEnabled: boneStudioRenderer ? Boolean(boneStudioRenderer.shadowMap.enabled) : false,
+      drawCalls: boneStudioRenderer && boneStudioRenderer.info ? boneStudioRenderer.info.render.calls : 0,
+      triangles: boneStudioRenderer && boneStudioRenderer.info ? boneStudioRenderer.info.render.triangles : 0,
+      pinCount: studioPinMeshes.length,
+      dpr: studioDpr,
+      qualityTier: studioQualityTier
+    };
+  };
 
   window.initBoneStudio = initBoneStudio;
   window.openBoneExtractionStudio = openBoneExtractionStudio;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bio-atlas-offline-v10';
+const CACHE_NAME = 'bio-atlas-offline-v37';
 
 const SAME_ORIGIN_ASSETS = [
   '/',
@@ -19,6 +19,7 @@ const SAME_ORIGIN_ASSETS = [
   '/js/curriculum-data.js',
   '/js/encyclopedic-systems.js',
   '/js/anatomical-registry.js',
+  '/js/anatomy-shared-core.js',
   '/js/bone-studio.js',
   '/js/atlas-engine.js',
   '/js/pwa-manager.js',
@@ -45,6 +46,7 @@ const SAME_ORIGIN_ASSETS = [
   '/models/female_skin.glb',
   '/models/female_pelvis.glb',
   '/models/female_reproductive.glb',
+  '/models/female_reproductive_extra.glb',
   '/models/female_hypodermis.glb'
 ];
 
@@ -140,25 +142,20 @@ self.addEventListener('fetch', (event) => {
 
   const isLocalJs = url.origin === self.location.origin && url.pathname.startsWith('/js/');
   if (isLocalJs) {
-    // Stale-While-Revalidate for local curriculum & engine JS
+    // Network-First for local JS so bug fixes take effect immediately while staying offline-capable
     event.respondWith(
-      caches.open(CACHE_NAME).then(async (cache) => {
-        const cachedResponse = await cache.match(event.request);
-        const networkPromise = fetch(event.request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.ok) {
-              cache.put(event.request, networkResponse.clone());
-            }
-            return networkResponse;
-          })
-          .catch(() => null);
-
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-        const netRes = await networkPromise;
-        return netRes || new Response('', { status: 503, statusText: 'Offline' });
-      })
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(async () => {
+          const cachedResponse = await caches.match(event.request);
+          return cachedResponse || new Response('', { status: 503, statusText: 'Offline' });
+        })
     );
     return;
   }

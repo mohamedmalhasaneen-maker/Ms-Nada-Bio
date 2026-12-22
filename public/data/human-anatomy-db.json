@@ -84,16 +84,37 @@
       "id": "vessels",
       "name_ar": "الجهاز الليمفاوي والعقد",
       "name_en": "Lymphatic System & Nodes",
-      "color": "#10b981",
+      "color": "#7eb08a",
       "glb": "/models/lymphatic.glb",
       "available": true,
       "coverage": "macroscopic"
     },
     {
+      "id": "endocrine",
+      "name_ar": "الغدد الصماء (ذكر / أنثى)",
+      "name_en": "Endocrine Glands (Male / Female)",
+      "color": "#d1a24a",
+      "glb": "/models/organs.glb",
+      "female_repro_glb": "/models/female_reproductive.glb",
+      "available": true,
+      "coverage": "full"
+    },
+    {
+      "id": "reproductive",
+      "name_ar": "الجهاز التناسلي (ذكر / أنثى)",
+      "name_en": "Reproductive System (Male / Female)",
+      "color": "#be5d72",
+      "glb": "/models/organs.glb",
+      "female_repro_glb": "/models/female_reproductive.glb",
+      "female_repro_extra_glb": "/models/female_reproductive_extra.glb",
+      "available": true,
+      "coverage": "full"
+    },
+    {
       "id": "skin",
       "name_ar": "الجلد والنسيج تحت الجلد",
       "name_en": "Skin & Hypodermis",
-      "color": "#fbbf24",
+      "color": "#d2a486",
       "glb": "/models/male_skin.glb",
       "female_glb": "/models/female_skin.glb",
       "hypodermis_glb_male": "/models/male_hypodermis.glb",
@@ -6204,7 +6225,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "endocrine",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Adenohypophysis",
@@ -6264,7 +6285,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "endocrine",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Adenohypophysis"
@@ -6323,7 +6344,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "endocrine",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Neurohypophysis"
@@ -6382,7 +6403,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "endocrine",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Pineal gland"
@@ -6451,7 +6472,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "endocrine",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Thyroid gland"
@@ -6510,7 +6531,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "endocrine",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Superior parathyroid gland",
@@ -6581,7 +6602,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "endocrine",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Suprarenal gland"
@@ -6640,7 +6661,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "endocrine",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Suprarenal gland"
@@ -6709,7 +6730,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "endocrine",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Pancreas"
@@ -6769,7 +6790,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "endocrine",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Testis"
@@ -11436,7 +11457,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "reproductive",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Testis"
@@ -11522,7 +11543,8 @@
               "section_ar": "مرجع الجهاز التناسلي",
               "section_en": "Reproductive Reference"
             }
-          ]
+          ],
+          "sex": "male"
         },
         {
           "id": "reproductive_003",
@@ -11547,7 +11569,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "reproductive",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Epididymis"
@@ -11607,7 +11629,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "reproductive",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Ductus deferens"
@@ -11667,7 +11689,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "reproductive",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Seminal gland"
@@ -11727,7 +11749,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "reproductive",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Prostate"
@@ -11813,7 +11835,8 @@
               "section_ar": "مرجع الجهاز التناسلي",
               "section_en": "Reproductive Reference"
             }
-          ]
+          ],
+          "sex": "male"
         },
         {
           "id": "reproductive_008",
@@ -11838,7 +11861,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "reproductive",
             "glb": "/models/organs.glb",
             "mesh_names": [
               "Corpus cavernosum of penis",
@@ -11901,7 +11924,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "reproductive",
             "glb": "/models/female_reproductive.glb",
             "id": "VH_F-OVARY-009",
             "mesh_names": [
@@ -11953,7 +11976,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "reproductive",
             "glb": "/models/female_reproductive.glb",
             "id": "VH_F-TUBE-010",
             "mesh_names": [
@@ -12012,7 +12035,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "reproductive",
             "glb": "/models/female_reproductive.glb",
             "id": "VH_F-UTERUS-011",
             "mesh_names": [
@@ -12095,7 +12118,8 @@
               "section_ar": "مرجع الجهاز التناسلي",
               "section_en": "Reproductive Reference"
             }
-          ]
+          ],
+          "sex": "female"
         },
         {
           "id": "reproductive_013",
@@ -12120,7 +12144,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "reproductive",
             "glb": "/models/female_reproductive.glb",
             "id": "VH_F-CERVIX-013",
             "mesh_names": [
@@ -12154,6 +12178,7 @@
         {
           "id": "reproductive_014",
           "system_id": "reproductive",
+          "sex": "female",
           "name_ar": "المهبل",
           "name_en": "Vagina",
           "location_ar": "قناة عضلية مرنة تصل عنق الرحم بالخارج.",
@@ -12162,26 +12187,20 @@
           "function_en": "Serves as the female copulatory organ, exit channel for menstrual flow, and lower birth canal.",
           "structure_ar": "مبطنة بطيات عرضية غنية بالجليكوچين تتحول أحماضاً لاكتيكية حامية بتأثير بكتيريا نافعة.",
           "structure_en": "Stratified squamous mucosal rugae lubricated by acidic Lactobacillus flora over smooth-muscle and elastic adventitial walls.",
-          "origin_ar": null,
-          "origin_en": null,
-          "insertion_ar": null,
-          "insertion_en": null,
-          "pathway_ar": null,
-          "pathway_en": null,
           "substructures": [],
           "related_system_ids": [
             "reproductive"
           ],
           "model_3d": {
-            "available": false,
-            "layer": null,
-            "glb": null,
-            "mesh_names": [],
+            "available": true,
+            "layer": "reproductive",
+            "glb": "/models/female_reproductive_extra.glb",
+            "mesh_names": [
+              "VH_F_vagina"
+            ],
             "bilateral": false,
-            "note_ar": null,
-            "note_en": null,
-            "attribution": null,
-            "id": null
+            "attribution": "NIH HuBMAP Visible Human Female / Z-Anatomy (CC-BY 4.0)",
+            "id": "VH_F-VAGINA-014"
           },
           "education_level_ar": "ثانوي",
           "education_level_en": "High School & Pre-Med",
@@ -12189,22 +12208,17 @@
           "description_en": "Vagina: Elastic fibromuscular canal (~8–10 cm) ascending posterosuperiorly between bladder/urethra and rectum toward the cervix. — Serves as the female copulatory organ, exit channel for menstrual flow, and lower birth canal.",
           "sources": [
             {
-              "name": "OpenStax Anatomy and Physiology 2e — Ch. 27: The Reproductive System",
+              "name": "OpenStax Anatomy and Physiology 2e — Ch. 27",
               "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
               "section_ar": "الفصل 27: الجهاز التناسلي",
               "section_en": "Chapter 27: The Reproductive System"
-            },
-            {
-              "name": "MedlinePlus — Reproductive System Anatomy",
-              "url": "https://medlineplus.gov/anatomy.html",
-              "section_ar": "مرجع الجهاز التناسلي",
-              "section_en": "Reproductive Reference"
             }
           ]
         },
         {
           "id": "reproductive_015",
           "system_id": "reproductive",
+          "sex": "female",
           "name_ar": "الفرج",
           "name_en": "Vulva",
           "location_ar": "الأعضاء التناسلية الخارجية للأنثى.",
@@ -12213,26 +12227,23 @@
           "function_en": "Protects internal reproductive/urinary orifices, houses erectile clitoral sensory tissue, and secretes lubricating vestibular mucus.",
           "structure_ar": "تشمل جبل العانة والشفرين الكبيرين والصغيرين والبظر والدهليز المحيط بفتحتي البول والمهبل.",
           "structure_en": "Comprises the mons pubis, labia majora and minora, clitoris, and vestibule containing urethral, vaginal, and vestibular gland openings.",
-          "origin_ar": null,
-          "origin_en": null,
-          "insertion_ar": null,
-          "insertion_en": null,
-          "pathway_ar": null,
-          "pathway_en": null,
           "substructures": [],
           "related_system_ids": [
             "reproductive"
           ],
           "model_3d": {
-            "available": false,
-            "layer": null,
-            "glb": null,
-            "mesh_names": [],
+            "available": true,
+            "layer": "reproductive",
+            "glb": "/models/female_reproductive_extra.glb",
+            "mesh_names": [
+              "VH_F_vulva_labia_majora",
+              "VH_F_vulva_labia_minora",
+              "VH_F_clitoris",
+              "VH_F_vestibule"
+            ],
             "bilateral": false,
-            "note_ar": null,
-            "note_en": null,
-            "attribution": null,
-            "id": null
+            "attribution": "NIH HuBMAP Visible Human Female / Z-Anatomy (CC-BY 4.0)",
+            "id": "VH_F-VULVA-015"
           },
           "education_level_ar": "ثانوي",
           "education_level_en": "High School & Pre-Med",
@@ -12240,16 +12251,10 @@
           "description_en": "Vulva: External female genitalia framing the vaginal and urethral openings in the perineum. — Protects internal reproductive/urinary orifices, houses erectile clitoral sensory tissue, and secretes lubricating vestibular mucus.",
           "sources": [
             {
-              "name": "OpenStax Anatomy and Physiology 2e — Ch. 27: The Reproductive System",
+              "name": "OpenStax Anatomy and Physiology 2e — Ch. 27",
               "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
               "section_ar": "الفصل 27: الجهاز التناسلي",
               "section_en": "Chapter 27: The Reproductive System"
-            },
-            {
-              "name": "MedlinePlus — Reproductive System Anatomy",
-              "url": "https://medlineplus.gov/anatomy.html",
-              "section_ar": "مرجع الجهاز التناسلي",
-              "section_en": "Reproductive Reference"
             }
           ]
         },
@@ -12287,7 +12292,7 @@
           ],
           "model_3d": {
             "available": true,
-            "layer": "organs",
+            "layer": "reproductive",
             "glb": "/models/female_reproductive.glb",
             "id": "VH_F-MAMMARY-016",
             "mesh_names": [
@@ -12316,6 +12321,77 @@
               "url": "https://humanatlas.io/",
               "section_ar": "الغدة الثديية الأنثوية",
               "section_en": "Female Mammary Gland 3D Reference Object"
+            }
+          ]
+        },
+        {
+          "id": "reproductive_017",
+          "system_id": "reproductive",
+          "sex": "female",
+          "name_ar": "الأربطة الرحمية والمبيضية",
+          "name_en": "Uterine & Ovarian Ligaments",
+          "location_ar": "داخل تجويف الحوض حول الرحم والمبيضين.",
+          "location_en": "Pelvic ligaments supporting and suspending the uterus and ovaries (broad, round, uterosacral, ovarian, and suspensory ligaments).",
+          "function_ar": "تثبيت وتعليق الرحم والمبيضين في الوضع التشريحي السليم داخل الحوض.",
+          "function_en": "Anchor and support the uterus and ovaries against gravitational and intra-abdominal pressures within the pelvic basin.",
+          "structure_ar": "تتضمن الرباط العريض والرباط المدور والرباط العجزي الرحمي والرباط المبيضي والرباط المعلق للمبيض.",
+          "structure_en": "Comprises broad peritoneal folds, round fibromuscular cords, uterosacral bands, ovarian ligaments, and suspensory ligaments of the ovaries.",
+          "substructures": [
+            {
+              "ar": "الرباط العريض (أيمن/أيسر)",
+              "en": "Broad ligament (L/R)"
+            },
+            {
+              "ar": "الرباط المدور (أيمن/أيسر)",
+              "en": "Round ligament (L/R)"
+            },
+            {
+              "ar": "الرباط العجزي الرحمي (أيمن/أيسر)",
+              "en": "Uterosacral ligament (L/R)"
+            },
+            {
+              "ar": "الرباط المبيضي (أيمن/أيسر)",
+              "en": "Ovarian ligament (L/R)"
+            },
+            {
+              "ar": "الرباط المعلق للمبيض (أيمن/أيسر)",
+              "en": "Suspensory ligament of ovary (L/R)"
+            }
+          ],
+          "related_system_ids": [
+            "reproductive",
+            "skeletal"
+          ],
+          "model_3d": {
+            "available": true,
+            "layer": "reproductive",
+            "glb": "/models/female_reproductive_extra.glb",
+            "mesh_names": [
+              "VH_F_broad_ligament_L",
+              "VH_F_broad_ligament_R",
+              "VH_F_round_ligament_L",
+              "VH_F_round_ligament_R",
+              "VH_F_uterosacral_ligament_L",
+              "VH_F_uterosacral_ligament_R",
+              "VH_F_ovarian_ligament_L",
+              "VH_F_ovarian_ligament_R",
+              "VH_F_suspensory_ligament_ovary_L",
+              "VH_F_suspensory_ligament_ovary_R"
+            ],
+            "bilateral": true,
+            "attribution": "NIH HuBMAP Visible Human Female / Z-Anatomy (CC-BY 4.0)",
+            "id": "VH_F-LIGAMENTS-017"
+          },
+          "education_level_ar": "ثانوي",
+          "education_level_en": "High School & Pre-Med",
+          "description_ar": "الأربطة الرحمية والمبيضية: داخل تجويف الحوض حول الرحم والمبيضين. — تثبيت وتعليق الرحم والمبيضين في الوضع التشريحي السليم.",
+          "description_en": "Uterine & Ovarian Ligaments: Pelvic ligaments supporting and suspending the uterus and ovaries. — Anchor and support the uterus and ovaries within the pelvic basin.",
+          "sources": [
+            {
+              "name": "OpenStax Anatomy and Physiology 2e — Ch. 27",
+              "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+              "section_ar": "الفصل 27: الجهاز التناسلي",
+              "section_en": "Chapter 27: The Reproductive System"
             }
           ]
         }

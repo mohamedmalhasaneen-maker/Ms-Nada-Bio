@@ -703,11 +703,14 @@
   function resolveMeshAnatomy(mesh, activeSysHint) {
     if (!mesh) return null;
 
-    // استخلاص الأسماء المحتملة من الـ Mesh نفسه، والأب، والأجداد
+    // استخلاص الأسماء المحتملة من الـ Mesh نفسه، والأسماء المدمجة، والأب، والأجداد
+    const extraMergedNames =
+      mesh.userData && Array.isArray(mesh.userData.allNormNames) ? mesh.userData.allNormNames : [];
     const rawCandidates = [
       mesh.name,
       mesh.userData ? mesh.userData.meshName : '',
       mesh.userData ? mesh.userData.normName : '',
+      ...extraMergedNames,
       mesh.parent ? mesh.parent.name : '',
       mesh.parent && mesh.parent.parent ? mesh.parent.parent.name : '',
       mesh.geometry ? mesh.geometry.name : ''

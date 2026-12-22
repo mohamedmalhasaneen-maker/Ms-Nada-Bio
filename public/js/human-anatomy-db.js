@@ -229,17 +229,19 @@
     return upsertOrgan(organInput, { rejectDuplicate: true });
   }
 
-  function findOrganByMeshName(rawMeshName, preferredLayerId) {
+  function findOrganByMeshName(rawMeshName, preferredLayerId, activeSex) {
     if (!cachedDb || !rawMeshName) return null;
     const norm = normalizeMeshName(rawMeshName);
     let candidates = meshToOrgans.get(norm);
 
     if (!candidates || !candidates.length) {
-      // Partial substring fallback for nodes with variant prefixes/suffixes
+      // Safe partial substring fallback (ignore ultra-short keys to prevent cross-organ false matches)
+      let bestKeyLen = 0;
       for (const [key, list] of meshToOrgans.entries()) {
-        if (norm.includes(key) || key.includes(norm)) {
+        if (key.length < 4) continue;
+        if ((norm.includes(key) || key.includes(norm)) && key.length > bestKeyLen) {
           candidates = list;
-          break;
+          bestKeyLen = key.length;
         }
       }
     }
@@ -248,6 +250,12 @@
     if (candidates.length === 1) return candidates[0];
 
     const ranked = [...candidates].sort((a, b) => {
+      if (activeSex) {
+        const aSexOk = !a.sex || a.sex === 'both' || a.sex === activeSex ? 1 : 0;
+        const bSexOk = !b.sex || b.sex === 'both' || b.sex === activeSex ? 1 : 0;
+        if (aSexOk !== bSexOk) return bSexOk - aSexOk;
+      }
+
       const aLayerMatch = preferredLayerId && a.model_3d && a.model_3d.layer === preferredLayerId ? 1 : 0;
       const bLayerMatch = preferredLayerId && b.model_3d && b.model_3d.layer === preferredLayerId ? 1 : 0;
       if (aLayerMatch !== bLayerMatch) return bLayerMatch - aLayerMatch;
@@ -270,11 +278,13 @@
     const q = normalizeSearchText(options.query || '');
     const sysFilter = options.systemId && options.systemId !== 'all' ? options.systemId : null;
     const only3D = Boolean(options.onlyWith3D);
+    const sexFilter = options.sex === 'male' || options.sex === 'female' ? options.sex : null;
 
     const results = [];
     for (const organ of allOrgans) {
       if (sysFilter && organ.system_id !== sysFilter) continue;
       if (only3D && !(organ.model_3d && organ.model_3d.available)) continue;
+      if (sexFilter && organ.sex && organ.sex !== 'both' && organ.sex !== sexFilter) continue;
 
       if (!q) {
         results.push(organ);
@@ -327,6 +337,217 @@
     };
   }
 
+  const ANATOMY_TERM_DICT_AR = [
+    ['superior segmental bronchus', 'القصبة القطعية العلوية'],
+    ['inferior lingular segmental bronchus', 'القصبة القطعية اللسينية السفلية'],
+    ['superior lingular segmental bronchus', 'القصبة القطعية اللسينية العلوية'],
+    ['apicoposterior segmental bronchus', 'القصبة القطعية القمية الخلفية'],
+    ['anterior basal segmental bronchus', 'القصبة القطعية القاعدية الأمامية'],
+    ['posterior basal segmental bronchus', 'القصبة القطعية القاعدية الخلفية'],
+    ['medial basal segmental bronchus', 'القصبة القطعية القاعدية الإنسية'],
+    ['lateral basal segmental bronchus', 'القصبة القطعية القاعدية الوحشية'],
+    ['anteromedial basal segmental bronchus', 'القصبة القطعية القاعدية الأمامية الإنسية'],
+    ['apical segmental bronchus', 'القصبة القطعية القمية'],
+    ['posterior segmental bronchus', 'القصبة القطعية الخلفية'],
+    ['anterior segmental bronchus', 'القصبة القطعية الأمامية'],
+    ['medial segmental bronchus', 'القصبة القطعية الإنسية'],
+    ['lateral segmental bronchus', 'القصبة القطعية الوحشية'],
+    ['intermediate bronchus', 'القصبة الهوائية المتوسطة'],
+    ['nasal septal cartilage', 'غضروف الحاجز الأنفي'],
+    ['major alar cartilage', 'الغضروف الجناحي الكبير'],
+    ['greater omentum', 'الثرب الكبير'],
+    ['lesser omentum', 'الثرب الصغير'],
+    ['mesocolon', 'مسراق القولون'],
+    ['accessory parotid gland', 'الغدة النكفية الإضافية'],
+    ['ejaculatory duct', 'القناة الدافقة'],
+    ['inferior alveolar nerve', 'العصب السنخي السفلي'],
+    ['superior alveolar nerve', 'العصب السنخي العلوي'],
+    ['mental nerve', 'العصب الذقني'],
+    ['buccal nerve', 'العصب الشدقي'],
+    ['lingual nerve', 'العصب اللساني'],
+    ['mandibular nerve', 'العصب الفكي السفلي'],
+    ['maxillary nerve', 'العصب الفكي العلوي'],
+    ['ophthalmic nerve', 'العصب العيني'],
+    ['phrenic nerve', 'العصب الحجابي'],
+    ['vagus nerve', 'العصب المبهم'],
+    ['pyramidalis', 'العضلة الهرمية'],
+    ['quadratus lumborum', 'العضلة المربعة القطنية'],
+    ['omohyoid', 'العضلة الكتفية اللامية'],
+    ['sternohyoid', 'العضلة القصية اللامية'],
+    ['thyrohyoid', 'العضلة الدرقية اللامية'],
+    ['mylohyoid', 'العضلة الضرسية اللامية'],
+    ['flexor digitorum', 'العضلة القابضة للأصابع'],
+    ['extensor digitorum', 'العضلة الباسطة للأصابع'],
+    ['flexor carpi', 'العضلة القابضة للرسغ'],
+    ['extensor carpi', 'العضلة الباسطة للرسغ'],
+    ['flexor hallucis', 'العضلة القابضة لإصبع القدم الكبير'],
+    ['extensor hallucis', 'العضلة الباسطة لإصبع القدم الكبير'],
+    ['intercostal', 'بين الأضلاع'],
+    ['ligament', 'رباط'],
+    ['tendon', 'وتر'],
+    ['aponeurosis', 'سفاق ليفي'],
+    ['retinaculum', 'قيد وتري'],
+    ['capsule', 'محفظة مفصلية'],
+    ['membrane', 'غشاء'],
+    ['muscle', 'عضلة'],
+    ['nerve', 'عصب'],
+    ['ganglion', 'عقدة عصبية'],
+    ['plexus', 'ضفيرة عصبية'],
+    ['artery', 'شريان'],
+    ['vein', 'وريد'],
+    ['bronchus', 'قصبة هوائية'],
+    ['cartilage', 'غضروف'],
+    ['lymph node', 'عقدة ليمفاوية'],
+    ['gland', 'غدة'],
+    ['right lung', 'للرئة اليمنى'],
+    ['left lung', 'للرئة اليسرى']
+  ];
+
+  function resolveLayerFallbackSystem(layerId, rawName) {
+    const n = String(rawName || '').toLowerCase();
+    if (/bronchus|lung|trachea|nasal|alar|larynx|pharynx/.test(n)) return 'respiratory';
+    if (/omentum|mesocolon|parotid|salivary|stomach|intestin|colon|liver|pancreas/.test(n)) return 'digestive';
+    if (/ejaculatory|testis|prostate|ovary|uterus|vagina|mammary|vulva/.test(n)) return 'reproductive';
+    if (layerId === 'skeletal') return 'skeletal';
+    if (layerId === 'muscular' || layerId === 'ligaments') return 'muscular';
+    if (layerId === 'nervous') return 'nervous';
+    if (layerId === 'cardiovascular') return 'cardiovascular';
+    if (layerId === 'vessels') return 'lymphatic';
+    if (layerId === 'endocrine') return 'endocrine';
+    if (layerId === 'reproductive') return 'reproductive';
+    if (layerId === 'skin') return 'integumentary';
+    return 'digestive';
+  }
+
+  function translateAnatomyLabelAr(rawName) {
+    const clean = String(rawName || '').replace(/^\(|\)$/g, '').trim();
+    const isLeft = /(\.l|_l|_left)$/i.test(clean);
+    const isRight = /(\.r|_r|_right)$/i.test(clean);
+    const base = normalizeMeshName(clean).replace(/^(vh_f_|vh_m_)/i, '').replace(/_/g, ' ').replace(/^\(|\)$/g, '');
+    let arLabel = '';
+    for (const [en, ar] of ANATOMY_TERM_DICT_AR) {
+      if (base.includes(en)) {
+        arLabel = ar;
+        break;
+      }
+    }
+    if (!arLabel) {
+      if (/ligament|tendon|retinaculum|aponeurosis|capsule|membrane/i.test(base)) arLabel = 'رباط / تركيب ليفي تشريحي';
+      else if (/muscle/i.test(base)) arLabel = 'عضلة هيكلية';
+      else if (/nerve|branch|ramus|root/i.test(base)) arLabel = 'عصب / فرع عصبي';
+      else if (/artery/i.test(base)) arLabel = 'شريان';
+      else if (/vein/i.test(base)) arLabel = 'وريد';
+      else if (/cartilage/i.test(base)) arLabel = 'غضروف';
+      else arLabel = 'تركيب تشريحي محدد';
+    }
+    const sideAr = isLeft ? ' (الأيسر)' : (isRight ? ' (الأيمن)' : '');
+    return arLabel + sideAr;
+  }
+
+  function resolveMeshScientificCard(rawMeshName, layerId, activeSex) {
+    const direct = findOrganByMeshName(rawMeshName, layerId, activeSex);
+    if (direct) return direct;
+    if (!rawMeshName) return null;
+
+    const cleanEn = String(rawMeshName)
+      .replace(/^VH_F_/i, '')
+      .replace(/(\.(l|r|el|ol|j|or|er))$/i, '')
+      .replace(/(_(l|r|left|right))$/i, '')
+      .replace(/_/g, ' ')
+      .replace(/^\(|\)$/g, '')
+      .trim();
+    const isLeft = /(\.l|_l|_left)$/i.test(rawMeshName);
+    const isRight = /(\.r|_r|_right)$/i.test(rawMeshName);
+    const sideEn = isLeft ? ' (Left)' : (isRight ? ' (Right)' : '');
+    const sysId = resolveLayerFallbackSystem(layerId, rawMeshName);
+    const nameAr = translateAnatomyLabelAr(rawMeshName);
+
+    let locAr = 'ضمن النطاق التشريحي للطبقة المعروضة في جسم الإنسان.';
+    let locEn = 'Located within its anatomical compartment inside the human body.';
+    let fnAr = 'يساهم في أداء الوظيفة الحيوية والميكانيكية للتراكيب المجاورة.';
+    let fnEn = 'Supports the physiological and biomechanical function of adjacent structures.';
+    let strAr = 'نسيج تشريحي متخصص مرتبط مباشرةً بالتراكيب المجاورة في نفس الحيز.';
+    let strEn = 'Specialized anatomical tissue continuous with neighboring regional structures.';
+
+    if (/bronchus/i.test(rawMeshName)) {
+      const sideLung = /right lung|\.r/i.test(rawMeshName) ? 'اليمنى' : 'اليسرى';
+      const sideLungEn = /right lung|\.r/i.test(rawMeshName) ? 'right' : 'left';
+      locAr = `داخل الشجرة القصبية في الرئة ${sideLung}.`;
+      locEn = `Inside the bronchial tree of the ${sideLungEn} lung.`;
+      fnAr = 'نقل الهواء الداخل والخارج من فصوص وقطع الرئة لتحقيق التبادل الغازي في الحويصلات.';
+      fnEn = 'Conducts inspired and expired air to specific bronchopulmonary segments for alveolar gas exchange.';
+      strAr = 'جدار مدعوم بغضاريف هيالينية متقطعة وعضلات ملساء ومبطّن بظهارة تنفسية مهدبة.';
+      strEn = 'Supported by hyaline cartilage plates and smooth muscle, lined by ciliated respiratory epithelium.';
+    } else if (/nasal|alar/i.test(rawMeshName)) {
+      locAr = 'الجزء الأمامي من تجويف الأنف وهيكل الأنف الخارجي.';
+      locEn = 'Anterior framework of the external nose and nasal cavity.';
+      fnAr = 'دعم شكل الأنف والحفاظ على مجرى الهواء الأنفي مفتوحاً أثناء الشهيق والزفير.';
+      fnEn = 'Maintains nasal patency and gives structural support to the external nasal pyramid.';
+      strAr = 'غضروف هياليني مرن مغطى بسمحاق غضروفي وغشاء مخاطي تنفسي.';
+      strEn = 'Elastic hyaline cartilage covered by perichondrium and nasal mucosa.';
+    } else if (/omentum|mesocolon/i.test(rawMeshName)) {
+      locAr = 'داخل التجويف البريتوني بالبطن مرتبطاً بالأحشاء الهضمية.';
+      locEn = 'Within the peritoneal cavity of the abdomen attached to digestive viscera.';
+      fnAr = 'تثبيت الأحشاء وتوفير مسار للأوعية والأعصاب وحماية الأعضاء الداخلية ضد الالتهاب.';
+      fnEn = 'Suspends digestive viscera, carries neurovascular bundles, and helps contain peritoneal inflammation.';
+      strAr = 'طية مزدوجة من الصفاق (البريتون) غنية بالأنسجة الدهنية والأوعية الدموية والليمفاوية.';
+      strEn = 'Double-layered peritoneal fold containing adipose tissue, blood vessels, and lymphatics.';
+    } else if (/parotid/i.test(rawMeshName)) {
+      locAr = 'الجهة الجانبية للوجه أمام الأذن وعلى امتداد القناة النكفية.';
+      locEn = 'Lateral face anterior to the ear along the parotid duct.';
+      fnAr = 'إفراز اللعاب المصلي الغني بإنزيم الأميليز لبدء هضم الكربوهيدرات وترطيب الفم.';
+      fnEn = 'Secretes serous saliva rich in amylase to initiate carbohydrate digestion and lubricate the oral cavity.';
+      strAr = 'فصوص غدية خارجية الإفراز محاطة بمحفظة ليفية مرتبطة بغدة النكفية الرئيسية.';
+      strEn = 'Exocrine serous acinar lobules encapsulated adjacent to the main parotid gland.';
+    } else if (layerId === 'muscular') {
+      locAr = 'ضمن الجهاز العضلي الهيكلي، متصلة بالعظام والأربطة المحيطة.';
+      locEn = 'Within the musculoskeletal compartment anchored to neighboring bone and fascia.';
+      fnAr = 'توليد قوى الانقباض لتحريك المفاصل القريبة وتثبيت وضعية الجسم أثناء الحركة.';
+      fnEn = 'Generates contractile tension to articulate adjacent joints and stabilize posture.';
+      strAr = 'حزم من الألياف العضلية المخططة الإرادية محاطة بأغلفة ليفية وغنية بالتروية الدموية.';
+      strEn = 'Bundles of striated voluntary myofibers wrapped in epimysium/perimysium with dense capillary supply.';
+    } else if (layerId === 'ligaments') {
+      locAr = 'يمتد بين العظام أو يحيط بالمفاصل والأوتار القريبة.';
+      locEn = 'Spans between neighboring bones or stabilizes adjacent joints and tendons.';
+      fnAr = 'تثبيت المفاصل ومنع الحركة الزائدة وتوزيع القوى الميكانيكية أثناء النشاط.';
+      fnEn = 'Stabilizes joints, prevents excessive range of motion, and transmits mechanical load.';
+      strAr = 'نسيج ضام ليفي كثيف منظم غني بألياف الكولاجين من النوع الأول.';
+      strEn = 'Dense regular connective tissue rich in tightly aligned Type I collagen fibers.';
+    } else if (layerId === 'nervous') {
+      locAr = 'يتفرع ضمن مسار الجهاز العصبي نحو العضلات أو الجلد أو الأعضاء المستهدفة.';
+      locEn = 'Courses along the peripheral or cranial neural pathway toward its target territory.';
+      fnAr = 'نقل الإشارات الحسية أو الحركية بسرعة عالية للتنسيق بين الدماغ وأنسجة الجسم.';
+      fnEn = 'Transmits sensory and/or motor action potentials for rapid neural coordination.';
+      strAr = 'حزم محاور عصبية مغلفة بغمد الميالين وغلاف النسيج الضام العصبي (Epineurium).';
+      strEn = 'Fascicles of myelinated and unmyelinated axons bound by connective tissue sheaths (epineurium).';
+    }
+
+    const parentOrgan = allOrgans.find((o) => o.system_id === sysId && o.model_3d && o.model_3d.available) || null;
+    return {
+      id: 'node_' + normalizeMeshName(rawMeshName).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''),
+      system_id: sysId,
+      isSynthesizedNode: true,
+      rawNodeName: rawMeshName,
+      name_ar: nameAr,
+      name_en: cleanEn + sideEn,
+      description_ar: `تركيب تشريحي مستقل ضمن أطلس Z-Anatomy الثلاثي الأبعاد (${cleanEn}${sideEn})؛ يمثل جزءاً فعلياً قابلاً للاستكشاف والعزل بدقة.`,
+      description_en: `Independent 3D anatomical structure from the Z-Anatomy atlas (${cleanEn}${sideEn}); selectable and inspectable in situ.`,
+      location_ar: locAr,
+      location_en: locEn,
+      function_ar: fnAr,
+      function_en: fnEn,
+      structure_ar: strAr,
+      structure_en: strEn,
+      substructures: [],
+      related_system_ids: parentOrgan ? [parentOrgan.system_id] : [],
+      model_3d: { available: true, layer: layerId, mesh_names: [rawMeshName] },
+      sources: [
+        { title: 'Z-Anatomy Open 3D Atlas / Terminologia Anatomica (TA2)', url: 'https://www.z-anatomy.com/' },
+        { title: "Gray's Anatomy (42nd Edition)", url: 'https://www.elsevier.com/' }
+      ]
+    };
+  }
+
   window.HumanAnatomyDB = {
     ensureLoaded,
     loadCustomDataset,
@@ -340,6 +561,7 @@
     getOrganById: (id) => organsById.get(id) || null,
     getRelationshipsForOrgan: (id) => relationsByOrganId.get(id) || [],
     findOrganByMeshName,
+    resolveMeshScientificCard,
     normalizeMeshName,
     searchOrgans,
     getStats

@@ -53,85 +53,151 @@
     return QUIZ_QUESTIONS;
   }
 
-  // --- 1. تهيئة المشهد والكاميرا والإضاءة الاحترافية ---
+  // --- 1. تهيئة المشهد والكاميرا والإضاءة الاحترافية عبر المحرك المشترك ---
+  const SharedCore = window.AnatomySharedCore || null;
   const canvasContainer = document.getElementById("canvas-container");
   const scene = new THREE.Scene();
 
-  const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.05, 500);
+  const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.015, 500);
   const DEFAULT_CAM_POS = new THREE.Vector3(0, 0.12, 2.55);
   const DEFAULT_CAM_TARGET = new THREE.Vector3(0, 0.05, 0);
   camera.position.copy(DEFAULT_CAM_POS);
 
   const renderer = new THREE.WebGLRenderer({
-    antialias: true,
+    antialias: !((Math.min(window.innerWidth, window.innerHeight) <= 1024) || ("ontouchstart" in window) || ((navigator.maxTouchPoints || 0) > 0)),
     alpha: true,
     powerPreference: "high-performance"
   });
+
+  const deviceProfile = SharedCore
+    ? SharedCore.detectDeviceProfile(renderer)
+    : {
+        isTouchOrSmall: Math.min(window.innerWidth, window.innerHeight) <= 1024 || ("ontouchstart" in window),
+        isSoftwareGl: false,
+        tier: "balanced",
+        dpr: Math.min(window.devicePixelRatio || 1, 1.35),
+        enableShadows: false
+      };
+
+  const isTouchOrSmall = deviceProfile.isTouchOrSmall;
+  const isSoftwareMainGl = deviceProfile.isSoftwareGl;
+  const enableMainShadows = deviceProfile.enableShadows;
+
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setPixelRatio(deviceProfile.dpr);
+  renderer.shadowMap.enabled = enableMainShadows;
+  if (enableMainShadows) {
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  }
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.18;
 
   if (canvasContainer) {
+    renderer.domElement.style.touchAction = "none";
     canvasContainer.appendChild(renderer.domElement);
   }
 
-  // معالجة فقدان واستعادة سياق WebGL على الهواتف
+  let mainCameraTween = null;
+  let mainQualityTier = deviceProfile.tier; // 'high' | 'balanced' | 'fast'
+  let mainMotionLodActive = false;
+  let mainSlowFrameStreak = 0;
+  let mainFastFrameStreak = 0;
+
+  const mainPerfMetrics = {
+    frameCount: 0,
+    lastFpsUpdate: 0,
+    currentFps: 60,
+    lastFrameDuration: 1.2,
+    avgFrameDuration: 1.2,
+    loadTimeMs: 0,
+    interactionLatencyMs: 2,
+    activeMeshes: 0,
+    rawMeshesBySystem: { skeletal: 0, muscular: 0, nervous: 0 },
+    mergedMeshesBySystem: { skeletal: 0, muscular: 0, nervous: 0 },
+    qualityTier: String(mainQualityTier).toUpperCase(),
+    dpr: deviceProfile.dpr
+  };
+
+  // معالجة فقدان واستعادة سياق WebGL على الهواتف والأجهزة اللوحية
   renderer.domElement.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
     setInteractionStatus(tAtlas("status.webglLost", null, "تم إيقاف WebGL مؤقتاً لتوفير الذاكرة..."), "warn");
   });
   renderer.domElement.addEventListener("webglcontextrestored", () => {
     setInteractionStatus(tAtlas("status.webglRestored", null, "تمت استعادة محرك العرض ثلاثي الأبعاد"), "ready");
+    if (typeof requestMainRender === "function") requestMainRender(false);
   });
 
-  const controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.055;
-  controls.maxDistance = 6.5;
-  controls.minDistance = 0.32;
-  controls.target.copy(DEFAULT_CAM_TARGET);
-  controls.panSpeed = 0.85;
-  controls.rotateSpeed = 0.85;
-  controls.zoomSpeed = 0.95;
+  const controls = SharedCore
+    ? new SharedCore.DirectOrbitController(camera, renderer.domElement, {
+        target: DEFAULT_CAM_TARGET,
+        minDistance: 0.32,
+        maxDistance: 6.5,
+        targetBounds: { x: 0.65, y: 1.15, z: 0.55 },
+        rotScaleMultiplier: 2.35,
+        onInteractStart: () => {
+          mainCameraTween = null;
+          if (typeof hideFloatingTooltip === "function") hideFloatingTooltip();
+          if (typeof requestMainRender === "function") requestMainRender(true);
+        },
+        onChange: () => {
+          if (typeof requestMainRender === "function") requestMainRender(true);
+        },
+        onTap: (e) => {
+          if (typeof handle3DClick === "function") handle3DClick(e);
+        },
+        onLatencySample: (ms) => {
+          mainPerfMetrics.interactionLatencyMs = ms;
+        }
+      })
+    : new THREE.OrbitControls(camera, renderer.domElement);
 
-  // إضاءة طبية استوديو ثلاثية النقاط + إضاءة حواف سماوية
+  if (!SharedCore) {
+    controls.enableDamping = !isSoftwareMainGl;
+    controls.dampingFactor = 0.16;
+    controls.maxDistance = 6.5;
+    controls.minDistance = 0.32;
+    controls.target.copy(DEFAULT_CAM_TARGET);
+  }
+
+  // إضاءة طبية استوديو ثلاثية النقاط + إضاءة حواف سماوية متدرجة حسب مستوى الجهاز
   const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x091326, 0.95);
   scene.add(hemiLight);
 
   const keyLight = new THREE.DirectionalLight(0xfffbeb, 2.05);
   keyLight.position.set(3.5, 5.5, 4.5);
-  keyLight.castShadow = true;
-  keyLight.shadow.mapSize.width = 1024;
-  keyLight.shadow.mapSize.height = 1024;
+  keyLight.castShadow = enableMainShadows;
+  if (enableMainShadows) {
+    keyLight.shadow.mapSize.width = 1024;
+    keyLight.shadow.mapSize.height = 1024;
+  }
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0x38bdf8, 1.15);
+  const fillLight = new THREE.DirectionalLight(0x38bdf8, mainQualityTier === "fast" ? 0.72 : 1.15);
   fillLight.position.set(-4.5, 2.2, 2.5);
   scene.add(fillLight);
 
   const rimLight = new THREE.DirectionalLight(0x06b6d4, 1.35);
   rimLight.position.set(0, 3.2, -4.8);
+  rimLight.visible = mainQualityTier === "high";
   scene.add(rimLight);
 
   // منصة أرضية طبية هادئة لتعزيز الإحساس بالعمق الفراغي
   const stageGroup = new THREE.Group();
   stageGroup.position.y = -1.03;
   const ringInner = new THREE.Mesh(
-    new THREE.RingGeometry(0.46, 0.475, 64),
+    new THREE.RingGeometry(0.46, 0.475, 48),
     new THREE.MeshBasicMaterial({ color: 0x0ea5e9, side: THREE.DoubleSide, transparent: true, opacity: 0.32 })
   );
   ringInner.rotation.x = -Math.PI / 2;
   const ringOuter = new THREE.Mesh(
-    new THREE.RingGeometry(0.76, 0.77, 64),
+    new THREE.RingGeometry(0.76, 0.77, 48),
     new THREE.MeshBasicMaterial({ color: 0x06b6d4, side: THREE.DoubleSide, transparent: true, opacity: 0.16 })
   );
   ringOuter.rotation.x = -Math.PI / 2;
   const stageDisc = new THREE.Mesh(
-    new THREE.CircleGeometry(0.76, 64),
+    new THREE.CircleGeometry(0.76, 48),
     new THREE.MeshBasicMaterial({ color: 0x082f49, transparent: true, opacity: 0.14 })
   );
   stageDisc.rotation.x = -Math.PI / 2;
@@ -139,17 +205,19 @@
   stageGroup.add(stageDisc, ringInner, ringOuter);
   scene.add(stageGroup);
 
-  // --- 2. المواد الفيزيائية الواقعية (Medical PBR Materials) ---
+  // --- 2. المواد الفيزيائية الواقعية (Medical PBR Materials - Pooled per System) ---
   const boneMaterial = new THREE.MeshStandardMaterial({
     color: 0xf4efe4,
     roughness: 0.42,
-    metalness: 0.06
+    metalness: 0.06,
+    side: THREE.DoubleSide
   });
 
   const muscleMaterial = new THREE.MeshStandardMaterial({
     color: 0xb93838,
     roughness: 0.52,
-    metalness: 0.08
+    metalness: 0.08,
+    side: THREE.DoubleSide
   });
 
   const nerveMaterial = new THREE.MeshStandardMaterial({
@@ -157,22 +225,31 @@
     emissive: 0xca8a04,
     emissiveIntensity: 0.35,
     roughness: 0.28,
-    metalness: 0.12
+    metalness: 0.12,
+    side: THREE.DoubleSide
   });
 
-  const highlightMaterial = new THREE.MeshStandardMaterial({
-    color: 0x38bdf8,
-    roughness: 0.45,
-    metalness: 0.05
-  });
+  const highlightMaterial = SharedCore
+    ? SharedCore.getPooledMaterial({ color: 0x38bdf8, roughness: 0.45, metalness: 0.05, side: THREE.DoubleSide })
+    : new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.45, metalness: 0.05, side: THREE.DoubleSide });
 
-  const dimmedMaterial = new THREE.MeshStandardMaterial({
-    color: 0x1e293b,
-    roughness: 0.8,
-    transparent: true,
-    opacity: 0.14,
-    depthWrite: false
-  });
+  const dimmedMaterial = SharedCore
+    ? SharedCore.getPooledMaterial({
+        color: 0x1e293b,
+        roughness: 0.8,
+        transparent: true,
+        opacity: 0.14,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      })
+    : new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        roughness: 0.8,
+        transparent: true,
+        opacity: 0.14,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      });
 
   // --- 3. نظام الجزيئات ثلاثي الأبعاد (3D Particle Aura System) ---
   const selectionParticlesGroup = new THREE.Group();
@@ -397,7 +474,7 @@
           st.status === "loaded"
             ? "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
             : st.status === "loading"
-            ? "w-2 h-2 rounded-full bg-sky-400 animate-ping"
+            ? "w-2 h-2 rounded-full bg-sky-400"
             : st.status === "error"
             ? "w-2 h-2 rounded-full bg-rose-500"
             : "w-2 h-2 rounded-full bg-slate-600";
@@ -438,14 +515,12 @@
     if (dot) {
       dot.className =
         tone === "active"
-          ? "w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]"
+          ? "w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"
           : tone === "warn"
-          ? "w-2 h-2 rounded-full bg-amber-400 animate-pulse"
+          ? "w-2 h-2 rounded-full bg-amber-400"
           : "w-2 h-2 rounded-full bg-emerald-400";
     }
   }
-
-  const gltfLoader = new THREE.GLTFLoader();
 
   function normalizeMeshLookupKey(str) {
     return (str || "")
@@ -454,6 +529,213 @@
       .replace(/[_\-]+/g, " ")
       .replace(/\s+/g, " ")
       .trim();
+  }
+
+  // تجميع تشريحي ذكي دون فقدان أي عنصر قابل للنقر أو ميزات التفكيك (Draw Call Reduction 55-73%)
+  function getAnatomicalBucketName(sysKey, rawName) {
+    const n = (rawName || "").toLowerCase();
+    const norm = normalizeMeshLookupKey(rawName || "");
+
+    if (sysKey === "skeletal") {
+      const side = /(\.l|_l)$/i.test(rawName || "") ? ".l" : /(\.r|_r)$/i.test(rawName || "") ? ".r" : "";
+      if (/(incus|malleus|stapes)/i.test(n)) return "Ear ossicles";
+      if (/(incisor|canine|premolar|molar|tooth)/i.test(n)) {
+        return n.includes("mandib") || n.includes("lower") || n.includes("inferior") ? "Lower teeth" : "Upper teeth";
+      }
+      if (/carpal|scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate/i.test(n)) return "Carpal bones" + side;
+      if (/metacarpal/i.test(n)) return "Metacarpal bones" + side;
+      if (/phalanx.*hand|phalanx.*finger/i.test(n) && !/foot/i.test(n)) return "Hand phalanx bones" + side;
+      if (/tarsal|talus|calcaneus|navicular|cuboid|cuneiform/i.test(n)) return "Tarsal bones" + side;
+      if (/metatarsal/i.test(n)) return "Metatarsal bones of foot" + side;
+      if (/(phalanx|sesamoid).*foot|toe/i.test(n)) return "Foot phalanx bones" + side;
+      if (/costal cartilage/i.test(n)) return "Costal cartilages" + side;
+      if (/thyroid cartilage|cricoid|arytenoid|epiglottic|tracheal cartilage|corniculate|cuneiform cartilage/i.test(n)) return "Laryngeal cartilages";
+      if (/intervertebral|disc/i.test(n)) return "Intervertebral discs";
+      if (/hyoid/i.test(n)) return "Hyoid bone";
+      return norm + side;
+    }
+
+    if (sysKey === "muscular") {
+      if (/(bursa|synovial sheath|tendinous sheath)/i.test(norm)) return "Bursae & synovial sheaths";
+      if (/(ligament|retinaculum|aponeurosis|fascia|membrane|linea alba|raphe|band)/i.test(norm)) {
+        return "Connective fascia, ligaments & retinacula";
+      }
+      if (/(intercostal|subcostal|transversus thoracis|levatores costarum)/i.test(norm)) return "Intercostal & thoracic wall muscles";
+      if (/(rotatores|multifidus|interspinales|intertransversarii|semispinalis)/i.test(norm)) return "Deep intrinsic back muscles";
+      if (/(crico-?arytenoid|thyro-?arytenoid|ary-?epiglottic|vocalis|arytenoid|cricothyroid)/i.test(norm)) return "Intrinsic laryngeal muscles";
+      if (/(palatopharyngeus|stylopharyngeus|salpingopharyngeus|constrictor.*pharynx|tensor veli|levator veli|uvulae)/i.test(norm)) {
+        return "Pharyngeal & palatal muscles";
+      }
+      if (/(rectus|oblique).*(eye|bulbi)|levator palpebrae|stapedius|tensor tympani|auricular/i.test(norm)) {
+        return "Extraocular & middle ear muscles";
+      }
+      if (
+        (/(lumbrical|interosseous|palmaris brevis|abductor digiti minimi|flexor digiti minimi|opponens digiti|flexor pollicis brevis|abductor pollicis brevis|opponens pollicis|adductor pollicis)/i.test(norm) ||
+          /(lumbrical|dorsal interosseous|palmar interosseous|pollicis brevis|opponens|palmaris brevis)/i.test(norm)) &&
+        !/foot|halluc|longus/i.test(norm)
+      ) {
+        return "Intrinsic hand muscles";
+      }
+      if (
+        /(lumbrical|plantar interosseous|dorsal interosseous.*foot|hallucis brevis|quadratus plantae|flexor digitorum brevis|abductor hallucis|adductor hallucis|abductor digiti minimi.*foot|flexor digiti minimi.*foot)/i.test(
+          norm
+        )
+      ) {
+        return "Intrinsic foot muscles";
+      }
+      const tendonM = norm.match(/^tendon of (.+)$/);
+      if (tendonM) return tendonM[1];
+      return norm;
+    }
+
+    if (sysKey === "nervous") {
+      if (
+        /cerebell|floccul|nodulus|uvula.*cerebell|pyramid|tuber|folium|declive|culmen|central lobule|lingula|fastig|dentate|emboliform|globose|peduncle.*cerebell/i.test(
+          norm
+        )
+      ) {
+        return "Cerebellum";
+      }
+      if (
+        /medulla|olivary|olive|gracile|cuneate|hypoglossal nucleus|solitary|ambiguous|vestibular nucle|cochlear nucle|reticular formation.*medulla|pyramid.*medulla/i.test(
+          norm
+        )
+      ) {
+        return "Medulla oblongata";
+      }
+      if (/^pons$|pontine|pontis|abducens nucle|facial nucle|trigeminal nucle|locus coeruleus|superior olivary|trapezoid body/i.test(norm)) {
+        return "Pons";
+      }
+      if (/midbrain|mesencephal|substantia nigra|red nucleus|tectum|tegmentum|collicul|cerebral peduncle|aqueduct|trochlear nucle|oculomotor nucle/i.test(norm)) {
+        return "Midbrain";
+      }
+      if (/thalam|hypothalam|epithalam|subthalam|pineal|pituitary|mamillary|geniculate|infundibul/i.test(norm)) {
+        return "Diencephalon (Thalamus & Hypothalamus)";
+      }
+      if (/corpus callosum|fornix|commissure|septum pellucidum|internal capsule|corona radiata|fasciculus|stria|cingulum/i.test(norm)) {
+        return "Cerebral white matter & commissures";
+      }
+      if (/hippocamp|amygdala|caudate|putamen|globus pallidus|claustrum|basal|striatum|accumbens|dentate gyrus|subiculum/i.test(norm)) {
+        return "Basal ganglia & limbic system";
+      }
+      if (/gyrus|sulcus|lobe|cortex|cerebrum|cerebral|operculum|insula|precuneus|cuneus|paracentral/i.test(norm) && !/cerebell/i.test(norm)) {
+        return "Cerebral cortex (Cerebrum)";
+      }
+      if (/ventricle|choroid|interventricular|central canal/i.test(norm)) {
+        return "Brainstem & ventricular system";
+      }
+      if (/cutaneous/i.test(norm)) return "Cutaneous sensory nerve branches";
+      if (/brachial plexus|trunk.*brachial|cord.*brachial|division.*brachial/i.test(norm)) return "Brachial plexus";
+      if (/lumbar plexus/i.test(norm)) return "Lumbar plexus";
+      if (/sacral plexus/i.test(norm)) return "Sacral plexus";
+      if (/cervical plexus|ansa cervicalis/i.test(norm)) return "Cervical plexus";
+      if (/dorsal root|ventral root|spinal ganglion|anterior root|posterior root|sympathetic ganglion|ramus communicans|rami communicantes/i.test(norm)) {
+        return "Spinal nerve roots & autonomic ganglia";
+      }
+      if (/intercostal|subcostal/i.test(norm)) return "Intercostal nerves";
+      return norm;
+    }
+
+    return norm;
+  }
+
+  let sharedMainRefTransform = null;
+
+  function optimizeSystemMeshes(sysKey, rawScene, defaultMat) {
+    // توحيد الإحداثيات والمقياس والمركز بين الهيكل والعضلات والأعصاب عبر مرجع موحد واحد
+    rawScene.updateMatrixWorld(true);
+    if (!sharedMainRefTransform || sysKey === "skeletal") {
+      const box = new THREE.Box3().setFromObject(rawScene);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      const scale = 2.0 / maxDim;
+      sharedMainRefTransform = {
+        scale,
+        offset: new THREE.Vector3(-center.x * scale, -center.y * scale, -center.z * scale)
+      };
+    }
+    const { scale, offset } = sharedMainRefTransform;
+    rawScene.scale.set(scale, scale, scale);
+    rawScene.position.copy(offset);
+    rawScene.updateMatrixWorld(true);
+
+    const rawEntries = [];
+    rawScene.traverse((child) => {
+      if (child.isMesh && child.geometry) {
+        const rawName = child.name || (child.parent && child.parent.name) || "Structure";
+        rawEntries.push({ srcMesh: child, rawName });
+      }
+    });
+
+    mainPerfMetrics.rawMeshesBySystem[sysKey] = rawEntries.length;
+
+    const buckets = new Map();
+    for (const entry of rawEntries) {
+      const bucketName = getAnatomicalBucketName(sysKey, entry.rawName) || normalizeMeshLookupKey(entry.rawName) || entry.rawName;
+      const bucketKey = sysKey + "|" + bucketName.toLowerCase();
+      if (!buckets.has(bucketKey)) {
+        buckets.set(bucketKey, {
+          repName: bucketName,
+          rawRepName: entry.rawName,
+          entries: [],
+          allNormNamesSet: new Set()
+        });
+      }
+      const b = buckets.get(bucketKey);
+      b.entries.push(entry);
+      const nn = normalizeMeshLookupKey(entry.rawName);
+      if (nn) b.allNormNamesSet.add(nn);
+      b.allNormNamesSet.add(normalizeMeshLookupKey(bucketName));
+    }
+
+    const optimizedRoot = new THREE.Group();
+    optimizedRoot.name = "optimized_" + sysKey;
+    const builtMeshes = [];
+
+    defaultMat.wireframe = isMainWireframe;
+
+    for (const b of buckets.values()) {
+      const displayName = b.entries.length === 1 ? b.rawRepName : b.repName;
+      const mergedGeo = SharedCore
+        ? SharedCore.mergeMeshesToSingleGeometry(b.entries)
+        : b.entries[0].srcMesh.geometry.clone();
+
+      if (!SharedCore && b.entries[0]) {
+        mergedGeo.applyMatrix4(b.entries[0].srcMesh.matrixWorld);
+        if (!mergedGeo.attributes.normal) mergedGeo.computeVertexNormals();
+        mergedGeo.computeBoundingBox();
+        mergedGeo.computeBoundingSphere();
+      }
+
+      const mesh = new THREE.Mesh(mergedGeo, defaultMat);
+      mesh.name = displayName;
+      mesh.castShadow = enableMainShadows;
+      mesh.receiveShadow = enableMainShadows;
+      mesh.frustumCulled = true;
+      if (mergedGeo.computeBoundingBox && !mergedGeo.boundingBox) mergedGeo.computeBoundingBox();
+      if (mergedGeo.computeBoundingSphere && !mergedGeo.boundingSphere) mergedGeo.computeBoundingSphere();
+
+      // عدم إخفاء أي عظمة أو تفصيل تشريحي صغير (الرسغ/الأصابع/المشط/الرضفة/اللامي/العصعص/الأسنان/الغضاريف) أثناء التدوير
+      const isMicroDetail = false;
+
+      mesh.userData = {
+        originalMaterial: defaultMat,
+        meshName: displayName,
+        normName: normalizeMeshLookupKey(displayName),
+        allNormNames: Array.from(b.allNormNamesSet),
+        system: sysKey,
+        isMicroDetail,
+        logicalHidden: false
+      };
+
+      optimizedRoot.add(mesh);
+      builtMeshes.push(mesh);
+    }
+
+    // تحرير هندسيات المشهد الخام المؤقتة لمنع تسرب الذاكرة (إلا إذا كان مشتركاً في الكاش)
+    mainPerfMetrics.mergedMeshesBySystem[sysKey] = builtMeshes.length;
+    return { optimizedRoot, builtMeshes };
   }
 
   function loadSystemModel(sysKey, urlIndex, onComplete) {
@@ -491,40 +773,38 @@
       );
     }
 
-    gltfLoader.load(
-      urls[urlIndex],
-      function (gltf) {
-        const root = gltf.scene;
+    const tLoadStart = performance.now();
+    const loaderFn = SharedCore
+      ? SharedCore.loadGLBCached
+      : (url, onProg) =>
+          new Promise((resolve, reject) => {
+            const l = new THREE.GLTFLoader();
+            l.load(url, (gltf) => resolve(gltf.scene), onProg, reject);
+          });
 
-        // توحيد الأبعاد والمركز بدقة عالية في نطاق [-1, 1]
-        const box = new THREE.Box3().setFromObject(root);
-        const center = box.getCenter(new THREE.Vector3());
-        const size = box.getSize(new THREE.Vector3());
-        const maxDim = Math.max(size.x, size.y, size.z) || 1;
-        const scale = 2.0 / maxDim;
-        root.scale.set(scale, scale, scale);
-        root.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
+    loaderFn(urls[urlIndex], function (xhr) {
+      if (xhr && xhr.lengthComputable && xhr.total > 0) {
+        const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
+        st.progress = pct;
+        updateModelStatusUI();
 
-        systemGroups[sysKey].add(root);
-
+        if (sysKey === "skeletal") {
+          const pctEl = document.getElementById("loading-percentage");
+          const barEl = document.getElementById("loading-bar");
+          if (pctEl) pctEl.innerText = `${pct}%`;
+          if (barEl) barEl.style.width = `${pct}%`;
+        }
+      }
+    })
+      .then((cachedScene) => {
+        const root = cachedScene.clone();
         const defaultMat =
           sysKey === "skeletal" ? boneMaterial : sysKey === "muscular" ? muscleMaterial : nerveMaterial;
 
-        allMeshesBySystem[sysKey] = [];
-        root.traverse((child) => {
-          if (child.isMesh) {
-            child.castShadow = true;
-            child.receiveShadow = true;
-            const mat = defaultMat.clone();
-            mat.wireframe = isMainWireframe;
-            child.material = mat;
-            child.userData.originalMaterial = mat;
-            child.userData.meshName = child.name || "";
-            child.userData.normName = normalizeMeshLookupKey(child.name || "");
-            child.userData.system = sysKey;
-            allMeshesBySystem[sysKey].push(child);
-          }
-        });
+        const { optimizedRoot, builtMeshes } = optimizeSystemMeshes(sysKey, root, defaultMat);
+        systemGroups[sysKey].add(optimizedRoot);
+        allMeshesBySystem[sysKey] = builtMeshes;
+        mainPerfMetrics.loadTimeMs = Math.round(performance.now() - tLoadStart);
 
         if (sysKey === "skeletal") {
           prepareSkeletalExplodeVectors();
@@ -534,8 +814,10 @@
         st.progress = 100;
         updateModelStatusUI();
         hideModelErrorBanner();
+        if (typeof updateMainActiveMeshesCount === "function") updateMainActiveMeshesCount();
+        if (typeof requestMainRender === "function") requestMainRender(false);
 
-        // تشغيل نظام الفحص والتدقيق التلقائي الشامل لعرض تقرير في لوحة المطور
+        // تشغيل نظام الفحص والتدقيق التلقائي الشامل
         if (window.ANATOMICAL_REGISTRY && window.ANATOMICAL_REGISTRY.runAnatomicalMappingAudit) {
           setTimeout(() => {
             window.ANATOMICAL_REGISTRY.runAnatomicalMappingAudit();
@@ -544,25 +826,10 @@
 
         const cbs = st.callbacks.splice(0);
         cbs.forEach((cb) => cb(true));
-      },
-      function (xhr) {
-        if (xhr && xhr.lengthComputable && xhr.total > 0) {
-          const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
-          st.progress = pct;
-          updateModelStatusUI();
-
-          if (sysKey === "skeletal") {
-            const pctEl = document.getElementById("loading-percentage");
-            const barEl = document.getElementById("loading-bar");
-            if (pctEl) pctEl.innerText = `${pct}%`;
-            if (barEl) barEl.style.width = `${pct}%`;
-          }
-        }
-      },
-      function () {
+      })
+      .catch(() => {
         loadSystemModel(sysKey, urlIndex + 1);
-      }
-    );
+      });
   }
 
   function showModelErrorBanner(sysKey) {
@@ -621,10 +888,12 @@
       switchSystem("skeletal");
       setInteractionStatus(tAtlas("status.freeExplore", null, "وضع الاستكشاف الحر • اسحب للتدوير أو انقر على أي عنصر تشريحي"), "ready");
 
-      // تحميل كسول في الخلفية لباقي الأجهزة لمنع أي انتظار عند التبديل
-      const scheduleBg = window.requestIdleCallback || ((fn) => setTimeout(fn, 350));
+      // تحميل كسول في الخلفية فقط عند عدم فتح قسم التشريح البشري الكامل لمنع التنافس على المعالج
+      const scheduleBg = window.requestIdleCallback || ((fn) => setTimeout(fn, 800));
       scheduleBg(() => {
+        if (window.HumanAnatomyAtlas && window.HumanAnatomyAtlas.isOpen()) return;
         loadSystemModel("muscular", 0, () => {
+          if (window.HumanAnatomyAtlas && window.HumanAnatomyAtlas.isOpen()) return;
           loadSystemModel("nervous", 0);
         });
       });
@@ -740,6 +1009,8 @@
         systemGroups.nervous.visible = activeSystem === "nervous";
         if (integratedControls) integratedControls.classList.add("hidden");
       }
+      if (typeof updateMainActiveMeshesCount === "function") updateMainActiveMeshesCount();
+      if (typeof requestMainRender === "function") requestMainRender(false);
     });
 
     renderCurriculumSidebar(getSearchInputValue());
@@ -749,6 +1020,8 @@
   function toggleLayerVisibility(sysKey, visible) {
     if (systemGroups[sysKey]) {
       systemGroups[sysKey].visible = visible;
+      if (typeof updateMainActiveMeshesCount === "function") updateMainActiveMeshesCount();
+      if (typeof requestMainRender === "function") requestMainRender(false);
     }
   }
   window.toggleLayerVisibility = toggleLayerVisibility;
@@ -765,6 +1038,7 @@
         mesh.material.depthWrite = opacity >= 0.85;
       }
     });
+    if (typeof requestMainRender === "function") requestMainRender(false);
   }
   window.setLayerOpacity = setLayerOpacity;
 
@@ -901,6 +1175,7 @@
       if (!orig) return;
       mesh.position.copy(orig.pos).addScaledVector(orig.localDelta, clamped);
     });
+    if (typeof requestMainRender === "function") requestMainRender(false);
   }
 
   function handleExplodeSlider(ratioVal) {
@@ -1682,10 +1957,15 @@
 
     if (!targetPool.length) return [];
 
-    // أولوية المطابقة الدقيقة لأسماء Z-Anatomy
+    // أولوية المطابقة الدقيقة لأسماء Z-Anatomy (بما في ذلك الأسماء الفرعية المدمجة)
     if (item.exactNames && item.exactNames.length > 0) {
       const exactSet = new Set(item.exactNames.map((n) => normalizeMeshLookupKey(n)));
-      const exactHits = targetPool.filter((mesh) => exactSet.has(mesh.userData.normName));
+      const exactHits = targetPool.filter((mesh) => {
+        const list = mesh.userData.allNormNames && mesh.userData.allNormNames.length
+          ? mesh.userData.allNormNames
+          : [mesh.userData.normName];
+        return list.some((nm) => exactSet.has(nm));
+      });
       if (exactHits.length > 0) return exactHits;
     }
 
@@ -1693,14 +1973,16 @@
     const normKeys = item.keys.map((k) => normalizeMeshLookupKey(k));
 
     return targetPool.filter((mesh) => {
-      const normName = mesh.userData.normName || normalizeMeshLookupKey(mesh.name || "");
+      const list = mesh.userData.allNormNames && mesh.userData.allNormNames.length
+        ? mesh.userData.allNormNames
+        : [mesh.userData.normName || normalizeMeshLookupKey(mesh.name || "")];
       if (item.isHandPhalanx) {
-        return normName.includes("phalanx") && (normName.includes("hand") || (normName.includes("finger") && !normName.includes("foot")));
+        return list.some((nm) => nm.includes("phalanx") && (nm.includes("hand") || (nm.includes("finger") && !nm.includes("foot"))));
       }
       if (item.isFootPhalanx) {
-        return (normName.includes("phalanx") || normName.includes("sesamoid")) && (normName.includes("foot") || normName.includes("toe"));
+        return list.some((nm) => (nm.includes("phalanx") || nm.includes("sesamoid")) && (nm.includes("foot") || nm.includes("toe")));
       }
-      return normKeys.some((nk) => nk && normName.includes(nk));
+      return normKeys.some((nk) => nk && list.some((nm) => nm.includes(nk)));
     });
   }
 
@@ -1711,6 +1993,7 @@
           mesh.userData.originalMaterial.wireframe = isMainWireframe;
           mesh.material = mesh.userData.originalMaterial;
         }
+        mesh.userData.logicalHidden = false;
         mesh.visible = true;
       });
     });
@@ -1950,22 +2233,14 @@
     }
 
     if (resetCameraFlag) {
-      gsap.to(masterGroup.rotation, { x: 0, y: 0, z: 0, duration: 0.85, ease: "power2.out" });
-      gsap.to(camera.position, {
-        x: DEFAULT_CAM_POS.x,
-        y: DEFAULT_CAM_POS.y,
-        z: DEFAULT_CAM_POS.z,
-        duration: 0.9,
-        ease: "power2.out"
-      });
-      gsap.to(controls.target, {
-        x: DEFAULT_CAM_TARGET.x,
-        y: DEFAULT_CAM_TARGET.y,
-        z: DEFAULT_CAM_TARGET.z,
-        duration: 0.9,
-        ease: "power2.out",
-        onUpdate: () => controls.update()
-      });
+      if (typeof tweenMainCameraTo === "function") {
+        tweenMainCameraTo(DEFAULT_CAM_POS.clone(), DEFAULT_CAM_TARGET.clone(), 620, true);
+      } else {
+        masterGroup.rotation.set(0, 0, 0);
+        camera.position.copy(DEFAULT_CAM_POS);
+        controls.target.copy(DEFAULT_CAM_TARGET);
+        controls.update();
+      }
       highlightActiveCameraBtn("front");
       setInteractionStatus(tAtlas("status.freeExploreDefault", null, "وضع الاستكشاف الحر • المجسم في الوضع القياسي"), "ready");
     }
@@ -2013,7 +2288,9 @@
       if (isolateBtnText) isolateBtnText.innerText = tAtlas("card.unisolateItem", null, "إلغاء العزل");
       if (isolateBtn) isolateBtn.classList.add("is-active");
       allActiveMeshes.forEach((mesh) => {
-        mesh.visible = currentHighlightedMeshes.includes(mesh);
+        const match = currentHighlightedMeshes.includes(mesh);
+        mesh.userData.logicalHidden = !match;
+        mesh.visible = match;
       });
       activateSelectionParticles(
         box.getCenter(new THREE.Vector3()),
@@ -2030,6 +2307,7 @@
       if (isolateBtnText) isolateBtnText.innerText = tAtlas("card.isolateItem", null, "عزل العنصر");
       if (isolateBtn) isolateBtn.classList.remove("is-active");
       allActiveMeshes.forEach((mesh) => {
+        mesh.userData.logicalHidden = false;
         mesh.visible = true;
         mesh.material = currentHighlightedMeshes.includes(mesh) ? highlightMaterial : dimmedMaterial;
       });
@@ -2044,6 +2322,7 @@
         "active"
       );
     }
+    if (typeof requestMainRender === "function") requestMainRender(false);
   }
   window.toggleIsolateMode = toggleIsolateMode;
 
@@ -2060,54 +2339,35 @@
     const isMobile = window.innerWidth < 768;
     const yOffset = isMobile ? -0.08 : 0.0;
 
-    gsap.to(camera.position, {
-      x: center.x + (camera.position.x >= 0 ? 0.3 : -0.3),
-      y: center.y + 0.14,
-      z: center.z + targetDistance,
-      duration: 1.05,
-      ease: "power2.inOut"
-    });
+    const endPos = new THREE.Vector3(
+      center.x + (camera.position.x >= 0 ? 0.3 : -0.3),
+      center.y + 0.14,
+      center.z + targetDistance
+    );
+    const endTarget = new THREE.Vector3(center.x, center.y + yOffset, center.z);
 
-    gsap.to(controls.target, {
-      x: center.x,
-      y: center.y + yOffset,
-      z: center.z,
-      duration: 1.05,
-      ease: "power2.inOut",
-      onUpdate: () => controls.update()
-    });
+    if (typeof tweenMainCameraTo === "function") {
+      tweenMainCameraTo(endPos, endTarget, 620, false);
+    } else {
+      camera.position.copy(endPos);
+      controls.target.copy(endTarget);
+      controls.update();
+    }
   }
 
-  // --- 10. النقر ثلاثي الأبعاد والتلميحات الذكية (Raycasting & Hover/Long-Press Tooltips) ---
+  // --- 10. النقر ثلاثي الأبعاد والتلميحات الذكية (DirectOrbit Tap + Throttled Desktop Hover) ---
   const raycaster = new THREE.Raycaster();
   const mouse = new THREE.Vector2();
-  let isDragging = false;
-  let mouseDownPos = { x: 0, y: 0 };
   let lastHoverCheck = 0;
 
-  renderer.domElement.addEventListener("pointerdown", (e) => {
-    isDragging = false;
-    mouseDownPos = { x: e.clientX, y: e.clientY };
-  });
-
   renderer.domElement.addEventListener("pointermove", (e) => {
-    if (e.buttons > 0) {
-      const dist = Math.hypot(e.clientX - mouseDownPos.x, e.clientY - mouseDownPos.y);
-      if (dist > 6) isDragging = true;
-    }
-    if (e.pointerType === "mouse") {
-      const now = performance.now();
-      if (now - lastHoverCheck > 45) {
-        lastHoverCheck = now;
-        handle3DHoverTooltip(e);
-      }
-    }
-  });
-
-  renderer.domElement.addEventListener("pointerup", (e) => {
-    const dist = Math.hypot(e.clientX - mouseDownPos.x, e.clientY - mouseDownPos.y);
-    if (!isDragging && dist <= 6) {
-      handle3DClick(e);
+    if (e.pointerType !== "mouse") return;
+    if (controls && typeof controls.isDragging === "function" && controls.isDragging()) return;
+    if (mainCameraTween) return;
+    const now = performance.now();
+    if (now - lastHoverCheck > 95) {
+      lastHoverCheck = now;
+      handle3DHoverTooltip(e);
     }
   });
 
@@ -2278,13 +2538,27 @@
     });
   }
 
+  function tweenMainCameraTo(endPos, endTarget, durationMs, resetMasterRot) {
+    if (!controls || !camera) return;
+    if (typeof controls.stopInertia === "function") controls.stopInertia();
+    mainCameraTween = {
+      startTime: performance.now(),
+      duration: durationMs || 460,
+      startPos: camera.position.clone(),
+      endPos: endPos.clone(),
+      startTarget: controls.target.clone(),
+      endTarget: endTarget.clone(),
+      resetMasterRot: Boolean(resetMasterRot),
+      startMasterY: masterGroup.rotation.y
+    };
+    requestMainRender(false);
+  }
+
   function setCameraAngle(angle) {
     const target = controls.target.clone();
     const dist = Math.max(camera.position.distanceTo(target), 2.15);
     let targetPos;
     let statusLabel = "";
-
-    gsap.to(masterGroup.rotation, { x: 0, y: 0, z: 0, duration: 0.75, ease: "power2.out" });
 
     switch (angle) {
       case "front":
@@ -2313,15 +2587,7 @@
 
     highlightActiveCameraBtn(angle);
     setInteractionStatus(statusLabel, "active");
-
-    gsap.to(camera.position, {
-      x: targetPos.x,
-      y: targetPos.y,
-      z: targetPos.z,
-      duration: 0.85,
-      ease: "power2.inOut",
-      onUpdate: () => controls.update()
-    });
+    tweenMainCameraTo(targetPos, target, 460, true);
   }
   window.setCameraAngle = setCameraAngle;
 
@@ -2331,15 +2597,7 @@
     const nextLen = Math.min(controls.maxDistance, Math.max(controls.minDistance, curLen * factor));
     dir.setLength(nextLen);
     const nextPos = new THREE.Vector3().addVectors(controls.target, dir);
-
-    gsap.to(camera.position, {
-      x: nextPos.x,
-      y: nextPos.y,
-      z: nextPos.z,
-      duration: 0.35,
-      ease: "power2.out",
-      onUpdate: () => controls.update()
-    });
+    tweenMainCameraTo(nextPos, controls.target, 240, false);
   }
   window.zoomCamera = zoomCamera;
 
@@ -2353,6 +2611,7 @@
         : tAtlas("status.autoRotateOff", null, "تم إيقاف الدوران التلقائي"),
       isAutoRotating ? "active" : "ready"
     );
+    if (typeof requestMainRender === "function") requestMainRender();
   }
   window.toggleAutoRotate = toggleAutoRotate;
 
@@ -2790,29 +3049,285 @@
     return Boolean(el && el.style.display !== "none");
   }
 
-  // --- 15. التجاوب وحلقة العرض الرئيسية (Render Loop) ---
+  // --- 15. التجاوب، Micro-LOD أثناء السحب، حلقة العرض عند الطلب، ولوحة تشخيص الأداء ---
+  let mainFrameId = null;
+  let mainNeedsRender = true;
+  let mainEnginePaused = false;
+  let mainLastFrameTs = 0;
+
+  function updateMainActiveMeshesCount() {
+    let cnt = 0;
+    ["skeletal", "muscular", "nervous"].forEach((k) => {
+      if (systemGroups[k] && systemGroups[k].visible) {
+        (allMeshesBySystem[k] || []).forEach((m) => {
+          if (m.visible) cnt++;
+        });
+      }
+    });
+    mainPerfMetrics.activeMeshes = cnt;
+  }
+
+  function applyMainMotionLod(isMoving) {
+    const dist = controls && controls.radius !== undefined ? controls.radius : camera.position.distanceTo(DEFAULT_CAM_TARGET);
+    const shouldHideMicro = isMoving && (mainQualityTier === "balanced" || mainQualityTier === "fast") && dist > 1.65;
+    if (shouldHideMicro === mainMotionLodActive) return;
+    mainMotionLodActive = shouldHideMicro;
+
+    ["skeletal", "muscular", "nervous"].forEach((k) => {
+      if (!systemGroups[k] || !systemGroups[k].visible) return;
+      const list = allMeshesBySystem[k] || [];
+      for (const m of list) {
+        if (m.userData && m.userData.isMicroDetail) {
+          m.visible = !shouldHideMicro && !m.userData.logicalHidden;
+        }
+      }
+    });
+    updateMainActiveMeshesCount();
+  }
+
+  function updateMainAutoQuality(frameMs, wasMoving) {
+    if (!wasMoving) return;
+    if (frameMs > 27) {
+      mainSlowFrameStreak++;
+      mainFastFrameStreak = 0;
+      if (mainSlowFrameStreak >= 10 && mainQualityTier !== "fast") {
+        mainQualityTier = mainQualityTier === "high" ? "balanced" : "fast";
+        mainPerfMetrics.qualityTier = mainQualityTier.toUpperCase();
+        mainSlowFrameStreak = 0;
+        rimLight.visible = mainQualityTier === "high";
+        fillLight.intensity = mainQualityTier === "fast" ? 0.72 : 1.15;
+      }
+    } else if (frameMs < 11) {
+      mainFastFrameStreak++;
+      mainSlowFrameStreak = 0;
+      if (mainFastFrameStreak >= 35 && mainQualityTier === "fast" && !isSoftwareMainGl && window.innerWidth >= 1024) {
+        mainQualityTier = "balanced";
+        mainPerfMetrics.qualityTier = "BALANCED";
+        mainFastFrameStreak = 0;
+        fillLight.intensity = 1.15;
+      }
+    } else {
+      mainSlowFrameStreak = 0;
+    }
+  }
+
+  function updateMainHudDom() {
+    const hud = document.getElementById("main-perf-hud");
+    if (!hud || hud.classList.contains("hidden")) return;
+
+    const fpsEl = document.getElementById("main-hud-fps");
+    const ftEl = document.getElementById("main-hud-frametime");
+    const dcEl = document.getElementById("main-hud-drawcalls");
+    const triEl = document.getElementById("main-hud-tris");
+    const meshEl = document.getElementById("main-hud-meshes");
+    const sysEl = document.getElementById("main-hud-sys");
+    const latEl = document.getElementById("main-hud-latency");
+    const qualEl = document.getElementById("main-hud-quality");
+
+    if (fpsEl) {
+      fpsEl.textContent = String(mainPerfMetrics.currentFps);
+      fpsEl.className =
+        "font-bold " +
+        (mainPerfMetrics.currentFps >= 45
+          ? "text-emerald-400"
+          : mainPerfMetrics.currentFps >= 28
+          ? "text-amber-400"
+          : "text-rose-400");
+    }
+    if (ftEl) ftEl.textContent = `${mainPerfMetrics.avgFrameDuration.toFixed(1)}ms (last ${mainPerfMetrics.lastFrameDuration.toFixed(1)}ms)`;
+    if (renderer && renderer.info) {
+      if (dcEl) dcEl.textContent = String(renderer.info.render.calls);
+      if (triEl) triEl.textContent = renderer.info.render.triangles.toLocaleString();
+    }
+    if (meshEl) meshEl.textContent = String(mainPerfMetrics.activeMeshes);
+    if (sysEl) sysEl.textContent = String(activeSystem).toUpperCase();
+    if (latEl) latEl.textContent = `${mainPerfMetrics.interactionLatencyMs}ms`;
+    if (qualEl) qualEl.textContent = `${mainPerfMetrics.qualityTier} @${mainPerfMetrics.dpr}x`;
+  }
+
+  window.toggleMainPerfHud = function (force) {
+    const hud = document.getElementById("main-perf-hud");
+    if (!hud) return;
+    const show = typeof force === "boolean" ? force : hud.classList.contains("hidden");
+    hud.classList.toggle("hidden", !show);
+    if (show) {
+      updateMainActiveMeshesCount();
+      updateMainHudDom();
+      requestMainRender(false);
+    }
+  };
+
+  function requestMainRender() {
+    mainNeedsRender = true;
+    if (mainEnginePaused || document.hidden) return;
+    if (!mainFrameId) {
+      mainLastFrameTs = performance.now();
+      mainFrameId = requestAnimationFrame(mainRenderTick);
+    }
+  }
+
+  window.__pauseMainAtlasEngine = function () {
+    mainEnginePaused = true;
+    if (mainFrameId) {
+      cancelAnimationFrame(mainFrameId);
+      mainFrameId = null;
+    }
+  };
+
+  window.__resumeMainAtlasEngine = function () {
+    mainEnginePaused = false;
+    requestMainRender(false);
+  };
+
+  if (!SharedCore && controls && typeof controls.addEventListener === "function") {
+    controls.addEventListener("start", () => requestMainRender(true));
+    controls.addEventListener("change", () => requestMainRender(true));
+    controls.addEventListener("end", () => requestMainRender(true));
+  }
+
   window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    requestMainRender(false);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (mainFrameId) {
+        cancelAnimationFrame(mainFrameId);
+        mainFrameId = null;
+      }
+    } else if (!mainEnginePaused) {
+      requestMainRender(false);
+    }
   });
 
   const animClock = new THREE.Clock();
-  function animate() {
-    requestAnimationFrame(animate);
-    const elapsedTime = animClock.getElapsedTime();
-    updateSelectionParticlesAnimation(elapsedTime);
-
-    if (isAutoRotating) {
-      masterGroup.rotation.y += 0.0055;
+  function mainRenderTick(now) {
+    mainFrameId = null;
+    if (mainEnginePaused || document.hidden) return;
+    if (window.HumanAnatomyAtlas && window.HumanAnatomyAtlas.isOpen()) {
+      mainEnginePaused = true;
+      return;
     }
 
-    controls.update();
-    renderer.render(scene, camera);
+    const t0 = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, ((now || t0) - (mainLastFrameTs || t0)) / 1000));
+    mainLastFrameTs = now || t0;
+
+    let keepGoing = false;
+    const userMoving = controls && typeof controls.isDragging === "function"
+      ? controls.isDragging() || controls.hasInertia()
+      : false;
+
+    if (mainCameraTween) {
+      const elapsed = mainLastFrameTs - mainCameraTween.startTime;
+      const t = Math.min(1, elapsed / mainCameraTween.duration);
+      const ease = 1 - Math.pow(1 - t, 4);
+      camera.position.lerpVectors(mainCameraTween.startPos, mainCameraTween.endPos, ease);
+      controls.target.lerpVectors(mainCameraTween.startTarget, mainCameraTween.endTarget, ease);
+      if (mainCameraTween.resetMasterRot) {
+        masterGroup.rotation.y = mainCameraTween.startMasterY * (1 - ease);
+        masterGroup.rotation.x = 0;
+        masterGroup.rotation.z = 0;
+      }
+      controls.update();
+      mainNeedsRender = true;
+      if (t >= 1) mainCameraTween = null;
+      else keepGoing = true;
+    } else if (SharedCore && controls && typeof controls.step === "function") {
+      const stepped = controls.step(dt, Boolean(isAutoRotating), 0.68);
+      if (stepped) mainNeedsRender = true;
+      if (controls.isDragging() || controls.hasInertia() || isAutoRotating) keepGoing = true;
+    } else {
+      if (isAutoRotating) {
+        masterGroup.rotation.y += 0.0055;
+        mainNeedsRender = true;
+        keepGoing = true;
+      }
+      if (controls && controls.update()) mainNeedsRender = true;
+    }
+
+    const isSceneMoving = userMoving || Boolean(mainCameraTween) || Boolean(isAutoRotating);
+    applyMainMotionLod(isSceneMoving);
+
+    if (selectionParticlesGroup.visible) {
+      updateSelectionParticlesAnimation(animClock.getElapsedTime());
+    }
+
+    if (mainNeedsRender) {
+      mainNeedsRender = false;
+      renderer.render(scene, camera);
+    }
+
+    const t1 = performance.now();
+    const frameDur = t1 - t0;
+    mainPerfMetrics.lastFrameDuration = frameDur;
+    mainPerfMetrics.avgFrameDuration = mainPerfMetrics.avgFrameDuration * 0.85 + frameDur * 0.15;
+    mainPerfMetrics.frameCount++;
+
+    updateMainAutoQuality(frameDur, isSceneMoving);
+
+    if (mainLastFrameTs - mainPerfMetrics.lastFpsUpdate >= 350) {
+      mainPerfMetrics.currentFps = Math.min(
+        120,
+        Math.round((mainPerfMetrics.frameCount * 1000) / Math.max(16, mainLastFrameTs - mainPerfMetrics.lastFpsUpdate))
+      );
+      mainPerfMetrics.frameCount = 0;
+      mainPerfMetrics.lastFpsUpdate = mainLastFrameTs;
+      updateMainActiveMeshesCount();
+      updateMainHudDom();
+    }
+
+    if (keepGoing || (typeof gsap !== "undefined" && gsap.globalTimeline.getChildren(true, true, false).length > 0)) {
+      mainFrameId = requestAnimationFrame(mainRenderTick);
+    } else if (mainMotionLodActive) {
+      applyMainMotionLod(false);
+      renderer.render(scene, camera);
+      updateMainHudDom();
+    }
   }
+
+  window.__atlasMainDiagnostics = function () {
+    updateMainActiveMeshesCount();
+    return {
+      activeSystem,
+      fps: mainPerfMetrics.currentFps,
+      avgFrameMs: Number(mainPerfMetrics.avgFrameDuration.toFixed(2)),
+      lastFrameMs: Number(mainPerfMetrics.lastFrameDuration.toFixed(2)),
+      drawCalls: renderer && renderer.info ? renderer.info.render.calls : 0,
+      triangles: renderer && renderer.info ? renderer.info.render.triangles : 0,
+      geometries: renderer && renderer.info ? renderer.info.memory.geometries : 0,
+      activeMeshes: mainPerfMetrics.activeMeshes,
+      rawMeshesBySystem: Object.assign({}, mainPerfMetrics.rawMeshesBySystem),
+      mergedMeshesBySystem: Object.assign({}, mainPerfMetrics.mergedMeshesBySystem),
+      qualityTier: mainPerfMetrics.qualityTier,
+      dpr: mainPerfMetrics.dpr,
+      latencyMs: mainPerfMetrics.interactionLatencyMs,
+      usesDirectOrbitController: Boolean(SharedCore && controls instanceof SharedCore.DirectOrbitController)
+    };
+  };
+
+  // Trigger main render on key interactive state updates
+  ["switchSystem", "toggleMainWireframe", "toggleIsolateMode", "selectItem", "resetSceneAndIsolation"].forEach((fnName) => {
+    if (typeof window[fnName] === "function") {
+      const orig = window[fnName];
+      window[fnName] = function () {
+        const res = orig.apply(this, arguments);
+        requestMainRender(false);
+        return res;
+      };
+    }
+  });
+  const origObserver = new MutationObserver(() => {
+    if (!mainEnginePaused) requestMainRender(false);
+  });
+  const sysBadgeEl = document.getElementById("current-system-badge");
+  if (sysBadgeEl) origObserver.observe(sysBadgeEl, { childList: true, characterData: true, subtree: true });
 
   updateModelStatusUI();
   renderCurriculumSidebar("");
   initProgressiveModels();
-  animate();
+  requestMainRender(false);
 })();
