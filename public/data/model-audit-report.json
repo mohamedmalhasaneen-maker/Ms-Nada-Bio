@@ -1,98 +1,728 @@
 {
-  "generated_at": "2026-12-17T10:42:50.788Z",
-  "schema_version": "3.0.0",
-  "summary": {
-    "total_systems": 11,
-    "total_structures": 173,
-    "before_3d_mapped_structures": 122,
-    "after_3d_mapped_structures": 143,
-    "macroscopic_3d_coverage_pct": 82.7,
-    "glb_files_count": 12,
-    "draco_compressed_models": [
-      "nervous_system.glb",
-      "cardiovascular.glb",
-      "lymphatic.glb",
-      "male_skin.glb",
-      "male_hypodermis.glb",
-      "female_skin.glb",
-      "female_pelvis.glb",
-      "female_reproductive.glb",
-      "female_hypodermis.glb"
+  "generated_at": "2026-12-22T19:59:08.501Z",
+  "schema_version": "4.0.0",
+  "reference_pdf": {
+    "document": "داتا التشريح.pdf",
+    "title_ar": "مرجع تشريح جسم الإنسان",
+    "title_en": "Human Anatomy Reference — The Complete Reference",
+    "author": "Mohamed Mahmoud",
+    "edition": "First edition — Dec 2026",
+    "total_pdf_pages": 266,
+    "total_parts": 10,
+    "nomenclature": "Terminologia Anatomica (Latin) / Unified Medical Dictionary (Arabic)",
+    "figures_credit": "OpenStax Anatomy & Physiology 2e (CC BY-NC-SA 4.0)",
+    "integrity_note_ar": "تم ربط كل سجل بملفات GLB الفعلية فقط دون تلفيق؛ العناصر المجهرية أو غير المفصولة موسومة بصراحة على أنها غير متاحة كمجسم مستقل.",
+    "integrity_note_en": "Every record is mapped strictly against verbatim GLB mesh nodes; microscopic or unseparated structures are transparently flagged as unavailable independently.",
+    "source_pdf_anomalies": [
+      "PDF p. 247 (The path of sperm): broken image placeholder in source PDF.",
+      "PDF p. 248 (Spermatogenesis): broken image placeholder in source PDF.",
+      "PDF p. 250 (The oocyte): broken image placeholder in source PDF."
     ]
   },
+  "summary": {
+    "total_systems": 11,
+    "total_pdf_parts": 10,
+    "total_structures": 262,
+    "before_3d_mapped_structures": 143,
+    "after_3d_mapped_structures": 213,
+    "exact_single_mesh_records": 38,
+    "multi_mesh_group_records": 175,
+    "missing_independent_mesh_records": 49,
+    "macroscopic_3d_coverage_pct": 81.3,
+    "glb_files_count": 18,
+    "active_glb_files_count": 14,
+    "total_named_mesh_nodes_in_active_glbs": 2597,
+    "added_pdf_records": 88,
+    "stale_legacy_mesh_refs_detected": 0
+  },
+  "part_coverage": [
+    {
+      "part": 1,
+      "id": "part_1_skeletal",
+      "title_ar": "الهيكل العظمي",
+      "title_en": "The Skeletal System",
+      "pdf_pages": "2–56",
+      "total_records": 46,
+      "mapped_3d": 46,
+      "missing_independent_mesh": 0,
+      "coverage_pct": 100
+    },
+    {
+      "part": 2,
+      "id": "part_2_muscular",
+      "title_ar": "العضلات",
+      "title_en": "The Muscular System",
+      "pdf_pages": "57–98",
+      "total_records": 22,
+      "mapped_3d": 20,
+      "missing_independent_mesh": 2,
+      "coverage_pct": 90.9
+    },
+    {
+      "part": 3,
+      "id": "part_3_nervous",
+      "title_ar": "الأعصاب والدماغ",
+      "title_en": "Nervous System and Brain",
+      "pdf_pages": "99–135",
+      "total_records": 30,
+      "mapped_3d": 29,
+      "missing_independent_mesh": 1,
+      "coverage_pct": 96.7
+    },
+    {
+      "part": 4,
+      "id": "part_4_internal_organs",
+      "title_ar": "الأعضاء الداخلية",
+      "title_en": "The Internal Organs",
+      "pdf_pages": "136–163",
+      "total_records": 45,
+      "mapped_3d": 35,
+      "missing_independent_mesh": 10,
+      "coverage_pct": 77.8
+    },
+    {
+      "part": 5,
+      "id": "part_5_ligaments",
+      "title_ar": "الأربطة والأوتار",
+      "title_en": "Ligaments and Tendons",
+      "pdf_pages": "164–186",
+      "total_records": 19,
+      "mapped_3d": 8,
+      "missing_independent_mesh": 11,
+      "coverage_pct": 42.1
+    },
+    {
+      "part": 6,
+      "id": "part_6_cardiovascular",
+      "title_ar": "القلب والأوعية الدموية",
+      "title_en": "The Heart and Blood Vessels",
+      "pdf_pages": "187–218",
+      "total_records": 51,
+      "mapped_3d": 44,
+      "missing_independent_mesh": 7,
+      "coverage_pct": 86.3
+    },
+    {
+      "part": 7,
+      "id": "part_7_lymphatic",
+      "title_ar": "الجهاز اللمفاوي والعقد",
+      "title_en": "The Lymphatic System and Nodes",
+      "pdf_pages": "219–230",
+      "total_records": 8,
+      "mapped_3d": 5,
+      "missing_independent_mesh": 3,
+      "coverage_pct": 62.5
+    },
+    {
+      "part": 8,
+      "id": "part_8_endocrine",
+      "title_ar": "الغدد الصماء",
+      "title_en": "The Endocrine Glands",
+      "pdf_pages": "231–242",
+      "total_records": 11,
+      "mapped_3d": 11,
+      "missing_independent_mesh": 0,
+      "coverage_pct": 100
+    },
+    {
+      "part": 9,
+      "id": "part_9_reproductive",
+      "title_ar": "الجهاز التناسلي",
+      "title_en": "The Reproductive System",
+      "pdf_pages": "243–253",
+      "total_records": 19,
+      "mapped_3d": 14,
+      "missing_independent_mesh": 5,
+      "coverage_pct": 73.7
+    },
+    {
+      "part": 10,
+      "id": "part_10_skin",
+      "title_ar": "الجلد وطبقاته",
+      "title_en": "The Skin and Its Layers",
+      "pdf_pages": "254–266",
+      "total_records": 13,
+      "mapped_3d": 3,
+      "missing_independent_mesh": 10,
+      "coverage_pct": 23.1
+    }
+  ],
+  "glb_inventory": [
+    {
+      "file": "brain.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 283,
+      "loaded_by_atlas_engine": false
+    },
+    {
+      "file": "brain_standalone.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 1,
+      "loaded_by_atlas_engine": false
+    },
+    {
+      "file": "cardiovascular.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 676,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "female_hypodermis.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 3,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "female_pelvis.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 14,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "female_reproductive.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 37,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "female_reproductive_extra.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 15,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "female_skin.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 1,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "lymphatic.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 163,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "male_hypodermis.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 3,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "male_skin.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 1,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "muscles.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 683,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "muscular_system.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 9,
+      "loaded_by_atlas_engine": false
+    },
+    {
+      "file": "nerves.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 582,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "nervous_system.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 22,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "organs.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 120,
+      "loaded_by_atlas_engine": true
+    },
+    {
+      "file": "skeletal_system.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 5,
+      "loaded_by_atlas_engine": false
+    },
+    {
+      "file": "skeleton.glb",
+      "size_mb": null,
+      "named_mesh_nodes": 277,
+      "loaded_by_atlas_engine": true
+    }
+  ],
+  "stale_legacy_mesh_refs": [],
   "resolved_gaps": [
     {
-      "id": "GAP-SKIN",
-      "title_ar": "الجلد الخارجي والطبقات (ذكر وأنثى) + النسيج تحت الجلد",
-      "title_en": "Full-Body Skin (Male & Female) + Subcutaneous Hypodermis",
-      "status": "resolved_macroscopic",
-      "files": [
-        "/models/male_skin.glb",
-        "/models/female_skin.glb",
-        "/models/male_hypodermis.glb",
-        "/models/female_hypodermis.glb"
-      ],
-      "detail_ar": "تمت إضافة غلاف جلدي كامل للجسم للرجل والمرأة مع أداة استكشاف الطبقات (البشرة / الأدمة / تحت الجلد) وشريط شفافية فوري.",
-      "detail_en": "Added full-body Male & Female skin envelopes plus authentic NIH abdominal Hypodermis meshes and interactive Skin Layer & Opacity Explorer."
+      "id": "PDF-10-PARTS",
+      "title_ar": "فهارس مرجع داتا التشريح.pdf الكاملة (10 أجزاء — 266 صفحة)",
+      "title_en": "All 10 Interactive PDF Reference Indexes (266 Pages)",
+      "detail_ar": "تم دمج جميع الأجزاء العشرة مع 88 سجل تشريحي موثق (بما في ذلك العظيمات السمعية، عظام الرسغ والرصغ، جميع الأعصاب القحفية I–XII، الشرايين والأوردة الرئيسية، والأربطة الكبرى).",
+      "detail_en": "Integrated all 10 PDF parts with 88 verified records including auditory ossicles, all carpals/tarsals, all 12 cranial nerves, major arteries/veins, and ligaments."
     },
     {
-      "id": "GAP-CARDIOVASCULAR",
-      "title_ar": "القلب بغرفه وصماماته والشريان الأورطي والأجوف والجذع الرئوي و676 وعاءً دموياً",
-      "title_en": "Heart Chambers, Valves, Aorta, Vena Cava, Pulmonary Trunk & 676 Vessels",
-      "status": "resolved_full",
-      "files": [
-        "/models/cardiovascular.glb"
-      ],
-      "detail_ar": "تم دمج مجسم الجهاز الدوري الكامل من Z-Anatomy مع تلوين شرياني/وريدي/عضلي قلبي وربط الجذع الرئوي مباشرة بالبطين الأيمن والرئتين.",
-      "detail_en": "Integrated full 676-node Z-Anatomy cardiovascular system with oxygenated/deoxygenated coloring and direct Pulmonary Trunk attachment."
+      "id": "STRICT-GLB-AUDIT",
+      "title_ar": "مطابقة صارمة مع أسماء Mesh الفعلية داخل ملفات GLB",
+      "title_en": "Strict Verbatim GLB Mesh Node Mapping",
+      "detail_ar": "تم التحقق آلياً من كل اسم Mesh ضد 2597 عقدة مسمّاة داخل 14 ملف GLB نشط. تم وسم 49 تركيباً مجهرياً أو غير مفصول بصراحة دون تلفيق.",
+      "detail_en": "Verified every mesh name against 2597 named nodes across 14 active GLBs. Honestly flagged 49 microscopic or unseparated structures."
     },
     {
-      "id": "GAP-LYMPHATIC",
-      "title_ar": "الجهاز الليمفاوي: الطحال والغدة الزعترية واللوزتان وأكثر من 155 عقدة ليمفاوية",
-      "title_en": "Lymphatic System: Spleen, Bilateral Thymus, Palatine Tonsils & 155+ Lymph Nodes",
-      "status": "resolved_macroscopic",
-      "files": [
-        "/models/lymphatic.glb"
-      ],
-      "detail_ar": "تمت إضافة الطحال وفصي الزعترية واللوزتين وسلاسل العقد الليمفاوية في الرأس والعنق والإبطين والصدر والبطن والحوض والأربية.",
-      "detail_en": "Added Spleen, bilateral Thymus lobes, Palatine Tonsils, and 155+ regional lymph node groups across the entire body."
-    },
-    {
-      "id": "GAP-FEMALE-ANATOMY",
-      "title_ar": "نموذج جسم المرأة المستقل (الحوض الأنثوي، الرحم، المبايض، قناتا فالوب، الغدد الثديية، الجلد)",
-      "title_en": "Full Female Body Switch (Female Pelvis, Uterus, Ovaries, Fallopian Tubes, Mammary Glands, Skin)",
-      "status": "resolved_full",
-      "files": [
-        "/models/female_skin.glb",
-        "/models/female_pelvis.glb",
-        "/models/female_reproductive.glb",
-        "/models/female_hypodermis.glb"
-      ],
-      "detail_ar": "تمت مواءمة مجسمات NIH HuBMAP VH_F التشريحية بدقة ميليمترية مع الإطار المرجعي للجسم للتبديل الفوري بين الرجل والمرأة.",
-      "detail_en": "Aligned NIH HuBMAP Visible Human Female meshes to the shared reference space for instant Male/Female body switching."
+      "id": "LATIN-HIERARCHY",
+      "title_ar": "الأسماء اللاتينية والتسلسل الهرمي (أب ↔ أبناء)",
+      "title_en": "Terminologia Anatomica Latin Names & Parent-Child Hierarchy",
+      "detail_ar": "يدعم البحث الآن العربية والإنجليزية واللاتينية، مع تنقل مباشر بين التراكيب الرئيسية والفرعية وعزل المجموعات متعددة الأجزاء.",
+      "detail_en": "Search now covers Arabic, English, and Latin names, with direct parent/child navigation and multi-mesh group isolation."
     }
   ],
   "transparent_unavailable_microscopic": [
     {
+      "id": "integumentary_003",
+      "system_id": "integumentary",
+      "name_ar": "الأدمة",
+      "name_en": "Dermis",
+      "latin_name": "Dermis",
+      "reason_ar": "تظهر كطبقة متوسطة تفاعلية في مستكشف طبقات الجلد بين البشرة والنسيج تحت الجلد (بدون مجسم أدمة مجهري مفصول).",
+      "reason_en": "Interactive mid-layer view in Skin Layer Explorer between Epidermis and Hypodermis (microscopic dermis not separated into standalone mesh)."
+    },
+    {
+      "id": "integumentary_004",
+      "system_id": "integumentary",
+      "name_ar": "الغدد العرقية",
+      "name_en": "Sweat glands",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "integumentary_005",
+      "system_id": "integumentary",
+      "name_ar": "الغدد الدهنية",
+      "name_en": "Sebaceous glands",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "integumentary_006",
+      "system_id": "integumentary",
+      "name_ar": "الشعر وبصيلاته",
+      "name_en": "Hair and hair follicles",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "integumentary_007",
+      "system_id": "integumentary",
+      "name_ar": "الأظافر",
+      "name_en": "Nails",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "pdf_sk_cell_keratinocyte",
+      "system_id": "integumentary",
+      "name_ar": "الخلية الكيراتينية",
+      "name_en": "Keratinocyte",
+      "latin_name": null,
+      "reason_ar": "تركيب خلوي/مجهري ضمن طبقات الجلد، غير قابل للفصل كمجسم عياني في male_skin.glb أو female_skin.glb.",
+      "reason_en": "Microscopic/histological structure inside skin strata; not a separate mesh in skin GLBs."
+    },
+    {
+      "id": "pdf_sk_cell_melanocyte",
+      "system_id": "integumentary",
+      "name_ar": "الخلية الصباغية",
+      "name_en": "Melanocyte",
+      "latin_name": null,
+      "reason_ar": "تركيب خلوي/مجهري ضمن طبقات الجلد، غير قابل للفصل كمجسم عياني في male_skin.glb أو female_skin.glb.",
+      "reason_en": "Microscopic/histological structure inside skin strata; not a separate mesh in skin GLBs."
+    },
+    {
+      "id": "pdf_sk_cell_langerhans",
+      "system_id": "integumentary",
+      "name_ar": "خلية لانغرهانس",
+      "name_en": "Langerhans cell",
+      "latin_name": null,
+      "reason_ar": "تركيب خلوي/مجهري ضمن طبقات الجلد، غير قابل للفصل كمجسم عياني في male_skin.glb أو female_skin.glb.",
+      "reason_en": "Microscopic/histological structure inside skin strata; not a separate mesh in skin GLBs."
+    },
+    {
+      "id": "pdf_sk_cell_merkel",
+      "system_id": "integumentary",
+      "name_ar": "خلية ميركل",
+      "name_en": "Merkel cell",
+      "latin_name": null,
+      "reason_ar": "تركيب خلوي/مجهري ضمن طبقات الجلد، غير قابل للفصل كمجسم عياني في male_skin.glb أو female_skin.glb.",
+      "reason_en": "Microscopic/histological structure inside skin strata; not a separate mesh in skin GLBs."
+    },
+    {
+      "id": "pdf_sk_cell_arrector_pili",
+      "system_id": "integumentary",
+      "name_ar": "العضلة الناصبة للشعرة",
+      "name_en": "Arrector pili muscle",
+      "latin_name": null,
+      "reason_ar": "تركيب خلوي/مجهري ضمن طبقات الجلد، غير قابل للفصل كمجسم عياني في male_skin.glb أو female_skin.glb.",
+      "reason_en": "Microscopic/histological structure inside skin strata; not a separate mesh in skin GLBs."
+    },
+    {
+      "id": "pdf_lig_acl",
+      "system_id": "skeletal",
+      "name_ar": "الرباط الصليبي الأمامي (الركبة)",
+      "name_en": "Anterior cruciate ligament (ACL)",
+      "latin_name": "Ligamentum cruciatum anterius",
+      "reason_ar": "الأربطة العميقة داخل المفاصل غير مفصولة كمجسمات مستقلة داخل muscles.glb أو nervous_system.glb.",
+      "reason_en": "Deep intracapsular joint ligaments are not separated as standalone meshes in muscles.glb or nervous_system.glb."
+    },
+    {
+      "id": "pdf_lig_pcl",
+      "system_id": "skeletal",
+      "name_ar": "الرباط الصليبي الخلفي (الركبة)",
+      "name_en": "Posterior cruciate ligament (PCL)",
+      "latin_name": "Ligamentum cruciatum posterius",
+      "reason_ar": "الأربطة العميقة داخل المفاصل غير مفصولة كمجسمات مستقلة داخل muscles.glb أو nervous_system.glb.",
+      "reason_en": "Deep intracapsular joint ligaments are not separated as standalone meshes in muscles.glb or nervous_system.glb."
+    },
+    {
+      "id": "pdf_lig_mcl",
+      "system_id": "skeletal",
+      "name_ar": "الرباط الجانبي الإنسي (الركبة)",
+      "name_en": "Medial collateral ligament (MCL)",
+      "latin_name": "Ligamentum collaterale tibiale",
+      "reason_ar": "الأربطة العميقة داخل المفاصل غير مفصولة كمجسمات مستقلة داخل muscles.glb أو nervous_system.glb.",
+      "reason_en": "Deep intracapsular joint ligaments are not separated as standalone meshes in muscles.glb or nervous_system.glb."
+    },
+    {
+      "id": "pdf_lig_lcl",
+      "system_id": "skeletal",
+      "name_ar": "الرباط الجانبي الوحشي (الركبة)",
+      "name_en": "Lateral collateral ligament (LCL)",
+      "latin_name": "Ligamentum collaterale fibulare",
+      "reason_ar": "الأربطة العميقة داخل المفاصل غير مفصولة كمجسمات مستقلة داخل muscles.glb أو nervous_system.glb.",
+      "reason_en": "Deep intracapsular joint ligaments are not separated as standalone meshes in muscles.glb or nervous_system.glb."
+    },
+    {
+      "id": "pdf_lig_iliofemoral",
+      "system_id": "skeletal",
+      "name_ar": "الرباط الحرقفي الفخذي",
+      "name_en": "Iliofemoral ligament",
+      "latin_name": "Ligamentum iliofemorale",
+      "reason_ar": "الأربطة العميقة داخل المفاصل غير مفصولة كمجسمات مستقلة داخل muscles.glb أو nervous_system.glb.",
+      "reason_en": "Deep intracapsular joint ligaments are not separated as standalone meshes in muscles.glb or nervous_system.glb."
+    },
+    {
+      "id": "pdf_lig_pubofemoral",
+      "system_id": "skeletal",
+      "name_ar": "الرباط العاني الفخذي",
+      "name_en": "Pubofemoral ligament",
+      "latin_name": "Ligamentum pubofemorale",
+      "reason_ar": "الأربطة العميقة داخل المفاصل غير مفصولة كمجسمات مستقلة داخل muscles.glb أو nervous_system.glb.",
+      "reason_en": "Deep intracapsular joint ligaments are not separated as standalone meshes in muscles.glb or nervous_system.glb."
+    },
+    {
+      "id": "pdf_lig_ischiofemoral",
+      "system_id": "skeletal",
+      "name_ar": "الرباط الإسكِي الفخذي",
+      "name_en": "Ischiofemoral ligament",
+      "latin_name": "Ligamentum ischiofemorale",
+      "reason_ar": "الأربطة العميقة داخل المفاصل غير مفصولة كمجسمات مستقلة داخل muscles.glb أو nervous_system.glb.",
+      "reason_en": "Deep intracapsular joint ligaments are not separated as standalone meshes in muscles.glb or nervous_system.glb."
+    },
+    {
+      "id": "pdf_lig_coracoacromial",
+      "system_id": "skeletal",
+      "name_ar": "الرباط الغرابي الأخرمي",
+      "name_en": "Coracoacromial ligament",
+      "latin_name": "Ligamentum coracoacromiale",
+      "reason_ar": "الأربطة العميقة داخل المفاصل غير مفصولة كمجسمات مستقلة داخل muscles.glb أو nervous_system.glb.",
+      "reason_en": "Deep intracapsular joint ligaments are not separated as standalone meshes in muscles.glb or nervous_system.glb."
+    },
+    {
+      "id": "pdf_lig_glenohumeral",
+      "system_id": "skeletal",
+      "name_ar": "الأربطة الحقانية العضدية",
+      "name_en": "Glenohumeral ligaments",
+      "latin_name": "Ligamenta glenohumeralia",
+      "reason_ar": "الأربطة العميقة داخل المفاصل غير مفصولة كمجسمات مستقلة داخل muscles.glb أو nervous_system.glb.",
+      "reason_en": "Deep intracapsular joint ligaments are not separated as standalone meshes in muscles.glb or nervous_system.glb."
+    },
+    {
+      "id": "pdf_lig_flavum",
+      "system_id": "skeletal",
+      "name_ar": "الأربطة الصفراء (العمود الفقري)",
+      "name_en": "Ligamentum flavum",
+      "latin_name": "Ligamenta flava",
+      "reason_ar": "الأربطة العميقة داخل المفاصل غير مفصولة كمجسمات مستقلة داخل muscles.glb أو nervous_system.glb.",
+      "reason_en": "Deep intracapsular joint ligaments are not separated as standalone meshes in muscles.glb or nervous_system.glb."
+    },
+    {
+      "id": "pdf_lig_sacroiliac",
+      "system_id": "skeletal",
+      "name_ar": "الأربطة العجزية الحرقفية",
+      "name_en": "Sacroiliac ligaments",
+      "latin_name": "Ligamenta sacroiliaca",
+      "reason_ar": "الأربطة العميقة داخل المفاصل غير مفصولة كمجسمات مستقلة داخل muscles.glb أو nervous_system.glb.",
+      "reason_en": "Deep intracapsular joint ligaments are not separated as standalone meshes in muscles.glb or nervous_system.glb."
+    },
+    {
+      "id": "muscular_002",
+      "system_id": "muscular",
+      "name_ar": "العضلة الملساء",
+      "name_en": "Smooth muscle",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "muscular_003",
+      "system_id": "muscular",
+      "name_ar": "العضلة القلبية",
+      "name_en": "Cardiac muscle",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "nervous_014",
+      "system_id": "nervous",
+      "name_ar": "العصبون والخلايا الدبقية",
+      "name_en": "Neuron and Glial cells",
+      "latin_name": null,
+      "reason_ar": "التركيب المجهري للخلية العصبية يُعرض بالبيانات العلمية التشريحية الدقيقة.",
+      "reason_en": "Cellular neuron morphology is microscopic; complete structural reference is provided."
+    },
+    {
+      "id": "cardiovascular_007",
+      "system_id": "cardiovascular",
+      "name_ar": "الحاجز القلبي",
+      "name_en": "Cardiac septum",
+      "latin_name": "Septum interventriculare",
+      "reason_ar": "يقع الحاجز البطيني بين البطينين الأيمن والأيسر مع تمثيل فروع الشرايين الحاجزية والعضلة الحليمية الحاجزية في المجسم.",
+      "reason_en": "Lies anatomically between Left & Right ventricles; its septal perforating coronary branches and septal papillary muscle are present in 3D."
+    },
+    {
       "id": "cardiovascular_010",
-      "name_ar": "الشعيرات الدموية المجهرية وكريات الدم",
-      "name_en": "Microscopic Capillaries & Blood Cells (RBC/WBC/Platelets)",
-      "reason_ar": "تراكيب خلوية ومجهرية لا يمكن فصلها كمجسم عياني على مقياس الجسم الكامل؛ موثقة بالبيانات العلمية الكاملة.",
-      "reason_en": "Microscopic cellular and capillary networks below whole-body macroscopic GLB scale; fully documented in reference cards."
+      "system_id": "cardiovascular",
+      "name_ar": "الشعيرات الدموية",
+      "name_en": "Capillaries",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "cardiovascular_011",
+      "system_id": "cardiovascular",
+      "name_ar": "الدم",
+      "name_en": "Blood",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "cardiovascular_012",
+      "system_id": "cardiovascular",
+      "name_ar": "كريات الدم الحمراء",
+      "name_en": "Red blood cells",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "cardiovascular_013",
+      "system_id": "cardiovascular",
+      "name_ar": "كريات الدم البيضاء",
+      "name_en": "White blood cells",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "cardiovascular_014",
+      "system_id": "cardiovascular",
+      "name_ar": "الصفائح الدموية",
+      "name_en": "Platelets",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "pdf_cv_conduction",
+      "system_id": "cardiovascular",
+      "name_ar": "نظام التوصيل الكهربائي للقلب",
+      "name_en": "Cardiac conduction system",
+      "latin_name": "Systema conducens cordis",
+      "reason_ar": "تراكيب توصيل كهربائي دقيقة داخل عضلة القلب وليست مفصولة كمجسم مستقل في cardiovascular.glb.",
+      "reason_en": "Microscopic specialized myocardial conduction fibers; not separate meshes in cardiovascular.glb."
     },
     {
       "id": "lymphatic_immune_001",
-      "name_ar": "القناة الصدرية والشعيرات الليمفاوية الدقيقة",
-      "name_en": "Thoracic Duct & Microscopic Lymphatic Vessels",
-      "reason_ar": "مجموعة Z-Anatomy/BodyParts3D تشمل العقد الليمفاوية والطحال والزعترية واللوزتين ولا تتضمن قنوات ليمفاوية مجهرية مستقلة.",
-      "reason_en": "Open-license Z-Anatomy/BodyParts3D datasets include lymph node chains, spleen, thymus, and tonsils without standalone thoracic duct capillary meshes."
+      "system_id": "lymphatic_immune",
+      "name_ar": "الأوعية الليمفاوية",
+      "name_en": "Lymphatic vessels",
+      "latin_name": null,
+      "reason_ar": "تم إظهار السلاسل الرئيسية للعقد الليمفاوية والطحال والزعترية واللوزتين في 3D؛ أما القناة الصدرية والشعيرات الليمفاوية الدقيقة فغير متوافرة كملفات GLB مستقلة وموثقة بالبيانات العلمية.",
+      "reason_en": "Regional lymph node chains, spleen, thymus, and palatine tonsils are modeled in 3D; thoracic duct and microscopic lymphatic capillaries are not available as standalone GLB meshes and remain documented scientifically."
     },
     {
-      "id": "reproductive_female_lower",
-      "name_ar": "المهبل وبطانة الرحم المجهرية",
-      "name_en": "Vagina & Microscopic Endometrium/Myometrium Strata",
-      "reason_ar": "مجسمات NIH VH_F تغطي الرحم وعنق الرحم وقناتي فالوب والمبايض والثديين والحوض والجلد؛ الطبقات النسيجية المجهرية موثقة علمياً.",
-      "reason_en": "NIH VH_F dataset covers Uterus, Cervix, Fallopian tubes, Ovaries, Mammary glands, Pelvis, and Skin; histological strata are documented scientifically."
+      "id": "pdf_ly_thoracic_duct",
+      "system_id": "lymphatic_immune",
+      "name_ar": "القناة الصدرية",
+      "name_en": "Thoracic duct",
+      "latin_name": "Ductus thoracicus",
+      "reason_ar": "ملف lymphatic.glb يغطي العقد اللمفاوية والطحال والزعترية واللوزتين ولا يتضمن القناة الصدرية كمجسم مستقل.",
+      "reason_en": "lymphatic.glb covers nodes, spleen, thymus, and tonsils without a standalone thoracic duct mesh."
+    },
+    {
+      "id": "pdf_ly_peyers",
+      "system_id": "lymphatic_immune",
+      "name_ar": "بقع باير (الأنسجة اللمفاوية المعوية)",
+      "name_en": "Peyer's patches",
+      "latin_name": "Folliculi lymphatici aggregati",
+      "reason_ar": "نسيج لمفاوي مجهري/جداري غير مفصول كمجسم مستقل في lymphatic.glb.",
+      "reason_en": "Mucosal microscopic lymphoid tissue without an independent mesh in lymphatic.glb."
+    },
+    {
+      "id": "respiratory_008",
+      "system_id": "respiratory",
+      "name_ar": "الحويصلات الهوائية",
+      "name_en": "Alveoli",
+      "latin_name": null,
+      "reason_ar": "الحويصلات مجهرية؛ استعرض فصوص الرئتين والشعب الهوائية في المجسم ثلاثي الأبعاد.",
+      "reason_en": "Alveoli are microscopic; inspect full lung lobes and bronchial branches in 3D."
+    },
+    {
+      "id": "digestive_010",
+      "system_id": "digestive",
+      "name_ar": "الزغابات المعوية",
+      "name_en": "Intestinal villi",
+      "latin_name": null,
+      "reason_ar": "الخملات المعوية تراكيب مجهرية؛ استكشف الاثني عشر والصائم في المجسم ثلاثي الأبعاد.",
+      "reason_en": "Intestinal villi are microscopic; inspect Duodenum and Jejunum in the 3D organs layer."
+    },
+    {
+      "id": "digestive_014",
+      "system_id": "digestive",
+      "name_ar": "المستقيم والقناة الشرجية",
+      "name_en": "Rectum and Anal canal",
+      "latin_name": "Rectum / Canalis analis",
+      "reason_ar": "الأجزاء العميقة للحوض المستقيمية غير مدرجة في المجسم ثلاثي الأبعاد المحلي؛ والقولون السيني ظاهر.",
+      "reason_en": "Rectum/anal canal meshes are omitted in the local organ GLB; Sigmoid colon is available in 3D."
+    },
+    {
+      "id": "urinary_002",
+      "system_id": "urinary",
+      "name_ar": "القشرة الكلوية",
+      "name_en": "Renal cortex",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "urinary_003",
+      "system_id": "urinary",
+      "name_ar": "النخاع الكلوي",
+      "name_en": "Renal medulla",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "urinary_004",
+      "system_id": "urinary",
+      "name_ar": "النيفرون",
+      "name_en": "Nephron",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "urinary_005",
+      "system_id": "urinary",
+      "name_ar": "الكبيبة ومحفظة بومان",
+      "name_en": "Glomerulus and Bowman's capsule",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "urinary_006",
+      "system_id": "urinary",
+      "name_ar": "النبيب القريب",
+      "name_en": "Proximal tubule",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "urinary_007",
+      "system_id": "urinary",
+      "name_ar": "عروة هنلي",
+      "name_en": "Loop of Henle",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "urinary_008",
+      "system_id": "urinary",
+      "name_ar": "النبيب البعيد والقنوات الجامعة",
+      "name_en": "Distal tubule and Collecting ducts",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "reproductive_002",
+      "system_id": "reproductive",
+      "name_ar": "الأنابيب المنوية",
+      "name_en": "Seminiferous tubules",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "reproductive_007",
+      "system_id": "reproductive",
+      "name_ar": "الغدتان البصليتان الإحليليتان",
+      "name_en": "Bulbourethral glands",
+      "latin_name": "Glandula bulbourethralis",
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "reproductive_012",
+      "system_id": "reproductive",
+      "name_ar": "بطانة وعضل الرحم",
+      "name_en": "Endometrium and Myometrium",
+      "latin_name": null,
+      "reason_ar": "لا يوجد مجسم 3D مستقل في ملفات GLB الحالية (تركيب مجهري أو غير مفصول).",
+      "reason_en": "No independent 3D mesh in the current GLB files (microscopic or unseparated)."
+    },
+    {
+      "id": "pdf_rep_sperm_path",
+      "system_id": "reproductive",
+      "name_ar": "مسار الحيوان المنوي وتكوينه",
+      "name_en": "Path of sperm & spermatogenesis",
+      "latin_name": null,
+      "reason_ar": "عملية فسيولوجية ومسار خلوي وليس مجسماً ثلاثي الأبعاد مستقلاً.",
+      "reason_en": "Physiological pathway / cellular process rather than a standalone 3D mesh."
+    },
+    {
+      "id": "pdf_rep_fertilisation",
+      "system_id": "reproductive",
+      "name_ar": "الإخصاب وتكوين اللاقحة",
+      "name_en": "Fertilisation & oocyte",
+      "latin_name": null,
+      "reason_ar": "عملية خلوية فسيولوجية وليست مجسماً عيانياً مستقلاً.",
+      "reason_en": "Cellular physiological process rather than a macroscopic 3D mesh."
     }
-  ]
+  ],
+  "all_missing_independent_meshes_count": 49
 }

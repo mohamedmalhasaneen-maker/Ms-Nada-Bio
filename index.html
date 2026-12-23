@@ -426,6 +426,9 @@
         z-index: 30;
       }
     }
+    @media (min-width: 768px) {
+      #ha-side-panel.is-desktop-collapsed { display: none !important; }
+    }
   </style>
 </head>
 <body class="medical-stage-bg select-none flex flex-col antialiased safe-top">
@@ -458,20 +461,6 @@
         </svg>
         <span data-i18n="layers.skeletal">الهيكل العظمي</span>
         <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900/90 text-sky-300">206</span>
-      </button>
-      <button type="button" onclick="switchSystem('muscular')" data-sys-btn="muscular" class="sys-tab-btn px-3 py-1.5 rounded-lg font-bold flex items-center gap-2">
-        <svg class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-        <span data-i18n="layers.muscular">الجهاز العضلي</span>
-        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900/90 text-rose-300">600+</span>
-      </button>
-      <button type="button" onclick="switchSystem('nervous')" data-sys-btn="nervous" class="sys-tab-btn px-3 py-1.5 rounded-lg font-bold flex items-center gap-2">
-        <svg class="w-4 h-4 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-        </svg>
-        <span data-i18n="layers.nervous">الجهاز العصبي</span>
-        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900/90 text-amber-200" data-i18n="header.nervousCountBadge">43 زوج</span>
       </button>
       <button type="button" onclick="openHumanAnatomyAtlas()" data-sys-btn="human-atlas" class="sys-tab-btn px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 border border-cyan-400/30 bg-cyan-500/10 text-cyan-200">
         <svg class="w-4 h-4 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
@@ -1127,20 +1116,12 @@
   </main>
 
   <!-- شريط تبديل الأجهزة المخصص للموبايل في أسفل الصفحة -->
-  <div class="md:hidden bg-slate-950/90 border-t border-slate-800/80 px-2 pt-1.5 safe-bottom grid grid-cols-4 gap-1 z-20 shrink-0">
-    <button type="button" onclick="switchSystem('skeletal')" data-sys-btn="skeletal" class="sys-tab-btn is-active py-1.5 px-1 rounded-lg text-[10.5px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
+  <div class="md:hidden bg-slate-950/90 border-t border-slate-800/80 px-2 pt-1.5 safe-bottom grid grid-cols-2 gap-1.5 z-20 shrink-0">
+    <button type="button" onclick="switchSystem('skeletal')" data-sys-btn="skeletal" class="sys-tab-btn is-active py-1.5 px-2 rounded-lg text-[10.5px] font-bold flex items-center justify-center gap-1.5 min-h-[38px]">
       <span data-i18n="header.skeletalShort">العظمي</span>
       <span class="font-mono text-[9px] text-sky-300">206</span>
     </button>
-    <button type="button" onclick="switchSystem('muscular')" data-sys-btn="muscular" class="sys-tab-btn py-1.5 px-1 rounded-lg text-[10.5px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
-      <span data-i18n="header.muscularShort">العضلي</span>
-      <span class="font-mono text-[9px] text-rose-300">600+</span>
-    </button>
-    <button type="button" onclick="switchSystem('nervous')" data-sys-btn="nervous" class="sys-tab-btn py-1.5 px-1 rounded-lg text-[10.5px] font-bold flex items-center justify-center gap-1 min-h-[38px]">
-      <span data-i18n="header.nervousShort">العصبي</span>
-      <span class="font-mono text-[9px] text-amber-200">43</span>
-    </button>
-    <button type="button" onclick="openHumanAnatomyAtlas()" data-sys-btn="human-atlas" class="sys-tab-btn py-1.5 px-1 rounded-lg text-[10.5px] font-bold flex items-center justify-center gap-1 min-h-[38px] border border-cyan-400/35 bg-cyan-500/10 text-cyan-200">
+    <button type="button" onclick="openHumanAnatomyAtlas()" data-sys-btn="human-atlas" class="sys-tab-btn py-1.5 px-2 rounded-lg text-[10.5px] font-bold flex items-center justify-center gap-1.5 min-h-[38px] border border-cyan-400/35 bg-cyan-500/10 text-cyan-200">
       <span data-i18n="header.humanAtlasShort">التشريح</span>
       <span class="font-mono text-[9px] text-cyan-300">11</span>
     </button>
@@ -1451,11 +1432,8 @@
         <button type="button" data-ha-view-btn="explorer" class="ha-pill-btn is-active">
           <span id="ha-nav-explorer-label">المستكشف 3D</span>
         </button>
-        <button type="button" data-ha-view-btn="systems" class="ha-pill-btn">
-          <span id="ha-nav-systems-label">الأجهزة الـ 11</span>
-        </button>
         <button type="button" data-ha-view-btn="reference" class="ha-pill-btn">
-          <span id="ha-nav-reference-label">المرجع التشريحي</span>
+          <span id="ha-nav-reference-label">الفهارس والمرجع</span>
         </button>
         <span class="w-px h-5 bg-slate-600/40 mx-0.5 shrink-0 hidden sm:inline-block"></span>
         <div class="ha-organ-card rounded-xl p-0.5 flex items-center gap-0.5 shrink-0" role="group" aria-label="Body Model">
@@ -1471,16 +1449,14 @@
       <!-- Right Controls: Search + Theme Toggle + Language -->
       <div class="flex items-center gap-1.5 shrink-0">
         <div class="relative w-36 sm:w-60">
-          <input id="ha-search-input" type="search" placeholder="ابحث عن عضو، عظمة، عضلة..." class="ha-input w-full px-3 py-1.5 rounded-xl text-xs focus:outline-none focus:border-sky-400" />
+          <input id="ha-search-input" type="search" placeholder="ابحث بالعربية، الإنجليزية، أو اللاتينية..." class="ha-input w-full px-3 py-1.5 rounded-xl text-xs focus:outline-none focus:border-sky-400" />
           <div id="ha-search-results" class="hidden absolute top-full mt-1.5 inset-x-0 ha-surface rounded-2xl max-h-72 overflow-y-auto z-50 shadow-2xl"></div>
         </div>
-        <button type="button" id="ha-perf-toggle" class="ha-icon-btn px-2 h-9 rounded-xl font-mono text-[11px] font-bold flex items-center justify-center shrink-0" title="Developer Diagnostics HUD">⚡ FPS</button>
         <button type="button" id="ha-fullscreen-toggle" class="ha-icon-btn w-9 h-9 rounded-xl flex items-center justify-center shrink-0" title="ملء الشاشة" aria-label="ملء الشاشة">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
           </svg>
         </button>
-        <button type="button" id="ha-theme-toggle" class="ha-icon-btn w-9 h-9 rounded-xl flex items-center justify-center shrink-0" aria-label="Toggle Light/Dark Theme"></button>
         <button type="button" id="ha-lang-toggle" class="ha-icon-btn px-2.5 h-9 rounded-xl font-mono text-xs font-extrabold flex items-center justify-center shrink-0">
           <span id="ha-lang-label">EN</span>
         </button>
@@ -1513,7 +1489,7 @@
         </div>
 
         <!-- Status Pill -->
-        <div class="absolute top-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none max-w-[92%] flex items-center gap-2">
+        <div class="absolute top-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none max-w-[92%] flex flex-col items-center gap-1.5">
           <div class="ha-surface pointer-events-auto px-3.5 py-1.5 rounded-full flex items-center gap-2 text-[11px] sm:text-xs font-semibold">
             <span id="ha-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
             <span id="ha-status-text" class="truncate">المجسم التشريحي التفاعلي جاهز</span>
@@ -1521,15 +1497,36 @@
               <span id="ha-status-retry-label">إعادة المحاولة</span>
             </button>
           </div>
+          <!-- 3-Mode Isolation Control Bar (Isolated / Context / Full) + Restore Full Anatomy Button -->
+          <div id="ha-isolation-bar" class="hidden pointer-events-auto ha-surface px-2 py-1 rounded-2xl flex flex-wrap items-center justify-center gap-1 shadow-xl border border-sky-400/35">
+            <button type="button" data-ha-iso-mode="isolated" class="ha-pill-btn !py-1 !px-2.5 !rounded-xl text-[10px] sm:text-[11px] font-extrabold">
+              <span id="ha-iso-isolated-label">معزول</span>
+            </button>
+            <button type="button" data-ha-iso-mode="context" class="ha-pill-btn !py-1 !px-2.5 !rounded-xl text-[10px] sm:text-[11px] font-extrabold">
+              <span id="ha-iso-context-label">بسياق</span>
+            </button>
+            <button type="button" data-ha-iso-mode="full" class="ha-pill-btn !py-1 !px-2.5 !rounded-xl text-[10px] sm:text-[11px] font-extrabold is-active">
+              <span id="ha-iso-full-label">كامل</span>
+            </button>
+            <button type="button" id="ha-restore-full-btn" data-ha-restore-full="1" class="hidden py-1 px-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[10px] sm:text-[11px] shrink-0 transition-colors">
+              <span id="ha-restore-full-label">إظهار الهيكل بالكامل</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Mobile Layers Button -->
-        <button type="button" id="ha-mobile-layers-toggle" class="md:hidden absolute top-14 start-3 z-20 ha-pill-btn text-xs">
-          <span id="ha-mobile-layers-label">الطبقات (10)</span>
+        <!-- Layers & Control Panel Toggle Button (Desktop + Mobile) -->
+        <button type="button" id="ha-mobile-layers-toggle" aria-expanded="true" aria-controls="ha-side-panel" class="absolute top-14 md:top-3 start-3 z-30 ha-pill-btn text-xs flex items-center gap-1.5 shadow-lg">
+          <span id="ha-mobile-layers-label">الطبقات والتحكم</span>
+          <span id="ha-mobile-layers-chevron" class="text-[10px] opacity-80">▲</span>
         </button>
 
         <!-- Side Layer Control Panel -->
-        <aside id="ha-side-panel" class="ha-surface md:flex flex-col gap-2.5 md:w-76 rounded-2xl p-3.5 md:absolute md:top-3 md:start-3 md:max-h-[calc(100%-5.5rem)] overflow-y-auto z-20">
+        <aside id="ha-side-panel" class="ha-surface md:flex flex-col gap-2.5 md:w-76 rounded-2xl p-3.5 md:absolute md:top-14 md:start-3 md:max-h-[calc(100%-6.25rem)] overflow-y-auto z-20">
+          <!-- Panel Header & Close Button -->
+          <div class="flex items-center justify-between gap-2 pb-1.5 border-b ha-border-b">
+            <span id="ha-side-panel-title" class="text-xs font-extrabold ha-accent-text">القائمة التشريحية</span>
+            <button type="button" id="ha-side-panel-close" class="w-6 h-6 rounded-lg ha-icon-btn flex items-center justify-center text-xs shrink-0" aria-label="إغلاق القائمة" title="إغلاق القائمة">✕</button>
+          </div>
           <!-- Body Model Type Selector -->
           <div class="ha-organ-card rounded-xl p-2 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
@@ -1707,8 +1704,6 @@
           </div>
         </aside>
 
-        <!-- Overlapping Structures Disambiguation Picker -->
-        <div id="ha-hit-picker" class="hidden ha-surface rounded-2xl p-2.5 space-y-1.5 z-30 absolute bottom-20 md:bottom-auto md:top-16 inset-x-3 md:inset-x-auto md:end-4 md:w-72 max-h-48 overflow-y-auto shadow-2xl border border-sky-400/35"></div>
         <!-- Floating Quick Info Card (End/Bottom) -->
         <div id="ha-quick-card" class="hidden ha-surface rounded-2xl p-4 space-y-3 z-20 absolute bottom-16 md:bottom-4 inset-x-3 md:inset-x-auto md:end-4 md:w-80 lg:w-96 max-h-[52dvh] overflow-y-auto shadow-2xl"></div>
 

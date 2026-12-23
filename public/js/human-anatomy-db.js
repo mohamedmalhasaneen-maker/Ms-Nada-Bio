@@ -16,13 +16,15 @@
   const allOrgans = [];
 
   const BROAD_ORGAN_IDS = new Set([
-    'skeletal_001', 'skeletal_007', 'skeletal_013', 'skeletal_025',
+    'skeletal_001', 'skeletal_007', 'skeletal_013', 'skeletal_019', 'skeletal_024', 'skeletal_025',
     'muscular_001',
     'nervous_001', 'nervous_002', 'nervous_013', 'nervous_015',
     'digestive_001', 'digestive_008', 'digestive_011',
-    'cardiovascular_001',
-    'integumentary_002'
+    'cardiovascular_001', 'cardiovascular_009',
+    'integumentary_001', 'integumentary_002'
   ]);
+  const referencePartsById = new Map();
+  let exactMeshToOrgans = new Map();
 
   function normalizeArabic(str) {
     return String(str || '')
@@ -102,6 +104,8 @@
     organsById.clear();
     relationsByOrganId.clear();
     meshToOrgans.clear();
+    exactMeshToOrgans.clear();
+    referencePartsById.clear();
     allOrgans.length = 0;
 
     for (const sys of db.systems) {
@@ -124,6 +128,11 @@
 
         if (organ.model_3d && organ.model_3d.available && Array.isArray(organ.model_3d.mesh_names)) {
           for (const meshName of organ.model_3d.mesh_names) {
+            const rawKey = String(meshName || '').trim().toLowerCase();
+            if (rawKey) {
+              if (!exactMeshToOrgans.has(rawKey)) exactMeshToOrgans.set(rawKey, []);
+              exactMeshToOrgans.get(rawKey).push(organ);
+            }
             const norm = normalizeMeshName(meshName);
             if (!norm) continue;
             if (!meshToOrgans.has(norm)) {
@@ -132,6 +141,12 @@
             meshToOrgans.get(norm).push(organ);
           }
         }
+      }
+    }
+
+    if (Array.isArray(db.reference_parts)) {
+      for (const rp of db.reference_parts) {
+        if (rp && rp.id) referencePartsById.set(rp.id, rp);
       }
     }
 
@@ -231,14 +246,15 @@
 
   function findOrganByMeshName(rawMeshName, preferredLayerId, activeSex) {
     if (!cachedDb || !rawMeshName) return null;
+    const rawKey = String(rawMeshName).trim().toLowerCase();
     const norm = normalizeMeshName(rawMeshName);
-    let candidates = meshToOrgans.get(norm);
+    let candidates = exactMeshToOrgans.get(rawKey) || meshToOrgans.get(norm);
 
     if (!candidates || !candidates.length) {
-      // Safe partial substring fallback (ignore ultra-short keys to prevent cross-organ false matches)
+      // Safe partial substring fallback only for long keys (>= 8 chars) to avoid false matches
       let bestKeyLen = 0;
       for (const [key, list] of meshToOrgans.entries()) {
-        if (key.length < 4) continue;
+        if (key.length < 8) continue;
         if ((norm.includes(key) || key.includes(norm)) && key.length > bestKeyLen) {
           candidates = list;
           bestKeyLen = key.length;
@@ -260,13 +276,17 @@
       const bLayerMatch = preferredLayerId && b.model_3d && b.model_3d.layer === preferredLayerId ? 1 : 0;
       if (aLayerMatch !== bLayerMatch) return bLayerMatch - aLayerMatch;
 
+      // Prefer specific child records over broad parent containers
+      const aChildBoost = a.parent_id ? 1 : 0;
+      const bChildBoost = b.parent_id ? 1 : 0;
       const aBroad = BROAD_ORGAN_IDS.has(a.id) ? 1 : 0;
       const bBroad = BROAD_ORGAN_IDS.has(b.id) ? 1 : 0;
       if (aBroad !== bBroad) return aBroad - bBroad;
 
       const aMeshCount = (a.model_3d && a.model_3d.mesh_names ? a.model_3d.mesh_names.length : 999);
       const bMeshCount = (b.model_3d && b.model_3d.mesh_names ? b.model_3d.mesh_names.length : 999);
-      return aMeshCount - bMeshCount;
+      if (aMeshCount !== bMeshCount) return aMeshCount - bMeshCount;
+      return bChildBoost - aChildBoost;
     });
 
     return ranked[0];
@@ -302,6 +322,7 @@
         organ.id,
         organ.name_ar,
         organ.name_en,
+        organ.latin_name,
         organ.description_ar,
         organ.description_en,
         organ.location_ar,
@@ -310,6 +331,9 @@
         organ.function_en,
         organ.structure_ar,
         organ.structure_en,
+        organ.anatomical_details_ar,
+        organ.anatomical_details_en,
+        organ.source_reference ? (organ.source_reference.part_title_ar + ' ' + organ.source_reference.part_title_en) : '',
         subText,
         meshText
       ].join(' '));
@@ -318,7 +342,51 @@
         results.push(organ);
       }
     }
+    // Sort exact/prefix name matches (AR/EN/Latin) first
+    if (q) {
+      results.sort((a, b) => {
+        const score = (o) => {
+          const ar = normalizeSearchText(o.name_ar);
+          const en = normalizeSearchText(o.name_en);
+          const lat = normalizeSearchText(o.latin_name);
+          if (ar === q || en === q || lat === q) return 0;
+          if (ar.startsWith(q) || en.startsWith(q) || lat.startsWith(q)) return 1;
+          if (ar.includes(q) || en.includes(q) || lat.includes(q)) return 2;
+          return 3;
+        };
+        return score(a) - score(b);
+      });
+    }
     return results;
+  }
+
+  function getParent(organId) {
+    const o = organsById.get(organId);
+    if (!o || !o.parent_id) return null;
+    return organsById.get(o.parent_id) || null;
+  }
+
+  function getChildren(organId) {
+    const o = organsById.get(organId);
+    if (!o || !Array.isArray(o.children_ids)) return [];
+    return o.children_ids.map((cid) => organsById.get(cid)).filter(Boolean);
+  }
+
+  function getParentChain(organId) {
+    const chain = [];
+    const seen = new Set();
+    let cur = getParent(organId);
+    while (cur && !seen.has(cur.id)) {
+      seen.add(cur.id);
+      chain.unshift(cur);
+      cur = getParent(cur.id);
+    }
+    return chain;
+  }
+
+  function isAvailableForSex(organ, sex) {
+    if (!organ || !sex || !organ.sex || organ.sex === 'both') return true;
+    return organ.sex === sex;
   }
 
   function getStats() {
@@ -559,6 +627,13 @@
     getSystemById: (id) => systemsById.get(id) || null,
     getAllOrgans: () => allOrgans,
     getOrganById: (id) => organsById.get(id) || null,
+    getParent,
+    getChildren,
+    getParentChain,
+    isAvailableForSex,
+    getReferenceMetadata: () => (cachedDb ? cachedDb.reference_metadata || null : null),
+    getReferenceParts: () => (cachedDb && Array.isArray(cachedDb.reference_parts) ? cachedDb.reference_parts : []),
+    getReferencePartById: (id) => referencePartsById.get(id) || null,
     getRelationshipsForOrgan: (id) => relationsByOrganId.get(id) || [],
     findOrganByMeshName,
     resolveMeshScientificCard,

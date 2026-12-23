@@ -130,7 +130,7 @@
       backMainAtlas: 'الأطلس المنهجي',
       navExplorer: 'المستكشف 3D',
       navSystems: 'الأجهزة الـ 11',
-      navReference: 'المرجع التشريحي',
+      navReference: 'الفهارس والمرجع',
       themeLightTip: 'التبديل للوضع النهاري السريري',
       themeDarkTip: 'التبديل للوضع الليلي التشريحي',
       fullscreenEnterTip: 'ملء الشاشة',
@@ -144,6 +144,8 @@
       sexMaleBadge: 'Male (Z-Anatomy)',
       sexFemaleBadge: 'Female (NIH VH_F)',
       layersTitle: 'طبقات الجسم التشريحية (10)',
+      sidePanelBtn: 'القائمة والطبقات',
+      sidePanelTitle: 'القائمة التشريحية',
       viewModesTitle: 'أوضاع العرض التشريحي',
       modeSkinOnly: 'الجلد فقط',
       modeFullAnatomy: 'الجسم الكامل',
@@ -188,7 +190,7 @@
       skinHairColorLabel: 'لون الشعر',
       skinHairHideLabel: 'إخفاء الشعر',
       skinHairShowLabel: 'إظهار الشعر',
-      searchPlaceholder: 'ابحث عن عضو، عظمة، عضلة، عصب...',
+      searchPlaceholder: 'ابحث بالعربية، الإنجليزية، أو اللاتينية...',
       searchNoResult: 'لا توجد نتائج مطابقة في قاعدة البيانات.',
       showAllLayers: 'إظهار الكل',
       hideAllLayers: 'إخفاء الكل',
@@ -214,7 +216,18 @@
       badgeDataOnly: 'بيانات مرجعية',
       quickOpenDetail: 'فتح الصفحة التشريحية الكاملة',
       quickIsolate: 'عزل في 3D',
-      quickUnisolate: 'إلغاء العزل',
+      quickUnisolate: 'إظهار الهيكل بالكامل',
+      viewModeFull: 'كامل',
+      viewModeContext: 'بسياق',
+      viewModeIsolated: 'معزول',
+      restoreFullAnatomy: 'إظهار الهيكل بالكامل',
+      latinLabel: 'الاسم اللاتيني',
+      pdfSourceLabel: 'المرجع الرسمي (PDF)',
+      parentLabel: 'التركيب الرئيسي',
+      childrenLabel: 'الأجزاء الفرعية التفاعلية',
+      refIndexesTitle: 'فهارس مرجع داتا التشريح.pdf التفاعلية (10 أجزاء — 266 صفحة)',
+      missingMeshBadge: 'غير متاح كمجسم منفصل',
+      isolate3DBtn: 'عزل 3D',
       quickHidePart: 'إخفاء الجزء',
       quickShowPart: 'إظهار الجزء',
       restoreHiddenParts: 'إظهار الأجزاء المخفية',
@@ -270,7 +283,7 @@
       backMainAtlas: 'Curriculum Atlas',
       navExplorer: '3D Explorer',
       navSystems: '11 Systems',
-      navReference: 'Anatomical Reference',
+      navReference: 'Indexes & Reference',
       themeLightTip: 'Switch to Clinical Light Mode',
       themeDarkTip: 'Switch to Dark Studio Mode',
       fullscreenEnterTip: 'Enter Fullscreen',
@@ -284,6 +297,8 @@
       sexMaleBadge: 'Male (Z-Anatomy)',
       sexFemaleBadge: 'Female (NIH VH_F)',
       layersTitle: 'Anatomical Body Layers (10)',
+      sidePanelBtn: 'Menu & Layers',
+      sidePanelTitle: 'Controls & Layers',
       viewModesTitle: 'Anatomical Display Modes',
       modeSkinOnly: 'Skin Only',
       modeFullAnatomy: 'Full Body',
@@ -328,7 +343,7 @@
       skinHairColorLabel: 'Hair Color',
       skinHairHideLabel: 'Hide Hair',
       skinHairShowLabel: 'Show Hair',
-      searchPlaceholder: 'Search organ, bone, muscle, nerve, or ID...',
+      searchPlaceholder: 'Search Arabic, English, or Latin name...',
       searchNoResult: 'No matching structures found in the database.',
       showAllLayers: 'Show All',
       hideAllLayers: 'Hide All',
@@ -354,7 +369,18 @@
       badgeDataOnly: 'Reference Data',
       quickOpenDetail: 'Open Full Structure Page',
       quickIsolate: 'Isolate 3D',
-      quickUnisolate: 'Show All Meshes',
+      quickUnisolate: 'Show Full Anatomy',
+      viewModeFull: 'Full View',
+      viewModeContext: 'Context',
+      viewModeIsolated: 'Isolated',
+      restoreFullAnatomy: 'Show Full Anatomy',
+      latinLabel: 'Latin Name',
+      pdfSourceLabel: 'Reference Source (PDF)',
+      parentLabel: 'Parent Structure',
+      childrenLabel: 'Interactive Sub-parts',
+      refIndexesTitle: 'Interactive PDF Reference Indexes (10 Parts — 266 Pages)',
+      missingMeshBadge: 'No Independent Mesh',
+      isolate3DBtn: 'Isolate 3D',
       quickHidePart: 'Hide Part',
       quickShowPart: 'Show Part',
       restoreHiddenParts: 'Show Hidden Parts',
@@ -446,9 +472,12 @@
     systemsFilter: 'all',
     only3DFilter: false,
     isIsolated: false,
+    viewIsolationMode: 'full', // 'full' | 'context' | 'isolated'
+    expandedPdfPart: 1,
     isXray: false,
     autoRotate: false,
     mobileLayersOpen: false,
+    desktopLayersOpen: true,
     activeViewMode: 'skeleton-only',
     reproScope: 'all', // 'all' | 'external' | 'internal'
     cutawayEnabled: false,
@@ -554,7 +583,6 @@
   let highlightOutlineMeshes = [];
   let highlightTempMaterials = [];
   let selectedNodeMeshRef = null;
-  let lastHitCandidates = [];
 
   function getPooledMaterial(opts) {
     if (window.AnatomySharedCore && window.AnatomySharedCore.getPooledMaterial) {
@@ -584,6 +612,60 @@
     });
     materialPool.set(key, mat);
     return mat;
+  }
+
+  const contextGhostMaterialCache = new WeakMap();
+  function getContextGhostMaterial(baseMat) {
+    if (!baseMat) return baseMat;
+    if (contextGhostMaterialCache.has(baseMat)) return contextGhostMaterialCache.get(baseMat);
+    const cloned = baseMat.clone();
+    cloned.transparent = true;
+    cloned.opacity = 0.14;
+    cloned.depthWrite = false;
+    cloned.needsUpdate = true;
+    contextGhostMaterialCache.set(baseMat, cloned);
+    return cloned;
+  }
+
+  function updateIsolationBarUI() {
+    const bar = el('ha-isolation-bar');
+    const hasSelection = Boolean(state.selectedOrganId || state.selectedNodeCard);
+    const mode = state.viewIsolationMode || (state.isIsolated ? 'isolated' : 'full');
+    const restoreBtn = el('ha-restore-full-btn');
+    const restoreLbl = el('ha-restore-full-label');
+    const c = copy();
+    if (restoreLbl) restoreLbl.textContent = c.restoreFullAnatomy;
+    const lblFull = el('ha-iso-full-label');
+    const lblCtx = el('ha-iso-context-label');
+    const lblIso = el('ha-iso-isolated-label');
+    if (lblFull) lblFull.textContent = c.viewModeFull;
+    if (lblCtx) lblCtx.textContent = c.viewModeContext;
+    if (lblIso) lblIso.textContent = c.viewModeIsolated;
+
+    if (bar) {
+      bar.classList.toggle('hidden', !hasSelection && mode === 'full');
+    }
+    if (restoreBtn) {
+      restoreBtn.classList.toggle('hidden', mode === 'full');
+    }
+    document.querySelectorAll('[data-ha-iso-mode]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-ha-iso-mode') === mode);
+    });
+  }
+
+  function setViewIsolationMode(mode) {
+    const valid = mode === 'isolated' || mode === 'context' || mode === 'full' ? mode : 'full';
+    state.viewIsolationMode = valid;
+    state.isIsolated = valid === 'isolated';
+    updateIsolationBarUI();
+    applyXrayAndIsolationVisuals();
+    renderQuickCard();
+    if (state.detailModalOrganId) renderDetailModal(state.detailModalOrganId);
+    const c = copy();
+    if (valid === 'full') setStatusPill(c.statusReady, false);
+    else if (valid === 'context') setStatusPill((getLang() === 'en' ? 'Context View: selected opaque, surroundings semi-transparent' : 'وضع السياق: التركيب المحدد واضح والمحيط شفاف جزئياً'), false);
+    else setStatusPill((getLang() === 'en' ? 'Isolated View active — tap "Show Full Anatomy" to restore' : 'وضع العزل نشط — اضغط «إظهار الهيكل بالكامل» للاستعادة'), false);
+    requestRender();
   }
 
   function ensureSharedEffectMaterials() {
@@ -731,6 +813,31 @@
     }
   }
 
+  function syncSidePanelUI() {
+    const drawer = el('ha-side-panel');
+    const toggleBtn = el('ha-mobile-layers-toggle');
+    const chevron = el('ha-mobile-layers-chevron');
+    const closeBtn = el('ha-side-panel-close');
+    const isDesktop = typeof window !== 'undefined' ? window.innerWidth >= 768 : true;
+    const isOpen = isDesktop ? Boolean(state.desktopLayersOpen) : Boolean(state.mobileLayersOpen);
+    if (drawer) {
+      drawer.classList.toggle('is-desktop-collapsed', isDesktop && !state.desktopLayersOpen);
+      drawer.classList.toggle('is-mobile-open', !isDesktop && Boolean(state.mobileLayersOpen));
+    }
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('is-active', isOpen);
+      toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+    if (chevron) {
+      chevron.textContent = isOpen ? '▲' : '▼';
+    }
+    if (closeBtn) {
+      const tip = getLang() === 'en' ? 'Close menu' : 'إغلاق القائمة';
+      closeBtn.setAttribute('aria-label', tip);
+      closeBtn.setAttribute('title', tip);
+    }
+  }
+
   function applyTexts() {
     const sec = el('human-anatomy-atlas-section');
     if (!sec) return;
@@ -797,7 +904,8 @@
       'ha-cam-left-label': c.camLeft,
       'ha-cam-rotate-label': c.camRotate,
       'ha-status-retry-label': c.retryBtn,
-      'ha-mobile-layers-label': c.layersTitle
+      'ha-mobile-layers-label': c.sidePanelBtn,
+      'ha-side-panel-title': c.sidePanelTitle
     };
     for (const [id, text] of Object.entries(mapText)) {
       const node = el(id);
@@ -807,11 +915,14 @@
     const searchInput = el('ha-search-input');
     if (searchInput) searchInput.placeholder = c.searchPlaceholder;
 
+    syncSidePanelUI();
+
     updateBodySexUI();
     updateDisplayModeButtonsUI();
     updateCutawayControlsUI();
     updateSkinPanelUI();
     updateReproPanelUI();
+    updateIsolationBarUI();
     renderLayerButtons();
     renderSearchResults();
     renderQuickCard();
@@ -1463,7 +1574,6 @@
       }
 
       if (!bestByKey.size) {
-        hideHitPicker();
         return;
       }
 
@@ -1475,13 +1585,7 @@
       });
 
       const primary = candidates[0];
-      lastHitCandidates = candidates.slice(0, 6);
-      handleMeshClick(primary.mesh, { fromPicker: false, keepPicker: candidates.length > 1 });
-      if (candidates.length > 1) {
-        renderHitPicker(lastHitCandidates, primary.key);
-      } else {
-        hideHitPicker();
-      }
+      handleMeshClick(primary.mesh, {});
     };
 
     if (window.AnatomySharedCore && window.AnatomySharedCore.DirectOrbitController) {
@@ -1528,6 +1632,7 @@
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
+        syncSidePanelUI();
         requestRender();
       });
       resizeObserver.observe(container);
@@ -8465,8 +8570,6 @@
     // Dispose and rebuild ALL loaded layers for the chosen sex (raw GLBs remain cached — zero re-download!)
     state.selectedNodeCard = null;
     selectedNodeMeshRef = null;
-    lastHitCandidates = [];
-    hideHitPicker();
     disposeAndClearAllBuiltLayers();
     updateReproPanelUI();
     updateSkinPanelUI();
@@ -8622,11 +8725,15 @@
     ensureSharedEffectMaterials();
     const selectedId = state.selectedOrganId;
     const targetOrgan = selectedId && window.HumanAnatomyDB ? window.HumanAnatomyDB.getOrganById(selectedId) : null;
+    const targetRawNames = targetOrgan && targetOrgan.model_3d
+      ? [...(Array.isArray(targetOrgan.model_3d.mesh_names) ? targetOrgan.model_3d.mesh_names : []), ...(Array.isArray(targetOrgan.model_3d.verified_mesh_names) ? targetOrgan.model_3d.verified_mesh_names : [])]
+      : [];
     const targetMeshesSet = new Set(
-      targetOrgan && targetOrgan.model_3d && Array.isArray(targetOrgan.model_3d.mesh_names)
-        ? targetOrgan.model_3d.mesh_names.map((n) => window.HumanAnatomyDB.normalizeMeshName(n))
-        : []
+      targetRawNames.map((n) => window.HumanAnatomyDB.normalizeMeshName(n)).filter(Boolean)
     );
+    const isoMode = state.viewIsolationMode || (state.isIsolated ? 'isolated' : 'full');
+    const isIsolatedActive = isoMode === 'isolated' && Boolean(selectedId || selectedNodeMeshRef);
+    const isContextActive = isoMode === 'context' && Boolean(selectedId || selectedNodeMeshRef);
     const hiddenMeshesSet = buildHiddenMeshesSet();
 
     const skinVisible = Boolean(state.layerVisibility.skin);
@@ -8823,10 +8930,20 @@
 
           m.material = clipThisLayer ? getCutawayMaterial(baseMat) : baseMat;
 
-          if (state.isIsolated && selectedId && m.userData.anatomyId !== selectedId && !targetMeshesSet.has(m.userData.normName)) {
+          const skinIsMatch =
+            (selectedId && m.userData.anatomyId === selectedId) ||
+            (targetMeshesSet.size > 0 && targetMeshesSet.has(m.userData.normName)) ||
+            (!selectedId && selectedNodeMeshRef && m === selectedNodeMeshRef);
+
+          if (isIsolatedActive && !skinIsMatch) {
             m.visible = false;
             m.userData.logicalHidden = true;
             if (m.userData.depthPrePassMesh) m.userData.depthPrePassMesh.visible = false;
+          } else if (isContextActive && !skinIsMatch) {
+            m.material = getContextGhostMaterial(baseMat);
+            if (m.userData.depthPrePassMesh) m.userData.depthPrePassMesh.visible = false;
+            m.userData.nonPickableWhenGhost = true;
+            if (layerVis && m.visible) visibleMeshCount++;
           } else if (layerVis && m.visible) {
             visibleMeshCount++;
           }
@@ -8841,15 +8958,25 @@
 
         const isMatch =
           (selectedId && m.userData.anatomyId === selectedId) ||
-          (targetMeshesSet.size > 0 && targetMeshesSet.has(m.userData.normName));
+          (targetMeshesSet.size > 0 && targetMeshesSet.has(m.userData.normName)) ||
+          (!selectedId && selectedNodeMeshRef && m === selectedNodeMeshRef);
 
         if (isMatch) {
           m.visible = true;
           m.userData.logicalHidden = false;
+          if (m.userData.baseMaterial) {
+            m.material = clipThisLayer ? getCutawayMaterial(m.userData.baseMaterial) : m.userData.baseMaterial;
+          }
           attachHighlightToMesh(m);
-        } else if (state.isIsolated && selectedId) {
+        } else if (isIsolatedActive) {
           m.visible = false;
           m.userData.logicalHidden = true;
+        } else if (isContextActive) {
+          m.visible = true;
+          m.userData.logicalHidden = false;
+          if (m.userData.baseMaterial) {
+            m.material = getContextGhostMaterial(m.userData.baseMaterial);
+          }
         } else if (state.isXray && (layerId === 'skeletal' || layerId === 'muscular')) {
           m.visible = true;
           m.userData.logicalHidden = false;
@@ -8929,10 +9056,12 @@
     else if (preset === 'left') tweenCameraTo(new THREE.Vector3(-dist, 0.08, 0.05), new THREE.Vector3(0, 0.04, 0));
     else if (preset === 'reset') {
       state.isIsolated = false;
+      state.viewIsolationMode = 'full';
       state.isXray = false;
       state.autoRotate = false;
       state.hiddenOrganIds.clear();
       updateControlButtonsState();
+      updateIsolationBarUI();
       applyXrayAndIsolationVisuals();
       renderLayerButtons();
       renderQuickCard();
@@ -8962,50 +9091,8 @@
     tweenCameraTo(center.clone().addScaledVector(dir, dist), center, 650);
   }
 
-  function hideHitPicker() {
-    const picker = el('ha-hit-picker');
-    if (picker) picker.classList.add('hidden');
-  }
-
-  function renderHitPicker(candidates, activeKey) {
-    const picker = el('ha-hit-picker');
-    if (!picker || !candidates || candidates.length < 2) {
-      hideHitPicker();
-      return;
-    }
-    const isEn = getLang() === 'en';
-    const title = isEn ? 'Overlapping Structures (Tap to Select)' : 'تراكيب متداخلة — اختر الجزء المطلوب';
-    const rows = candidates.map((cand, idx) => {
-      const m = cand.mesh;
-      const ud = m.userData || {};
-      const organ = window.HumanAnatomyDB
-        ? (ud.anatomyId
-          ? window.HumanAnatomyDB.getOrganById(ud.anatomyId)
-          : window.HumanAnatomyDB.resolveMeshScientificCard(ud.rawNodeName, ud.layerId, state.bodySex))
-        : null;
-      const label = organ ? (isEn ? organ.name_en : organ.name_ar) : (ud.rawNodeName || 'Structure');
-      const layerLabel = (copy().layers && copy().layers[ud.layerId]) || ud.layerId || '';
-      const active = cand.key === activeKey;
-      return `
-        <button type="button" data-ha-pick-hit="${idx}" class="w-full text-start px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-[11px] font-bold transition-colors ${active ? 'bg-sky-500/20 border border-sky-400/50 text-sky-300' : 'ha-icon-btn'}">
-          <span class="truncate">${escapeHtml(label)}</span>
-          <span class="text-[9px] font-mono opacity-75 shrink-0">${escapeHtml(layerLabel)}</span>
-        </button>
-      `;
-    }).join('');
-    picker.classList.remove('hidden');
-    picker.innerHTML = `
-      <div class="flex items-center justify-between gap-2 pb-1 border-b ha-border-b">
-        <span class="text-[10px] font-extrabold ha-accent-text">${escapeHtml(title)}</span>
-        <button type="button" data-ha-close-picker="1" class="text-[10px] px-1.5 py-0.5 rounded ha-icon-btn">✕</button>
-      </div>
-      <div class="space-y-1">${rows}</div>
-    `;
-  }
-
   function handleMeshClick(mesh, opts) {
     if (!mesh || !mesh.userData) return;
-    const options = opts || {};
     let organ = null;
     if (mesh.userData.anatomyId && window.HumanAnatomyDB) {
       organ = window.HumanAnatomyDB.getOrganById(mesh.userData.anatomyId);
@@ -9027,10 +9114,13 @@
     state.selectedOrganId = null;
     state.selectedNodeCard = synthesized;
     selectedNodeMeshRef = mesh;
-    state.isIsolated = false;
+    if (state.viewIsolationMode !== 'isolated' && state.viewIsolationMode !== 'context') {
+      state.viewIsolationMode = 'full';
+      state.isIsolated = false;
+    }
+    updateIsolationBarUI();
     applyXrayAndIsolationVisuals();
     renderQuickCard();
-    if (!options.keepPicker && !options.fromPicker) hideHitPicker();
     const displayName = synthesized
       ? (getLang() === 'en' ? synthesized.name_en : synthesized.name_ar)
       : (mesh.userData.rawNodeName || 'Anatomical Structure');
@@ -9052,8 +9142,18 @@
     state.selectedOrganId = organ.id;
     state.selectedNodeCard = null;
     selectedNodeMeshRef = null;
-    state.isIsolated = false;
+    if (options.isolationMode) {
+      state.viewIsolationMode = options.isolationMode;
+      state.isIsolated = options.isolationMode === 'isolated';
+    } else if (state.viewIsolationMode === 'isolated' || state.viewIsolationMode === 'context') {
+      // Keep user's chosen isolation/context mode when jumping between organs
+      state.isIsolated = state.viewIsolationMode === 'isolated';
+    } else {
+      state.viewIsolationMode = 'full';
+      state.isIsolated = false;
+    }
     state.hiddenOrganIds.delete(organ.id);
+    updateIsolationBarUI();
 
     if (options.switchToExplorer !== false) {
       setView('explorer');
@@ -9155,6 +9255,7 @@
       const sys = window.HumanAnatomyDB.getSystemById(o.system_id);
       const name = localizeField(o, 'name');
       const sysName = sys ? localizeField(sys, 'name') : o.system_id;
+      const latin = o.latin_name ? ` • ${o.latin_name}` : '';
       const has3D = o.model_3d && o.model_3d.available;
       return `
         <button
@@ -9164,10 +9265,10 @@
         >
           <div class="min-w-0">
             <div class="text-xs font-bold truncate">${escapeHtml(name)}</div>
-            <div class="text-[10px] ha-text-muted truncate">${escapeHtml(sysName)} • ${escapeHtml(o.id)}</div>
+            <div class="text-[10px] ha-text-muted truncate">${escapeHtml(sysName)}${escapeHtml(latin)}</div>
           </div>
-          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded shrink-0 ${has3D ? 'bg-sky-500/20 text-sky-400' : 'ha-badge-muted'}">
-            ${has3D ? '3D' : (getLang() === 'en' ? 'Info' : 'بيانات')}
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded shrink-0 ${has3D ? 'bg-sky-500/20 text-sky-400' : 'bg-amber-500/15 text-amber-400'}">
+            ${has3D ? '3D' : (getLang() === 'en' ? 'Ref' : 'مرجع')}
           </span>
         </button>
       `;
@@ -9224,6 +9325,34 @@
         </div>`
       : '';
 
+    const parentObj = !isSynthesized && window.HumanAnatomyDB.getParent ? window.HumanAnatomyDB.getParent(o.id) : null;
+    const childrenList = !isSynthesized && window.HumanAnatomyDB.getChildren ? window.HumanAnatomyDB.getChildren(o.id) : [];
+    const srcRef = o.source_reference || null;
+    const currentIsoMode = state.viewIsolationMode || (state.isIsolated ? 'isolated' : 'full');
+
+    const parentHtml = parentObj
+      ? `<div class="pt-1 border-t ha-border-b flex items-center gap-1.5 text-[10px]">
+          <span class="ha-text-muted font-bold shrink-0">${escapeHtml(c.parentLabel)}:</span>
+          <button type="button" data-ha-select-organ="${escapeHtml(parentObj.id)}" class="px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 font-bold truncate">↑ ${escapeHtml(localizeField(parentObj, 'name'))}</button>
+        </div>`
+      : '';
+
+    const childrenHtml = childrenList.length
+      ? `<div class="pt-1 border-t ha-border-b space-y-1">
+          <div class="text-[10px] font-extrabold ha-accent-text">${escapeHtml(c.childrenLabel)} (${childrenList.length})</div>
+          <div class="flex flex-wrap gap-1">${childrenList.slice(0, 12).map((ch) => {
+            const ch3D = ch.model_3d && ch.model_3d.available;
+            return `<button type="button" data-ha-select-organ="${escapeHtml(ch.id)}" class="text-[10px] px-1.5 py-0.5 rounded font-bold cursor-pointer ${ch3D ? 'bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25' : 'bg-slate-500/15 ha-text-muted hover:bg-slate-500/25'}">${escapeHtml(localizeField(ch, 'name'))}</button>`;
+          }).join('')}</div>
+        </div>`
+      : '';
+
+    const pdfRefHtml = srcRef
+      ? `<div class="pt-1 border-t ha-border-b text-[10px] ha-text-muted">
+          <strong>${escapeHtml(c.pdfSourceLabel)}:</strong> ${escapeHtml(srcRef.document)} — ${escapeHtml(isEn ? ('Part ' + srcRef.part + ': ' + srcRef.part_title_en) : ('الجزء ' + srcRef.part + ': ' + srcRef.part_title_ar))} (p. ${escapeHtml(srcRef.pdf_pages)})
+        </div>`
+      : '';
+
     card.classList.remove('hidden');
     card.innerHTML = `
       <div class="flex items-start justify-between gap-2">
@@ -9234,6 +9363,7 @@
           </div>
           <h3 class="text-sm sm:text-base font-extrabold leading-snug">${escapeHtml(localizeField(o, 'name'))}</h3>
           <p class="text-[11px] font-mono ha-text-muted truncate">${escapeHtml(isEn ? o.name_ar : o.name_en)}</p>
+          ${o.latin_name ? `<p class="text-[10px] italic text-sky-400/90 truncate">${escapeHtml(c.latinLabel)}: ${escapeHtml(o.latin_name)}</p>` : ''}
         </div>
         <button type="button" data-ha-clear-selection="1" class="w-7 h-7 rounded-lg ha-icon-btn flex items-center justify-center shrink-0" aria-label="${escapeHtml(c.quickClear)}">✕</button>
       </div>
@@ -9245,11 +9375,21 @@
         ${originText ? `<p class="leading-relaxed"><strong class="text-rose-400">${escapeHtml(c.detailOrigin)}:</strong> ${escapeHtml(originText)}</p>` : ''}
         ${insertionText ? `<p class="leading-relaxed"><strong class="text-rose-400">${escapeHtml(c.detailInsertion)}:</strong> ${escapeHtml(insertionText)}</p>` : ''}
         ${pathwayText ? `<p class="leading-relaxed"><strong class="text-amber-400">${isEn ? 'Pathway' : 'المسار'}:</strong> ${escapeHtml(pathwayText)}</p>` : ''}
+        ${parentHtml}
+        ${childrenHtml}
         ${subsHtml}
         ${relsHtml}
+        ${pdfRefHtml}
         ${srcHtml}
       </div>
-      ${!has3D ? `<div class="text-[11px] px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-400/30 text-amber-400">${escapeHtml(localizeField(o.model_3d, 'note') || c.no3DAvailableBadge)}</div>` : ''}
+      ${!has3D ? `<div class="text-[11px] px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-400/30 text-amber-400">⚠ ${escapeHtml(c.missingMeshBadge)} — ${escapeHtml(localizeField(o.model_3d, 'missing_reason') || localizeField(o.model_3d, 'note') || c.no3DAvailableBadge)}</div>` : ''}
+      ${has3D ? `
+        <div class="grid grid-cols-3 gap-1 pt-1">
+          <button type="button" data-ha-iso-mode="isolated" class="ha-icon-btn py-1.5 px-1.5 rounded-lg text-[10px] font-extrabold text-center ${currentIsoMode === 'isolated' ? 'is-active' : ''}">${escapeHtml(c.viewModeIsolated)}</button>
+          <button type="button" data-ha-iso-mode="context" class="ha-icon-btn py-1.5 px-1.5 rounded-lg text-[10px] font-extrabold text-center ${currentIsoMode === 'context' ? 'is-active' : ''}">${escapeHtml(c.viewModeContext)}</button>
+          <button type="button" data-ha-iso-mode="full" class="ha-icon-btn py-1.5 px-1.5 rounded-lg text-[10px] font-extrabold text-center ${currentIsoMode === 'full' ? 'is-active' : ''}">${escapeHtml(c.viewModeFull)}</button>
+        </div>
+      ` : ''}
       <div class="flex flex-wrap items-center gap-1.5 pt-1">
         ${!isSynthesized ? `
           <button type="button" data-ha-open-detail="${escapeHtml(o.id)}" class="flex-1 py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs text-center transition-colors">
@@ -9260,9 +9400,6 @@
           ${!isSynthesized ? `
             <button type="button" data-ha-toggle-hide-part="${escapeHtml(o.id)}" class="py-2 px-2.5 rounded-xl ha-icon-btn text-xs font-bold ${isHidden ? 'is-active' : ''}">
               ${escapeHtml(isHidden ? c.quickShowPart : c.quickHidePart)}
-            </button>
-            <button type="button" data-ha-toggle-isolate="1" class="py-2 px-2.5 rounded-xl ha-icon-btn text-xs font-bold ${state.isIsolated ? 'is-active' : ''}">
-              ${escapeHtml(state.isIsolated ? c.quickUnisolate : c.quickIsolate)}
             </button>
           ` : ''}
           <button type="button" data-ha-focus-cam="1" class="py-2 px-2.5 rounded-xl ha-icon-btn text-xs font-bold">
@@ -9396,101 +9533,78 @@
     const db = window.HumanAnatomyDB.getDatabase();
     if (!db) return;
 
-    if (!state.auditReport) {
-      ensureAuditReportLoaded().then((rep) => {
-        if (rep && state.view === 'reference') renderReferenceView();
-      });
-    }
-
     const c = copy();
     const lang = getLang();
-    const pos = db.anatomical_position;
     const notes = lang === 'en' ? db.notes_en : db.notes_ar;
-    const audit = state.auditReport;
 
-    const auditHtml = audit ? `
-      <section class="ha-surface rounded-3xl p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-base font-extrabold ha-accent-text">${escapeHtml(c.refAuditTitle)}</h3>
-          <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400">
-            ${escapeHtml(String(audit.summary.after_3d_mapped_structures) + '/' + String(audit.summary.total_structures) + ' (' + audit.summary.macroscopic_3d_coverage_pct + '%)')}
-          </span>
+    const refParts = window.HumanAnatomyDB.getReferenceParts ? window.HumanAnatomyDB.getReferenceParts() : [];
+    const activePartNum = Number(state.expandedPdfPart) || 1;
+    const pdfIndexesHtml = refParts.length ? `
+      <section class="ha-surface rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b ha-border-b pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-black ha-accent-text">${escapeHtml(c.refIndexesTitle)}</h2>
+            <p class="text-[11px] sm:text-xs ha-text-muted mt-0.5">${escapeHtml(lang === 'en' ? 'Click any part or structure to open details or jump & isolate directly in 3D.' : 'انقر على أي جزء أو تركيب لفتح التفاصيل أو الانتقال والعزل المباشر داخل المجسم 3D.')}</p>
+          </div>
+          <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-400">266 pp • 10 Parts</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          ${(audit.resolved_gaps || []).map((gap) => `
-            <div class="ha-organ-card rounded-2xl p-3.5 space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold text-emerald-400">${escapeHtml(localizeField(gap, 'title'))}</span>
-                <span class="text-[10px] font-mono ha-badge-muted px-2 py-0.5 rounded">✓ ${escapeHtml(gap.id)}</span>
-              </div>
-              <p class="text-xs ha-text-muted leading-relaxed">${escapeHtml(localizeField(gap, 'detail'))}</p>
-            </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          ${refParts.map((rp) => `
+            <button type="button" data-ha-pdf-part="${rp.part}" class="ha-pill-btn shrink-0 text-[11px] ${activePartNum === rp.part ? 'is-active' : ''}">
+              <span class="font-mono font-black">${rp.part}.</span>
+              <span>${escapeHtml(lang === 'en' ? rp.title_en : rp.title_ar)}</span>
+            </button>
           `).join('')}
         </div>
-        <div class="space-y-2 pt-1">
-          <h4 class="text-xs font-extrabold text-amber-400">${escapeHtml(c.refAuditMicroTitle)}</h4>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-            ${(audit.transparent_unavailable_microscopic || []).map((m) => `
-              <div class="ha-organ-card rounded-xl p-3 space-y-1 border border-amber-400/25">
-                <div class="text-xs font-extrabold">${escapeHtml(localizeField(m, 'name'))}</div>
-                <p class="text-[11px] ha-text-muted leading-snug">${escapeHtml(localizeField(m, 'reason'))}</p>
+        ${refParts.filter((rp) => rp.part === activePartNum).map((rp) => `
+          <div class="space-y-3 pt-1">
+            <div class="ha-organ-card rounded-2xl p-3.5 space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-black">${rp.part}. ${escapeHtml(lang === 'en' ? rp.title_en : rp.title_ar)}</h3>
+                <span class="text-[10px] font-mono ha-badge-muted px-2 py-0.5 rounded">PDF pp. ${escapeHtml(rp.pdf_pages)}</span>
               </div>
-            `).join('')}
+              <p class="text-xs ha-text-muted leading-relaxed">${escapeHtml(lang === 'en' ? rp.summary_en : rp.summary_ar)}</p>
+            </div>
+            ${(rp.sections || []).map((sec) => {
+              const items = (sec.organ_ids || [])
+                .map((id) => window.HumanAnatomyDB.getOrganById(id))
+                .filter(Boolean);
+              return `
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2 px-1">
+                    <h4 class="text-xs sm:text-sm font-extrabold">${escapeHtml(lang === 'en' ? sec.title_en : sec.title_ar)}</h4>
+                    <span class="text-[10px] font-mono ha-text-muted">p. ${escapeHtml(sec.pdf_pages)} • ${items.length}</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                    ${items.map((o) => {
+                      const has3D = o.model_3d && o.model_3d.available;
+                      const wrongSex = o.sex && o.sex !== 'both' && o.sex !== state.bodySex;
+                      return `
+                        <div class="ha-organ-card rounded-xl p-2.5 flex items-center justify-between gap-2">
+                          <button type="button" data-ha-open-detail="${escapeHtml(o.id)}" class="min-w-0 text-start flex-1">
+                            <div class="text-xs font-bold truncate">${escapeHtml(localizeField(o, 'name'))}</div>
+                            <div class="text-[10px] ha-text-muted truncate font-mono">${escapeHtml(o.latin_name || (lang === 'en' ? o.name_ar : o.name_en))}</div>
+                          </button>
+                          <div class="flex items-center gap-1 shrink-0">
+                            ${has3D ? `
+                              <button type="button" data-ha-isolate-3d="${escapeHtml(o.id)}" class="px-2 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-400 font-bold text-[10px]" title="${escapeHtml(wrongSex ? (lang === 'en' ? 'Switches body model' : 'يبدّل نموذج الجسم تلقائياً') : '')}">${escapeHtml(c.isolate3DBtn)}</button>
+                            ` : `<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">${escapeHtml(lang === 'en' ? 'No 3D' : 'بلا مجسم')}</span>`}
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
           </div>
-        </div>
+        `).join('')}
       </section>
     ` : '';
 
     view.innerHTML = `
       <div class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5 pb-12">
-        ${auditHtml}
-
-        <section class="ha-surface rounded-3xl p-5 space-y-3">
-          <h2 class="text-lg font-black">${escapeHtml(c.refPositionTitle)}</h2>
-          <p class="text-sm font-bold ha-accent-text">${escapeHtml(localizeField(pos, 'name'))}</p>
-          <p class="text-sm ha-text-muted leading-relaxed">${escapeHtml(localizeField(pos, 'description'))}</p>
-        </section>
-
-        <section class="ha-surface rounded-3xl p-5 space-y-3">
-          <h3 class="text-base font-extrabold">${escapeHtml(c.refPlanesTitle)}</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            ${(pos.planes || []).map((p) => `
-              <div class="ha-organ-card rounded-2xl p-4 space-y-1">
-                <div class="text-sm font-extrabold">${escapeHtml(p[lang] || p.en)}</div>
-                <div class="text-[11px] font-mono ha-text-muted">${escapeHtml(lang === 'en' ? p.ar : p.en)}</div>
-                <p class="text-xs ha-text-muted leading-relaxed pt-1">${escapeHtml(localizeField(p, 'meaning'))}</p>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-
-        <section class="ha-surface rounded-3xl p-5 space-y-3">
-          <h3 class="text-base font-extrabold">${escapeHtml(c.refDirectionsTitle)}</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            ${(pos.directional_terms || []).map((d) => `
-              <div class="ha-organ-card rounded-xl p-3 space-y-1">
-                <div class="text-xs font-extrabold ha-accent-text">${escapeHtml(d[lang] || d.en)}</div>
-                <div class="text-[11px] font-mono ha-text-muted">${escapeHtml(lang === 'en' ? d.ar : d.en)}</div>
-                <p class="text-[11px] ha-text-muted leading-snug">${escapeHtml(localizeField(d, 'meaning'))}</p>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-
-        <section class="ha-surface rounded-3xl p-5 space-y-3">
-          <h3 class="text-base font-extrabold">${escapeHtml(c.refOrganizationTitle)}</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            ${(db.organization_levels || []).map((lvl) => `
-              <div class="ha-organ-card rounded-2xl p-4 space-y-1">
-                <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 font-mono text-xs font-bold flex items-center justify-center">${lvl.order}</span>
-                  <span class="text-sm font-extrabold">${escapeHtml(lvl[lang] || lvl.en)}</span>
-                </div>
-                <p class="text-xs ha-text-muted leading-relaxed pt-1">${escapeHtml(localizeField(lvl, 'meaning'))}</p>
-              </div>
-            `).join('')}
-          </div>
-        </section>
+        ${pdfIndexesHtml}
 
         <section class="ha-surface rounded-3xl p-5 space-y-3">
           <h3 class="text-base font-extrabold">${escapeHtml(c.refSourcesTitle)}</h3>
@@ -9557,6 +9671,8 @@
           </div>
           <h2 class="text-xl sm:text-2xl font-black">${escapeHtml(localizeField(o, 'name'))}</h2>
           <p class="text-xs font-mono ha-text-muted">${escapeHtml(lang === 'en' ? o.name_ar : o.name_en)}</p>
+          ${o.latin_name ? `<p class="text-xs italic text-sky-400">${escapeHtml(c.latinLabel)}: ${escapeHtml(o.latin_name)}</p>` : ''}
+          ${o.source_reference ? `<p class="text-[11px] ha-text-muted">${escapeHtml(c.pdfSourceLabel)}: <strong>${escapeHtml(o.source_reference.document)}</strong> — ${escapeHtml(lang === 'en' ? ('Part ' + o.source_reference.part + ': ' + o.source_reference.part_title_en) : ('الجزء ' + o.source_reference.part + ': ' + o.source_reference.part_title_ar))} (p. ${escapeHtml(o.source_reference.pdf_pages)})</p>` : ''}
         </div>
         <button type="button" data-ha-close-detail="1" class="w-9 h-9 rounded-xl ha-icon-btn flex items-center justify-center shrink-0" aria-label="${escapeHtml(c.detailBack)}">✕</button>
       </div>
@@ -9591,6 +9707,30 @@
           ${pathwayText ? `<div class="md:col-span-2 ha-organ-card rounded-2xl p-4 space-y-1"><h4 class="text-xs font-extrabold text-amber-400">${escapeHtml(c.detailPathway)}</h4><p class="text-sm">${escapeHtml(pathwayText)}</p></div>` : ''}
         </div>
       ` : ''}
+
+      ${(function () {
+        const pChain = window.HumanAnatomyDB.getParentChain ? window.HumanAnatomyDB.getParentChain(o.id) : [];
+        const kids = window.HumanAnatomyDB.getChildren ? window.HumanAnatomyDB.getChildren(o.id) : [];
+        if (!pChain.length && !kids.length) return '';
+        return `
+          <div class="ha-organ-card rounded-2xl p-4 space-y-2.5 mb-4">
+            ${pChain.length ? `
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="font-extrabold ha-text-muted">${escapeHtml(c.parentLabel)}:</span>
+                ${pChain.map((p) => `<button type="button" data-ha-open-detail="${escapeHtml(p.id)}" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 font-bold">${escapeHtml(localizeField(p, 'name'))}</button>`).join('<span class="ha-text-muted">→</span>')}
+              </div>
+            ` : ''}
+            ${kids.length ? `
+              <div class="space-y-1.5">
+                <div class="text-xs font-extrabold ha-accent-text">${escapeHtml(c.childrenLabel)} (${kids.length})</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${kids.map((ch) => `<button type="button" data-ha-open-detail="${escapeHtml(ch.id)}" class="text-xs font-bold px-2.5 py-1 rounded-lg ${ch.model_3d && ch.model_3d.available ? 'bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25' : 'ha-badge-muted'}">${escapeHtml(localizeField(ch, 'name'))}</button>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      })()}
 
       ${Array.isArray(o.substructures) && o.substructures.length ? `
         <div class="space-y-2 mb-4">
@@ -9629,17 +9769,20 @@
           <div class="text-xs font-extrabold">${escapeHtml(c.detailModelInfo)}</div>
           <div class="text-xs ha-text-muted">
             ${has3D
-              ? escapeHtml((o.model_3d.attribution || 'Z-Anatomy / BodyParts3D') + ' • ' + (c.layers[o.model_3d.layer] || o.model_3d.layer))
-              : escapeHtml(localizeField(o.model_3d, 'note') || c.no3DAvailableBadge)}
+              ? escapeHtml((o.model_3d.attribution || 'Z-Anatomy / BodyParts3D') + ' • ' + (c.layers[o.model_3d.layer] || o.model_3d.layer) + (o.model_3d.verified_mesh_count ? (' • ' + o.model_3d.verified_mesh_count + ' mesh') : ''))
+              : escapeHtml('⚠ ' + c.missingMeshBadge + ' — ' + (localizeField(o.model_3d, 'missing_reason') || localizeField(o.model_3d, 'note') || c.no3DAvailableBadge))}
           </div>
           ${has3D && o.model_3d.id ? `<div class="text-[11px] font-mono ha-accent-text">${escapeHtml(c.detailModelIdLabel)}: ${escapeHtml(o.model_3d.id)}</div>` : ''}
         </div>
         ${has3D ? `
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" data-ha-toggle-hide-part="${escapeHtml(o.id)}" class="py-2.5 px-3.5 rounded-xl ha-icon-btn text-xs font-extrabold ${isHidden ? 'is-active' : ''}">
+            <button type="button" data-ha-toggle-hide-part="${escapeHtml(o.id)}" class="py-2 px-3 rounded-xl ha-icon-btn text-xs font-extrabold ${isHidden ? 'is-active' : ''}">
               ${escapeHtml(isHidden ? c.quickShowPart : c.quickHidePart)}
             </button>
-            <button type="button" data-ha-jump-3d="${escapeHtml(o.id)}" class="py-2.5 px-5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs shrink-0">
+            <button type="button" data-ha-isolate-3d="${escapeHtml(o.id)}" class="py-2 px-3.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs shrink-0">
+              ${escapeHtml(c.isolate3DBtn)}
+            </button>
+            <button type="button" data-ha-jump-3d="${escapeHtml(o.id)}" class="py-2 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs shrink-0">
               ${escapeHtml(c.openIn3D)}
             </button>
           </div>
@@ -9834,9 +9977,19 @@
         return;
       }
       if (target.id === 'ha-mobile-layers-toggle') {
-        state.mobileLayersOpen = !state.mobileLayersOpen;
-        const drawer = el('ha-side-panel');
-        if (drawer) drawer.classList.toggle('is-mobile-open', state.mobileLayersOpen);
+        const isDesktop = window.innerWidth >= 768;
+        if (isDesktop) {
+          state.desktopLayersOpen = !state.desktopLayersOpen;
+        } else {
+          state.mobileLayersOpen = !state.mobileLayersOpen;
+        }
+        syncSidePanelUI();
+        return;
+      }
+      if (target.id === 'ha-side-panel-close') {
+        state.desktopLayersOpen = false;
+        state.mobileLayersOpen = false;
+        syncSidePanelUI();
         return;
       }
       if (target.hasAttribute('data-ha-view-btn')) {
@@ -10059,33 +10212,38 @@
         restoreAllHiddenParts();
         return;
       }
-      if (target.hasAttribute('data-ha-pick-hit')) {
-        const idx = Number(target.getAttribute('data-ha-pick-hit'));
-        const cand = lastHitCandidates[idx];
-        if (cand && cand.mesh) {
-          handleMeshClick(cand.mesh, { fromPicker: true, keepPicker: true });
-          renderHitPicker(lastHitCandidates, cand.key);
-        }
-        return;
-      }
-      if (target.hasAttribute('data-ha-close-picker')) {
-        hideHitPicker();
-        return;
-      }
       if (target.hasAttribute('data-ha-clear-selection')) {
         state.selectedOrganId = null;
         state.selectedNodeCard = null;
         selectedNodeMeshRef = null;
         state.isIsolated = false;
-        hideHitPicker();
+        state.viewIsolationMode = 'full';
+        updateIsolationBarUI();
         applyXrayAndIsolationVisuals();
         renderQuickCard();
         return;
       }
+      if (target.hasAttribute('data-ha-iso-mode')) {
+        setViewIsolationMode(target.getAttribute('data-ha-iso-mode'));
+        return;
+      }
+      if (target.id === 'ha-restore-full-btn' || target.hasAttribute('data-ha-restore-full')) {
+        setViewIsolationMode('full');
+        return;
+      }
+      if (target.hasAttribute('data-ha-pdf-part')) {
+        state.expandedPdfPart = Number(target.getAttribute('data-ha-pdf-part')) || 1;
+        renderReferenceView();
+        return;
+      }
+      if (target.hasAttribute('data-ha-isolate-3d')) {
+        const oid = target.getAttribute('data-ha-isolate-3d');
+        closeDetailModal();
+        await selectOrgan(oid, { openDetail: false, focusCamera: true, switchToExplorer: true, isolationMode: 'isolated' });
+        return;
+      }
       if (target.hasAttribute('data-ha-toggle-isolate')) {
-        state.isIsolated = !state.isIsolated;
-        applyXrayAndIsolationVisuals();
-        renderQuickCard();
+        setViewIsolationMode(state.isIsolated ? 'full' : 'isolated');
         return;
       }
       if (target.hasAttribute('data-ha-focus-cam')) {
@@ -10187,6 +10345,7 @@
     close,
     selectOrgan,
     setView,
+    setViewIsolationMode,
     setDisplayMode,
     setBodySex,
     setSkinTone,

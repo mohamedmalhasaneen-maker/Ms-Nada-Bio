@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bio-atlas-offline-v37';
+const CACHE_NAME = 'bio-atlas-offline-v44';
 
 const SAME_ORIGIN_ASSETS = [
   '/',
