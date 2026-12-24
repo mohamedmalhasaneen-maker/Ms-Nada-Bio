@@ -1,8 +1,9 @@
-const CACHE_NAME = 'bio-atlas-offline-v44';
+const CACHE_NAME = 'bio-atlas-offline-v46';
 
 const SAME_ORIGIN_ASSETS = [
   '/',
   '/index.html',
+  '/css/mobile-ui.css',
   '/manifest.webmanifest',
   '/manifest.json',
   '/favicon.ico?v=2',
@@ -27,6 +28,7 @@ const SAME_ORIGIN_ASSETS = [
   '/data/model-audit-report.json',
   '/js/human-anatomy-db.js',
   '/js/human-anatomy-atlas.js',
+  '/js/mobile-ui.js',
   '/libs/draco/gltf/draco_decoder.js',
   '/libs/draco/gltf/draco_decoder.wasm',
   '/libs/draco/gltf/draco_wasm_wrapper.js',

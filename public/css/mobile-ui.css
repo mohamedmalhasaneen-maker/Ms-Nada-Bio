@@ -1,0 +1,1626 @@
+/* ========================================================================= */
+/* Interactive 3D Biology Atlas — Mobile-First UI Architecture               */
+/* Preserves original identity: Royal Midnight Blue + Sky Cyan + Refined Gold */
+/* Strict Zero-Overlap Layout & Z-Index System (< 768px) + Tablet Polish     */
+/* Desktop (>= 768px) layout remains completely untouched.                   */
+/* ========================================================================= */
+
+:root {
+  --mobile-topbar-h: 52px;
+  --mobile-bottomnav-h: 60px;
+  --mobile-safe-top: env(safe-area-inset-top, 0px);
+  --mobile-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --app-vh: 1vh;
+
+  /* Core Brand Palette — Dark Theme (Default) */
+  --bio-bg: #040914;
+  --bio-bg-gradient: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.14) 0%, rgba(4, 9, 20, 0) 58%), linear-gradient(180deg, #061022 0%, #040914 100%);
+  --bio-nav-bg: rgba(5, 11, 24, 0.97);
+  --bio-surface: rgba(7, 15, 31, 0.97);
+  --bio-surface-card: rgba(12, 24, 46, 0.92);
+  --bio-surface-muted: rgba(20, 35, 62, 0.65);
+  --bio-surface-hover: rgba(24, 44, 78, 0.85);
+  --bio-border: rgba(232, 184, 75, 0.24);
+  --bio-border-subtle: rgba(56, 189, 248, 0.2);
+  --bio-border-line: rgba(148, 163, 184, 0.14);
+  --bio-text: #f8fafc;
+  --bio-text-secondary: #cbd5e1;
+  --bio-text-muted: #94a3b8;
+  --bio-sky: #38bdf8;
+  --bio-sky-soft: rgba(14, 165, 233, 0.16);
+  --bio-gold: #e8b84b;
+  --bio-gold-deep: #c9962c;
+  --bio-gold-soft: rgba(232, 184, 75, 0.16);
+  --bio-gold-border: rgba(232, 184, 75, 0.45);
+  --bio-accent: #e8b84b;
+  --bio-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72);
+  --bio-backdrop: rgba(2, 6, 16, 0.76);
+}
+
+html[data-app-theme="light"] {
+  --bio-bg: #eef4fa;
+  --bio-bg-gradient: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.12) 0%, rgba(238, 244, 250, 0) 60%), linear-gradient(180deg, #f8fbff 0%, #e7eff8 100%);
+  --bio-nav-bg: rgba(255, 255, 255, 0.98);
+  --bio-surface: rgba(255, 255, 255, 0.98);
+  --bio-surface-card: #ffffff;
+  --bio-surface-muted: #edf2f8;
+  --bio-surface-hover: #e2ebf5;
+  --bio-border: rgba(184, 134, 11, 0.28);
+  --bio-border-subtle: rgba(2, 132, 199, 0.22);
+  --bio-border-line: rgba(15, 23, 42, 0.1);
+  --bio-text: #0b192c;
+  --bio-text-secondary: #334155;
+  --bio-text-muted: #52637a;
+  --bio-sky: #0284c7;
+  --bio-sky-soft: rgba(2, 132, 199, 0.12);
+  --bio-gold: #b07d14;
+  --bio-gold-deep: #8f640d;
+  --bio-gold-soft: rgba(184, 134, 11, 0.12);
+  --bio-gold-border: rgba(184, 134, 11, 0.42);
+  --bio-accent: #9f7010;
+  --bio-shadow: 0 14px 34px -12px rgba(11, 25, 44, 0.18);
+  --bio-backdrop: rgba(11, 25, 44, 0.48);
+}
+
+/* ========================================================================= */
+/* Hide Dedicated Mobile-Only Surfaces on Desktop & Landscape Tablets >=768px */
+/* ========================================================================= */
+@media (min-width: 768px) {
+  #mobile-home-hub,
+  #mobile-bottom-nav,
+  #mobile-more-backdrop,
+  #mobile-more-sheet,
+  #mobile-main-tools-toggle,
+  #ha-mobile-header-bar,
+  #ha-mobile-search-bar,
+  #ha-sheet-handle-zone,
+  #ha-sheet-quick-tabs,
+  #ha-mobile-cam-toggle,
+  #ha-sheet-backdrop {
+    display: none !important;
+  }
+
+  #ha-sheet-body-scroll {
+    display: contents;
+  }
+}
+
+/* ========================================================================= */
+/* Unified Curriculum Index (#curriculum-sidebar) — Mobile, Tablet & Desktop */
+/* Dark & Light Mode support with gold active accent & collapsible groups    */
+/* ========================================================================= */
+#curriculum-sidebar .idx-mini-btn {
+  background: var(--bio-surface-muted);
+  border: 1px solid var(--bio-border-line);
+  color: var(--bio-text-secondary);
+  min-height: 28px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+#curriculum-sidebar .idx-mini-btn:hover {
+  background: var(--bio-surface-hover);
+  border-color: var(--bio-border-subtle);
+  color: var(--bio-text);
+}
+
+#curriculum-sidebar .idx-major-sys-header {
+  border-bottom: 1px solid var(--bio-border-line);
+  margin-top: 0.25rem;
+}
+
+#curriculum-sidebar .idx-group-card {
+  background: var(--bio-surface-card) !important;
+  border: 1px solid var(--bio-border-line) !important;
+  box-shadow: 0 4px 16px -12px rgba(0, 0, 0, 0.35);
+}
+
+#curriculum-sidebar .idx-sec-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--bio-border-line) !important;
+  transition: background-color 140ms ease;
+}
+
+#curriculum-sidebar .idx-sec-header[aria-expanded="false"] {
+  border-bottom-color: transparent !important;
+}
+
+#curriculum-sidebar .idx-sec-header:hover {
+  background: var(--bio-surface-muted) !important;
+}
+
+#curriculum-sidebar .idx-sec-title {
+  color: var(--bio-text) !important;
+}
+
+#curriculum-sidebar .idx-sec-count {
+  color: var(--bio-text-muted) !important;
+}
+
+#curriculum-sidebar .idx-chevron {
+  color: var(--bio-text-muted) !important;
+  flex-shrink: 0;
+}
+
+#curriculum-sidebar [data-idx-sec-list] > .index-item-card + .index-item-card,
+#curriculum-sidebar .idx-group-card.divide-y > .index-item-card + .index-item-card {
+  border-top: 1px solid var(--bio-border-line) !important;
+}
+
+#curriculum-sidebar .index-item-card {
+  background: transparent;
+  transition: background-color 140ms ease;
+}
+
+#curriculum-sidebar .index-item-card:hover {
+  background: var(--bio-surface-muted);
+}
+
+#curriculum-sidebar .index-item-card.is-selected {
+  background: linear-gradient(90deg, rgba(232, 184, 75, 0.14) 0%, rgba(232, 184, 75, 0.03) 100%) !important;
+  border-inline-start: 3px solid var(--bio-gold) !important;
+  border-right: 0;
+  border-left: 0;
+}
+
+[dir="ltr"] #curriculum-sidebar .index-item-card.is-selected {
+  background: linear-gradient(270deg, rgba(232, 184, 75, 0.14) 0%, rgba(232, 184, 75, 0.03) 100%) !important;
+  border-inline-start: 3px solid var(--bio-gold) !important;
+}
+
+#curriculum-sidebar .index-item-card.is-selected .idx-item-dot {
+  background-color: var(--bio-gold) !important;
+  box-shadow: 0 0 8px rgba(232, 184, 75, 0.72) !important;
+}
+
+#curriculum-sidebar .idx-item-title {
+  color: var(--bio-text) !important;
+}
+
+#curriculum-sidebar .idx-item-meta {
+  color: var(--bio-text-muted) !important;
+}
+
+#curriculum-sidebar .idx-item-count {
+  color: var(--bio-sky) !important;
+}
+
+#curriculum-sidebar .idx-mini-btn:focus-visible,
+#curriculum-sidebar .idx-sec-header:focus-visible,
+#curriculum-sidebar .index-item-card button:focus-visible {
+  outline: 2px solid var(--bio-gold);
+  outline-offset: -2px;
+}
+
+/* Light-theme polish for Curriculum Index across Desktop, Tablet & Mobile */
+html[data-app-theme="light"] #curriculum-sidebar {
+  background: var(--bio-surface) !important;
+  border-color: var(--bio-border-line) !important;
+  color: var(--bio-text) !important;
+}
+
+html[data-app-theme="light"] #curriculum-sidebar .bg-slate-950\/90,
+html[data-app-theme="light"] #curriculum-sidebar .bg-slate-900\/75,
+html[data-app-theme="light"] #curriculum-sidebar .bg-slate-900\/60 {
+  background: var(--bio-surface-muted) !important;
+  border-color: var(--bio-border-line) !important;
+}
+
+html[data-app-theme="light"] #curriculum-sidebar .border-slate-800,
+html[data-app-theme="light"] #curriculum-sidebar .border-slate-800\/80,
+html[data-app-theme="light"] #curriculum-sidebar .border-slate-800\/90 {
+  border-color: var(--bio-border-line) !important;
+}
+
+html[data-app-theme="light"] #curriculum-sidebar #sidebar-system-title,
+html[data-app-theme="light"] #curriculum-sidebar h2,
+html[data-app-theme="light"] #curriculum-sidebar .text-white {
+  color: var(--bio-text) !important;
+}
+
+html[data-app-theme="light"] #curriculum-sidebar #sidebar-sections-meta,
+html[data-app-theme="light"] #curriculum-sidebar #search-results-count {
+  color: var(--bio-text-muted) !important;
+}
+
+html[data-app-theme="light"] #curriculum-sidebar #curriculum-search {
+  background: #ffffff !important;
+  border-color: var(--bio-border-subtle) !important;
+  color: var(--bio-text) !important;
+}
+
+html[data-app-theme="light"] #curriculum-sidebar .chip-btn {
+  background: var(--bio-surface-muted);
+  border-color: var(--bio-border-line);
+  color: var(--bio-text-secondary);
+}
+
+html[data-app-theme="light"] #curriculum-sidebar .chip-btn.is-active {
+  background: var(--bio-sky-soft);
+  border-color: var(--bio-sky);
+  color: var(--bio-sky);
+}
+
+html[data-app-theme="light"] #curriculum-sidebar .viewer-ctrl-btn {
+  background: #ffffff !important;
+  border-color: var(--bio-border-line) !important;
+  color: var(--bio-text-secondary) !important;
+}
+
+html[data-app-theme="light"] #curriculum-sidebar .viewer-ctrl-btn.is-active {
+  background: var(--bio-gold-soft) !important;
+  border-color: var(--bio-gold-border) !important;
+  color: var(--bio-accent) !important;
+}
+
+html[data-app-theme="light"] #curriculum-sidebar .index-item-card.is-selected {
+  background: linear-gradient(90deg, rgba(184, 134, 11, 0.14) 0%, rgba(184, 134, 11, 0.03) 100%) !important;
+}
+
+[dir="ltr"] html[data-app-theme="light"] #curriculum-sidebar .index-item-card.is-selected {
+  background: linear-gradient(270deg, rgba(184, 134, 11, 0.14) 0%, rgba(184, 134, 11, 0.03) 100%) !important;
+}
+
+/* ========================================================================= */
+/* Mobile-First Shared Surfaces & Controls (< 768px)                         */
+/* ========================================================================= */
+@media (max-width: 767px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    height: calc(var(--app-vh, 1vh) * 100);
+    height: 100dvh;
+    overflow: hidden !important;
+    background: var(--bio-bg) !important;
+    color: var(--bio-text) !important;
+    overscroll-behavior: none;
+  }
+
+  body {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    padding-top: 0 !important;
+  }
+
+  /* Prevent accidental double-tap zoom & 300ms delay across interactive UI */
+  button,
+  a,
+  [role="button"],
+  .mhub-card,
+  .mhub-row,
+  .mhub-tool-tile,
+  .mhub-subtle-link,
+  .mmore-row,
+  .mmore-seg button,
+  .mmore-about-toggle,
+  .mbnav-btn,
+  .ha-layer-btn,
+  .ha-m-btn {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Eliminate heavy full-screen backdrop-blur over live WebGL on mobile GPUs */
+  #loading-overlay,
+  #bone-extraction-modal,
+  #quiz-modal,
+  #systems-encyclopedia-modal,
+  #pwa-install-modal,
+  #ha-detail-modal,
+  #sidebar-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Contain overscroll inside scrollable mobile regions */
+  #mobile-home-hub,
+  #mobile-more-sheet,
+  #tree-container,
+  #card-collapsible-body,
+  #ha-sheet-body-scroll,
+  #ha-mobile-search-results,
+  #ha-systems-view,
+  #ha-reference-view,
+  #ha-quick-card,
+  #ha-detail-modal-body,
+  #systems-encyclopedia-content,
+  #quiz-question-view {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent horizontal overflow on tiny screens (320px+) */
+  img,
+  svg,
+  canvas,
+  video {
+    max-width: 100%;
+  }
+
+  /* --------------------------------------------------------------------- */
+  /* Z-INDEX 40: Crisp Mobile Top Bar (52px + safe-area-top)               */
+  /* --------------------------------------------------------------------- */
+  body > header {
+    position: relative !important;
+    z-index: 40 !important;
+    height: calc(var(--mobile-topbar-h) + var(--mobile-safe-top)) !important;
+    min-height: calc(var(--mobile-topbar-h) + var(--mobile-safe-top)) !important;
+    padding-top: var(--mobile-safe-top) !important;
+    padding-inline: 0.75rem !important;
+    padding-bottom: 0 !important;
+    background: var(--bio-nav-bg) !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--bio-border-line) !important;
+    box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.4) !important;
+    flex: 0 0 auto !important;
+    gap: 0.5rem !important;
+  }
+
+  body > header .bio-mobile-hide-btn {
+    display: none !important;
+  }
+
+  body > header button[onclick="openHeroOverview()"] {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    border-radius: 10px !important;
+    border: 1.5px solid var(--bio-gold) !important;
+    background: var(--bio-surface-card) !important;
+    box-shadow: 0 0 12px rgba(232, 184, 75, 0.25) !important;
+  }
+
+  body > header h1 {
+    font-size: 0.875rem !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+    color: var(--bio-text) !important;
+  }
+
+  body > header p {
+    font-size: 0.65rem !important;
+    line-height: 1.2 !important;
+    color: var(--bio-accent) !important;
+    opacity: 0.95;
+  }
+
+  body > header #btn-lang-switch,
+  body > header #btn-mobile-theme-toggle {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    border-radius: 10px !important;
+    background: var(--bio-surface-muted) !important;
+    border: 1px solid var(--bio-border-subtle) !important;
+    color: var(--bio-text) !important;
+    box-shadow: none !important;
+  }
+
+  body > header #btn-pwa-install,
+  body > header #btn-fullscreen,
+  body > header #btn-toggle-sidebar,
+  body > header #btn-main-perf,
+  body > header #pwa-installed-badge {
+    display: none !important;
+  }
+
+  /* Hide legacy 2-button mobile bar — replaced by 5-tab Bottom Nav */
+  body > div.md\:hidden.bg-slate-950\/90 {
+    display: none !important;
+  }
+
+  /* --------------------------------------------------------------------- */
+  /* Z-INDEX 10: Main Workspace (strictly between Header and Bottom Nav)   */
+  /* --------------------------------------------------------------------- */
+  body > main {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: calc(100dvh - var(--mobile-topbar-h) - var(--mobile-safe-top) - var(--mobile-bottomnav-h) - var(--mobile-safe-bottom)) !important;
+    overflow: hidden !important;
+    z-index: 10 !important;
+    background: var(--bio-bg-gradient) !important;
+  }
+
+  html[data-app-theme="light"] .medical-stage-bg {
+    background: var(--bio-bg-gradient) !important;
+  }
+
+  /* Compact status bar — pinned safely under header, never overlapping controls */
+  body > main > div.top-2\.5 {
+    top: 0.5rem !important;
+    width: calc(100% - 1rem) !important;
+    max-width: 360px !important;
+    z-index: 12 !important;
+  }
+
+  body > main > div.top-2\.5 > div:first-child {
+    padding: 0.32rem 0.7rem !important;
+    font-size: 0.68rem !important;
+    background: var(--bio-surface) !important;
+    border: 1px solid var(--bio-border-line) !important;
+    color: var(--bio-text-secondary) !important;
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  /* Legacy Hero Overview Panel disabled on mobile (replaced by #mobile-home-hub) */
+  #hero-overview-panel {
+    display: none !important;
+  }
+
+  /* Main 3D Toolbar Dock — horizontal scrollable dock neatly above Bottom Nav */
+  body > main > aside[aria-label] {
+    left: 0.5rem !important;
+    right: 0.5rem !important;
+    top: auto !important;
+    bottom: 0.5rem !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0.4rem !important;
+    padding: 0.32rem !important;
+    border-radius: 0.95rem !important;
+    background: var(--bio-surface) !important;
+    border: 1px solid var(--bio-border-subtle) !important;
+    box-shadow: var(--bio-shadow) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none;
+    max-width: calc(100% - 1rem) !important;
+    z-index: 16 !important;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
+  }
+
+  body > main > aside[aria-label]::-webkit-scrollbar {
+    display: none;
+  }
+
+  body > main > aside[aria-label].is-tools-hidden {
+    transform: translateY(calc(100% + 1.25rem)) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  body > main > aside[aria-label] > div {
+    flex-direction: row !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    gap: 0.3rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  body > main > aside[aria-label] .viewer-ctrl-btn {
+    min-width: 44px !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 0 0.55rem !important;
+    border-radius: 0.65rem !important;
+    font-size: 0.68rem !important;
+    flex-direction: row !important;
+    gap: 0.25rem !important;
+    flex-shrink: 0 !important;
+    background: var(--bio-surface-muted) !important;
+    border: 1px solid var(--bio-border-line) !important;
+    color: var(--bio-text) !important;
+  }
+
+  body > main > aside[aria-label] .viewer-ctrl-btn.is-active {
+    background: var(--bio-gold-soft) !important;
+    border-color: var(--bio-gold-border) !important;
+    color: var(--bio-accent) !important;
+    box-shadow: none !important;
+  }
+
+  /* Compact floating toggle pill for Main 3D Toolbar */
+  #mobile-main-tools-toggle {
+    position: absolute;
+    bottom: 3.95rem;
+    inset-inline-end: 0.55rem;
+    z-index: 17;
+    min-height: 34px;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--bio-surface);
+    border: 1px solid var(--bio-border);
+    color: var(--bio-accent);
+    font-size: 0.68rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
+  }
+
+  #mobile-main-tools-toggle.is-dock-hidden {
+    bottom: 0.6rem;
+  }
+
+  #mobile-main-tools-toggle.is-suppressed {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(10px);
+  }
+
+  /* Integrated Layers Control — clean mobile bottom card, never overflows right */
+  #integrated-layers-control {
+    left: 0.5rem !important;
+    right: 0.5rem !important;
+    top: auto !important;
+    bottom: 0.5rem !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: 46dvh !important;
+    overflow-y: auto !important;
+    z-index: 22 !important;
+    background: var(--bio-surface) !important;
+    border: 1px solid var(--bio-border) !important;
+    color: var(--bio-text) !important;
+  }
+
+  /* Exploded View Controller — clean mobile bottom card */
+  #exploded-view-bar {
+    left: 0.5rem !important;
+    right: 0.5rem !important;
+    bottom: 0.5rem !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: none !important;
+    z-index: 22 !important;
+    padding: 0.8rem !important;
+    border-radius: 1.1rem !important;
+    background: var(--bio-surface) !important;
+    border: 1px solid var(--bio-border) !important;
+    color: var(--bio-text) !important;
+  }
+
+  /* Item Info Card — strictly isolated above Bottom Nav, zero overlap with dock */
+  #item-info-card {
+    left: 0.5rem !important;
+    right: 0.5rem !important;
+    bottom: 0.5rem !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: 48dvh !important;
+    border-radius: 1.15rem !important;
+    z-index: 24 !important;
+    background: var(--bio-surface) !important;
+    border: 1px solid var(--bio-gold-border) !important;
+    box-shadow: var(--bio-shadow) !important;
+    color: var(--bio-text) !important;
+    animation: bioSlideUp 190ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #item-info-card #card-title-ar {
+    color: var(--bio-text) !important;
+    font-size: 0.88rem !important;
+  }
+
+  #item-info-card #card-collapsible-body button {
+    min-height: 36px !important;
+  }
+
+  html[data-app-theme="light"] #item-info-card > div:first-child {
+    background: var(--bio-surface-muted) !important;
+    border-color: var(--bio-border-line) !important;
+  }
+
+  html[data-app-theme="light"] #item-info-card .bg-slate-900\/85,
+  html[data-app-theme="light"] #item-info-card .bg-slate-950\/80,
+  html[data-app-theme="light"] #item-info-card .bg-cyan-950\/35 {
+    background: var(--bio-surface-muted) !important;
+    border-color: var(--bio-border-line) !important;
+  }
+
+  html[data-app-theme="light"] #item-info-card p,
+  html[data-app-theme="light"] #item-info-card span {
+    color: var(--bio-text-secondary);
+  }
+
+  html[data-app-theme="light"] #item-info-card #card-title-ar {
+    color: var(--bio-text) !important;
+  }
+
+  /* Main Performance HUD tucked cleanly away from mobile header */
+  #main-perf-hud {
+    top: 3rem !important;
+    inset-inline-end: 0.5rem !important;
+    width: min(240px, calc(100vw - 1rem)) !important;
+  }
+
+  /* --------------------------------------------------------------------- */
+  /* Z-INDEX 30: Independent Full-Screen Mobile Home Hub                   */
+  /* Strictly framed BETWEEN Top Header and Bottom Nav — zero overlap!     */
+  /* --------------------------------------------------------------------- */
+  #mobile-home-hub {
+    position: fixed;
+    top: calc(var(--mobile-topbar-h) + var(--mobile-safe-top));
+    bottom: calc(var(--mobile-bottomnav-h) + var(--mobile-safe-bottom));
+    inset-inline: 0;
+    z-index: 30;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--bio-bg-gradient);
+    padding: 0.9rem 0.85rem 1.4rem;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 200ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #mobile-home-hub.is-closed {
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .mhub-hero {
+    background: var(--bio-surface-card);
+    border: 1px solid var(--bio-border);
+    border-radius: 1.25rem;
+    box-shadow: var(--bio-shadow);
+  }
+
+  .bio-logo-frame {
+    border: 1.5px solid var(--bio-gold);
+    background: var(--bio-surface);
+    box-shadow: 0 0 18px rgba(232, 184, 75, 0.24);
+  }
+
+  .bio-gold-cta {
+    background: linear-gradient(135deg, #f0c965 0%, #d4a02f 100%);
+    color: #0b1628;
+    border: 1px solid rgba(255, 240, 196, 0.65);
+    box-shadow: 0 10px 24px -10px rgba(212, 160, 47, 0.6);
+  }
+
+  html[data-app-theme="light"] .bio-gold-cta {
+    background: linear-gradient(135deg, #0c2344 0%, #163a6c 100%);
+    color: #f8fafc;
+    border-color: rgba(184, 134, 11, 0.6);
+    box-shadow: 0 10px 22px -10px rgba(12, 35, 68, 0.45);
+  }
+
+  .mhub-card {
+    background: var(--bio-surface-card);
+    border: 1px solid var(--bio-border-line);
+    border-radius: 1rem;
+    transition: transform 120ms ease, border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .mhub-sys-card {
+    min-height: 78px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .mhub-sys-card:hover {
+    border-color: var(--bio-border);
+  }
+
+  .mhub-subtle-link {
+    background: var(--bio-surface-muted);
+    border: 1px solid var(--bio-border-line);
+    color: var(--bio-text);
+    transition: transform 110ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .mhub-subtle-link:hover {
+    background: var(--bio-surface-hover);
+    border-color: var(--bio-border-subtle);
+  }
+
+  /* Balanced 3-Column Uniform Grid for Core Study Tools */
+  .mhub-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+
+  .mhub-tool-tile {
+    background: var(--bio-surface-card);
+    border: 1px solid var(--bio-border-line);
+    border-radius: 1rem;
+    padding: 0.75rem 0.45rem;
+    min-height: 108px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+    transition: transform 120ms ease, border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .mhub-tool-tile:hover {
+    border-color: var(--bio-border);
+    background: var(--bio-surface-hover);
+  }
+
+  .mhub-tool-title {
+    font-size: 0.74rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--bio-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .mhub-tool-meta {
+    font-size: 0.62rem;
+    line-height: 1.2;
+    color: var(--bio-text-muted);
+    margin-top: 0.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mhub-card:active,
+  .mhub-row:active,
+  .mhub-tool-tile:active,
+  .mhub-subtle-link:active,
+  .mmore-row:active,
+  .mmore-about-toggle:active,
+  .bio-gold-cta:active,
+  .mbnav-btn:active,
+  .ha-m-btn:active,
+  .ha-layer-btn:active {
+    transform: scale(0.98);
+  }
+
+  .mhub-row {
+    background: var(--bio-surface-card);
+    border: 1px solid var(--bio-border-line);
+    border-radius: 0.9rem;
+    transition: transform 110ms ease, background-color 140ms ease;
+  }
+
+  .mhub-divider {
+    height: 1px;
+    background: var(--bio-border-line);
+  }
+
+  /* --------------------------------------------------------------------- */
+  /* Z-INDEX 35: Curriculum Index Drawer (Full-screen clean mobile drawer) */
+  /* --------------------------------------------------------------------- */
+  #sidebar-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 34 !important;
+    background: var(--bio-backdrop) !important;
+  }
+
+  #curriculum-sidebar {
+    position: fixed !important;
+    top: var(--mobile-safe-top) !important;
+    bottom: calc(var(--mobile-bottomnav-h) + var(--mobile-safe-bottom)) !important;
+    height: auto !important;
+    width: min(92vw, 390px) !important;
+    max-width: 100vw !important;
+    z-index: 35 !important;
+    background: var(--bio-surface) !important;
+    border-color: var(--bio-border-line) !important;
+    color: var(--bio-text) !important;
+    box-shadow: var(--bio-shadow) !important;
+  }
+
+  #curriculum-sidebar #curriculum-search {
+    min-height: 44px !important;
+    font-size: 0.82rem !important;
+    background: var(--bio-surface-muted) !important;
+    border-color: var(--bio-border-subtle) !important;
+    color: var(--bio-text) !important;
+  }
+
+  #curriculum-sidebar [data-index-sys] {
+    min-height: 36px !important;
+    font-size: 0.68rem !important;
+    padding-inline: 0.2rem !important;
+  }
+
+  html[data-app-theme="light"] #curriculum-sidebar .bg-slate-950\/90,
+  html[data-app-theme="light"] #curriculum-sidebar .border-slate-800\/90 {
+    background: var(--bio-surface-muted) !important;
+    border-color: var(--bio-border-line) !important;
+  }
+
+  html[data-app-theme="light"] #curriculum-sidebar h2,
+  html[data-app-theme="light"] #curriculum-sidebar .text-white {
+    color: var(--bio-text) !important;
+  }
+
+  html[data-app-theme="light"] #curriculum-sidebar .viewer-ctrl-btn {
+    background: #ffffff !important;
+    border-color: var(--bio-border-line) !important;
+    color: var(--bio-text-secondary) !important;
+  }
+
+  /* --------------------------------------------------------------------- */
+  /* Z-INDEX 40: Fixed 5-Tab Mobile Bottom Navigation Bar                  */
+  /* --------------------------------------------------------------------- */
+  #mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 40;
+    height: calc(var(--mobile-bottomnav-h) + var(--mobile-safe-bottom));
+    padding-bottom: var(--mobile-safe-bottom);
+    padding-inline: 0.25rem;
+    background: var(--bio-nav-bg);
+    border-top: 1px solid var(--bio-border-line);
+    box-shadow: 0 -6px 24px -10px rgba(0, 0, 0, 0.45);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .mbnav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 48px;
+    padding: 0.2rem 0.1rem;
+    border-radius: 0.75rem;
+    color: var(--bio-text-muted);
+    font-size: 0.64rem;
+    font-weight: 700;
+    line-height: 1.1;
+    transition: color 140ms ease, background-color 140ms ease, transform 90ms ease;
+    position: relative;
+  }
+
+  .mbnav-btn svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .mbnav-btn span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mbnav-btn.is-active {
+    color: var(--bio-accent);
+  }
+
+  .mbnav-btn.is-active::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    width: 24px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: var(--bio-accent);
+  }
+
+  /* --------------------------------------------------------------------- */
+  /* Z-INDEX 45: More Navigation Bottom Sheet                              */
+  /* --------------------------------------------------------------------- */
+  #mobile-more-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 44;
+    background: var(--bio-backdrop);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+
+  #mobile-more-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #mobile-more-sheet {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    max-height: 82dvh;
+    overflow-y: auto;
+    background: var(--bio-surface);
+    border-top: 1px solid var(--bio-border);
+    border-radius: 1.35rem 1.35rem 0 0;
+    padding: 0.45rem 0.9rem calc(1.1rem + var(--mobile-safe-bottom));
+    box-shadow: 0 -16px 40px -12px rgba(0, 0, 0, 0.65);
+    transform: translateY(105%);
+    pointer-events: none;
+    transition: transform 230ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #mobile-more-sheet.is-open {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .sheet-grab-bar {
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--bio-text-muted);
+    opacity: 0.45;
+    margin: 0.25rem auto 0.6rem;
+  }
+
+  /* Redesigned Grouped More Sheet Components */
+  .mmore-group-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--bio-accent);
+    padding-inline: 0.25rem;
+    letter-spacing: 0.01em;
+  }
+
+  .mmore-group-card,
+  .mmore-about-card {
+    background: var(--bio-surface-card);
+    border: 1px solid var(--bio-border-line);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .mmore-row {
+    min-height: 54px;
+    padding: 0.65rem 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    transition: background-color 140ms ease, transform 110ms ease;
+  }
+
+  .mmore-row + .mmore-row,
+  .mmore-setting-row + .mmore-setting-row {
+    border-top: 1px solid var(--bio-border-line);
+  }
+
+  .mmore-row:hover {
+    background: var(--bio-surface-muted);
+  }
+
+  .mmore-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .mmore-count-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.74rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--bio-text-muted);
+    min-width: 1.4rem;
+    text-align: center;
+  }
+
+  .mmore-count-num.is-nonzero {
+    color: #fb7185;
+  }
+
+  .mmore-setting-row {
+    min-height: 54px;
+    padding: 0.55rem 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .mmore-seg {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 0.75rem;
+    background: var(--bio-surface-muted);
+    border: 1px solid var(--bio-border-line);
+    flex-shrink: 0;
+  }
+
+  .mmore-seg button {
+    min-height: 34px;
+    padding-inline: 0.7rem;
+    border-radius: 0.55rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--bio-text-muted);
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .mmore-seg button.is-active {
+    background: var(--bio-gold-soft);
+    color: var(--bio-accent);
+    box-shadow: inset 0 0 0 1px var(--bio-gold-border);
+  }
+
+  .mmore-about-toggle {
+    border-top: 1px solid var(--bio-border-line);
+    min-height: 42px;
+    transition: background-color 140ms ease;
+  }
+
+  .mmore-about-toggle:hover {
+    background: var(--bio-surface-muted);
+  }
+
+  .mmore-stat-cell {
+    background: var(--bio-surface-muted);
+    border: 1px solid var(--bio-border-line);
+    border-radius: 0.7rem;
+    padding: 0.45rem 0.25rem;
+  }
+
+  /* --------------------------------------------------------------------- */
+  /* Z-INDEX 50: Human Anatomy Atlas 3D (Completely Rebuilt Mobile Layout) */
+  /* --------------------------------------------------------------------- */
+  #human-anatomy-atlas-section {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 50 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+    background: var(--bio-bg-gradient) !important;
+    color: var(--bio-text) !important;
+    --ha-surface: var(--bio-surface);
+    --ha-card: var(--bio-surface-card);
+    --ha-border: var(--bio-border-line);
+    --ha-text: var(--bio-text);
+    --ha-muted: var(--bio-text-muted);
+    --ha-accent: var(--bio-accent);
+    --ha-badge-bg: var(--bio-surface-muted);
+  }
+
+  #human-anatomy-atlas-section.hidden {
+    display: none !important;
+  }
+
+  /* Hide the 3-row wrapping desktop header on mobile */
+  #human-anatomy-atlas-section > .ha-desktop-header {
+    display: none !important;
+  }
+
+  /* Single-row crisp 52px Mobile Atlas Header */
+  #ha-mobile-header-bar {
+    position: relative;
+    z-index: 30;
+    flex: 0 0 auto;
+    height: calc(52px + var(--mobile-safe-top));
+    padding-top: var(--mobile-safe-top);
+    padding-inline: 0.55rem;
+    background: var(--bio-nav-bg);
+    border-bottom: 1px solid var(--bio-border-line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+
+  #ha-mobile-header-bar .ha-m-btn {
+    min-width: 36px;
+    min-height: 36px;
+    height: 36px;
+    padding-inline: 0.5rem;
+    border-radius: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bio-surface-muted);
+    border: 1px solid var(--bio-border-line);
+    color: var(--bio-text);
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  #ha-mobile-header-bar .ha-m-seg {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 0.65rem;
+    background: var(--bio-surface-muted);
+    border: 1px solid var(--bio-border-line);
+    flex-shrink: 0;
+  }
+
+  #ha-mobile-header-bar .ha-m-seg button {
+    min-height: 32px;
+    padding-inline: 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--bio-text-muted);
+    white-space: nowrap;
+  }
+
+  #ha-mobile-header-bar .ha-m-seg button.is-active {
+    background: var(--bio-gold-soft);
+    color: var(--bio-accent);
+  }
+
+  /* Expandable Search Bar (directly below mobile header, zero overlap with canvas controls) */
+  #ha-mobile-search-bar {
+    position: relative;
+    z-index: 29;
+    flex: 0 0 auto;
+    padding: 0.55rem 0.7rem;
+    background: var(--bio-surface);
+    border-bottom: 1px solid var(--bio-border-line);
+    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.5);
+  }
+
+  #ha-mobile-search-bar.hidden {
+    display: none !important;
+  }
+
+  #ha-mobile-search-results {
+    max-height: 46dvh;
+    overflow-y: auto;
+  }
+
+  /* Explorer View body — clean layered stacking with zero collisions */
+  #ha-explorer-view {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  /* Compact status pill + isolation bar centered cleanly at top */
+  #ha-explorer-view > div.top-3.left-1\/2 {
+    top: 0.45rem !important;
+    width: calc(100% - 1rem) !important;
+    max-width: 380px !important;
+    z-index: 15 !important;
+    gap: 0.3rem !important;
+  }
+
+  #ha-explorer-view > div.top-3.left-1\/2 > div:first-child {
+    padding: 0.25rem 0.65rem !important;
+    font-size: 0.66rem !important;
+    background: var(--bio-surface) !important;
+    border: 1px solid var(--bio-border-line) !important;
+  }
+
+  #ha-isolation-bar {
+    padding: 0.25rem !important;
+    border-radius: 0.75rem !important;
+    background: var(--bio-surface) !important;
+    border: 1px solid var(--bio-border) !important;
+  }
+
+  #ha-isolation-bar button {
+    min-height: 30px !important;
+    padding-inline: 0.55rem !important;
+    font-size: 0.66rem !important;
+  }
+
+  /* Hide legacy mid-screen layers toggle button — Bottom Sheet replaces it cleanly */
+  #ha-mobile-layers-toggle {
+    display: none !important;
+  }
+
+  /* Optional subtle backdrop behind expanded full/half bottom sheet */
+  #ha-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 26;
+    background: rgba(2, 6, 16, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+
+  #ha-sheet-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Bottom Sheet replacing floating side panel (#ha-side-panel) */
+  #ha-side-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    inset-inline: 0 !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 76dvh !important;
+    max-height: 76dvh !important;
+    padding: 0 0.85rem calc(0.9rem + var(--mobile-safe-bottom)) !important;
+    border-radius: 1.35rem 1.35rem 0 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--bio-border) !important;
+    background: var(--bio-surface) !important;
+    box-shadow: 0 -16px 40px -12px rgba(0, 0, 0, 0.65) !important;
+    z-index: 28 !important;
+    overflow: hidden !important;
+    gap: 0 !important;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #ha-side-panel.is-dragging {
+    transition: none !important;
+  }
+
+  /* 3 Snap States: Peek (68px visible above safe area), Half (46dvh), Full (76dvh) */
+  #ha-side-panel[data-sheet-state="peek"] {
+    transform: translateY(calc(100% - 66px - var(--mobile-safe-bottom)));
+  }
+
+  #ha-side-panel[data-sheet-state="half"] {
+    transform: translateY(calc(100% - 46dvh));
+  }
+
+  #ha-side-panel[data-sheet-state="full"] {
+    transform: translateY(0);
+  }
+
+  /* Hide legacy side panel header close button (sheet handle replaces it) */
+  #ha-side-panel > div:first-of-type #ha-side-panel-close,
+  #ha-side-panel .ha-legacy-panel-head {
+    display: none !important;
+  }
+
+  #ha-sheet-handle-zone {
+    flex: 0 0 auto;
+    padding: 0.25rem 0 0.45rem;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  #ha-sheet-quick-tabs {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.3rem;
+    padding: 0.2rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.8rem;
+    background: var(--bio-surface-muted);
+    border: 1px solid var(--bio-border-line);
+  }
+
+  #ha-sheet-quick-tabs button {
+    min-height: 36px;
+    border-radius: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--bio-text-muted);
+  }
+
+  #ha-sheet-quick-tabs button.is-active {
+    background: var(--bio-gold-soft);
+    color: var(--bio-accent);
+  }
+
+  #ha-sheet-body-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-bottom: 1rem;
+  }
+
+  /* Tab filtering inside Bottom Sheet */
+  #ha-side-panel[data-sheet-tab="layers"] #ha-view-modes-card {
+    display: none !important;
+  }
+
+  #ha-side-panel[data-sheet-tab="modes"] #ha-layers-title-row,
+  #ha-side-panel[data-sheet-tab="modes"] #ha-layers-list {
+    display: none !important;
+  }
+
+  #ha-side-panel .ha-layer-btn {
+    min-height: 46px;
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.85rem;
+  }
+
+  #ha-side-panel .ha-layer-btn.is-active {
+    background: var(--bio-gold-soft) !important;
+    border-color: var(--bio-gold-border) !important;
+  }
+
+  /* Camera Bar floats strictly ABOVE the collapsed 66px Bottom Sheet peek handle */
+  #ha-explorer-view > div.bottom-3.left-1\/2 {
+    bottom: calc(74px + var(--mobile-safe-bottom)) !important;
+    max-width: calc(100% - 0.9rem) !important;
+    padding: 0.28rem 0.35rem !important;
+    border-radius: 0.95rem !important;
+    background: var(--bio-surface) !important;
+    border: 1px solid var(--bio-border-subtle) !important;
+    box-shadow: var(--bio-shadow) !important;
+    z-index: 20 !important;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
+  }
+
+  #ha-explorer-view > div.bottom-3.left-1\/2.is-cam-hidden,
+  #ha-explorer-view > div.bottom-3.left-1\/2.is-suppressed {
+    transform: translate(-50%, 140%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  #ha-explorer-view > div.bottom-3.left-1\/2 button {
+    min-height: 36px !important;
+    min-width: 36px !important;
+    font-size: 0.68rem !important;
+    border-radius: 0.65rem !important;
+  }
+
+  #ha-mobile-cam-toggle {
+    position: fixed;
+    bottom: calc(122px + var(--mobile-safe-bottom));
+    inset-inline-end: 0.55rem;
+    z-index: 21;
+    min-height: 32px;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: var(--bio-surface);
+    border: 1px solid var(--bio-border);
+    color: var(--bio-accent);
+    font-size: 0.66rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.45);
+    transition: transform 180ms ease, opacity 160ms ease;
+  }
+
+  #ha-mobile-cam-toggle.is-cam-hidden {
+    bottom: calc(74px + var(--mobile-safe-bottom));
+  }
+
+  #ha-mobile-cam-toggle.is-suppressed {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Quick Organ Card in Human Atlas — strictly above Bottom Sheet peek handle */
+  #ha-quick-card {
+    inset-inline: 0.55rem !important;
+    bottom: calc(74px + var(--mobile-safe-bottom)) !important;
+    max-height: 44dvh !important;
+    border-radius: 1.15rem !important;
+    padding: 0.85rem !important;
+    background: var(--bio-surface) !important;
+    border: 1px solid var(--bio-gold-border) !important;
+    box-shadow: var(--bio-shadow) !important;
+    z-index: 27 !important;
+    animation: bioSlideUp 190ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Systems & Reference Views inside Human Atlas — clean full-screen scrolling */
+  #ha-systems-view,
+  #ha-reference-view {
+    height: 100% !important;
+    overflow-y: auto !important;
+    padding: 0.75rem 0.75rem calc(1.75rem + var(--mobile-safe-bottom)) !important;
+    background: var(--bio-bg-gradient) !important;
+  }
+
+  /* --------------------------------------------------------------------- */
+  /* Z-INDEX 60: Full-Screen Edge-to-Edge Mobile Modals (Zero Bleed)       */
+  /* --------------------------------------------------------------------- */
+  #bone-extraction-modal,
+  #quiz-modal,
+  #systems-encyclopedia-modal,
+  #pwa-install-modal,
+  #ha-detail-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 60 !important;
+    padding: var(--mobile-safe-top) 0 var(--mobile-safe-bottom) !important;
+    background: var(--bio-backdrop) !important;
+    align-items: flex-end !important;
+  }
+
+  #bone-extraction-modal > div,
+  #quiz-modal > div,
+  #systems-encyclopedia-modal > div,
+  #pwa-install-modal > div,
+  #ha-detail-modal-body {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - var(--mobile-safe-top) - var(--mobile-safe-bottom)) !important;
+    border-radius: 1.25rem 1.25rem 0 0 !important;
+    border-inline: 0 !important;
+    border-bottom: 0 !important;
+    background: var(--bio-surface) !important;
+    color: var(--bio-text) !important;
+  }
+
+  #bone-extraction-modal > div {
+    height: calc(100dvh - var(--mobile-safe-top) - var(--mobile-safe-bottom)) !important;
+    border-radius: 0 !important;
+  }
+
+  #ha-detail-modal-body {
+    padding: 1rem 0.9rem calc(1.25rem + var(--mobile-safe-bottom)) !important;
+  }
+
+  html[data-app-theme="light"] #quiz-modal .text-white,
+  html[data-app-theme="light"] #systems-encyclopedia-modal .text-white,
+  html[data-app-theme="light"] #pwa-install-modal .text-white,
+  html[data-app-theme="light"] #bone-extraction-modal .text-white {
+    color: var(--bio-text) !important;
+  }
+
+  html[data-app-theme="light"] #quiz-modal .bg-slate-950\/60,
+  html[data-app-theme="light"] #quiz-modal .bg-slate-900\/75,
+  html[data-app-theme="light"] #systems-encyclopedia-modal .bg-slate-950\/70,
+  html[data-app-theme="light"] #systems-encyclopedia-modal .bg-slate-950\/50,
+  html[data-app-theme="light"] #pwa-install-modal .bg-slate-950\/70,
+  html[data-app-theme="light"] #pwa-install-modal .bg-slate-900\/85,
+  html[data-app-theme="light"] #pwa-install-modal .bg-slate-900\/75 {
+    background: var(--bio-surface-muted) !important;
+    border-color: var(--bio-border-line) !important;
+  }
+
+  /* Loading overlay always above modals */
+  #loading-overlay {
+    z-index: 70 !important;
+    background: var(--bio-bg) !important;
+  }
+
+  /* Tooltip always topmost */
+  #hover-tooltip {
+    z-index: 80 !important;
+  }
+
+  @keyframes bioSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ========================================================================= */
+/* Ultra-Compact Phones (320px – 360px)                                      */
+/* ========================================================================= */
+@media (max-width: 360px) {
+  body > header h1 {
+    font-size: 0.78rem !important;
+  }
+  body > header p {
+    font-size: 0.6rem !important;
+  }
+  body > header #btn-lang-switch,
+  body > header #btn-mobile-theme-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+  }
+  .mbnav-btn {
+    font-size: 0.58rem;
+  }
+  .mbnav-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  #ha-mobile-header-bar .ha-m-btn {
+    min-width: 32px;
+    min-height: 32px;
+    height: 32px;
+    padding-inline: 0.35rem;
+    font-size: 0.66rem;
+  }
+  #ha-mobile-header-bar .ha-m-seg button {
+    padding-inline: 0.38rem;
+    font-size: 0.64rem;
+  }
+  .mhub-tools-grid {
+    gap: 0.38rem;
+  }
+  .mhub-tool-tile {
+    padding: 0.65rem 0.3rem;
+    min-height: 98px;
+  }
+  .mhub-tool-title {
+    font-size: 0.67rem;
+  }
+  .mhub-tool-meta {
+    font-size: 0.56rem;
+  }
+  .mmore-seg button {
+    padding-inline: 0.52rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* ========================================================================= */
+/* Landscape Phone Optimization (height <= 500px)                            */
+/* ========================================================================= */
+@media (max-height: 500px) and (max-width: 920px) {
+  :root {
+    --mobile-topbar-h: 44px;
+    --mobile-bottomnav-h: 48px;
+  }
+  #ha-mobile-header-bar {
+    height: calc(44px + var(--mobile-safe-top));
+  }
+  #ha-side-panel {
+    height: 84dvh !important;
+    max-height: 84dvh !important;
+  }
+  #ha-side-panel[data-sheet-state="half"] {
+    transform: translateY(calc(100% - 60dvh));
+  }
+  #ha-quick-card,
+  #item-info-card {
+    max-height: 62dvh !important;
+  }
+  .mbnav-btn {
+    flex-direction: row;
+    gap: 0.3rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* ========================================================================= */
+/* Tablet Touch Polish (768px – 1023px) — Zero Desktop Regression            */
+/* ========================================================================= */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #ha-side-panel {
+    width: 17.5rem !important;
+  }
+  .viewer-ctrl-btn {
+    min-height: 40px;
+  }
+  #human-anatomy-atlas-section .ha-pill-btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mobile-home-hub,
+  #mobile-more-sheet,
+  #mobile-more-backdrop,
+  #ha-side-panel,
+  #ha-sheet-backdrop,
+  body > main > aside[aria-label],
+  #ha-explorer-view > div.bottom-3.left-1\/2,
+  #ha-quick-card,
+  #item-info-card {
+    transition: none !important;
+    animation: none !important;
+  }
+}

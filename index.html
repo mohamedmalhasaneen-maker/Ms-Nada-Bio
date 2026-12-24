@@ -55,6 +55,8 @@
           document.documentElement.lang = 'ar';
           document.documentElement.dir = 'rtl';
         }
+        var savedTheme = window.localStorage.getItem('bio_atlas_theme_v1') || window.localStorage.getItem('human_anatomy_atlas_theme');
+        document.documentElement.setAttribute('data-app-theme', savedTheme === 'light' ? 'light' : 'dark');
       } catch (_) {}
     })();
     window.__deferredPWAPrompt = null;
@@ -430,6 +432,7 @@
       #ha-side-panel.is-desktop-collapsed { display: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="/css/mobile-ui.css" />
 </head>
 <body class="medical-stage-bg select-none flex flex-col antialiased safe-top">
 
@@ -963,6 +966,15 @@
 
         <!-- تصفية حسب القسم الفرعي -->
         <div id="sub-filter-buttons" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- أدوات فتح وطي التصنيفات الفرعية -->
+        <div id="sidebar-collapse-controls" class="flex items-center justify-between gap-2 pt-0.5">
+          <span id="sidebar-sections-meta" class="text-[10.5px] font-semibold text-slate-400 truncate"></span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" id="btn-sidebar-expand-all" onclick="setAllSidebarSectionsCollapsed(false)" class="idx-mini-btn px-2 py-1 rounded-lg text-[10.5px] font-bold">فتح الكل</button>
+            <button type="button" id="btn-sidebar-collapse-all" onclick="setAllSidebarSectionsCollapsed(true)" class="idx-mini-btn px-2 py-1 rounded-lg text-[10.5px] font-bold">طي الكل</button>
+          </div>
+        </div>
       </div>
 
       <!-- قائمة البطاقات التشريحية -->
@@ -1746,5 +1758,6 @@
   <script src="/js/pwa-manager.js"></script>
   <script src="/js/human-anatomy-db.js"></script>
   <script src="/js/human-anatomy-atlas.js"></script>
+  <script src="/js/mobile-ui.js"></script>
 </body>
 </html>

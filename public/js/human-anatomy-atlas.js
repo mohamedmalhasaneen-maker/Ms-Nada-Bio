@@ -758,8 +758,10 @@
     const sec = el('human-anatomy-atlas-section');
     if (!sec) return;
     sec.setAttribute('data-atlas-theme', state.theme);
+    document.documentElement.setAttribute('data-app-theme', state.theme);
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, state.theme);
+      window.localStorage.setItem('bio_atlas_theme_v1', state.theme);
     } catch (_) {}
 
     if (scene) {

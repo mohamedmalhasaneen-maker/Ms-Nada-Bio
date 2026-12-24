@@ -1644,7 +1644,7 @@
     }
 
     const listCard = document.createElement("div");
-    listCard.className = "rounded-2xl bg-slate-900/75 border border-slate-800/90 overflow-hidden divide-y divide-slate-800/60";
+    listCard.className = "idx-group-card rounded-2xl bg-slate-900/75 border border-slate-800/90 overflow-hidden divide-y divide-slate-800/60";
 
     filteredFavorites.forEach((entry) => {
       const { item, sectionName, systemName, sysAccent } = entry;
@@ -1653,6 +1653,7 @@
       const isSelected = Boolean(currentSelectedItem && currentSelectedItem.id === item.id);
       const unitLabel = getUnitLabel(item.system);
       const sysShortLabel = getSystemLabel(item.system) || systemName;
+      const iconPath = getSystemIconSvgPath(item.system);
 
       const row = document.createElement("div");
       row.id = `tree-item-${item.id}`;
@@ -1662,7 +1663,7 @@
 
       const selectBtn = document.createElement("button");
       selectBtn.type = "button";
-      selectBtn.className = "flex-1 min-w-0 py-2.5 ps-3.5 pe-1 text-start flex items-center justify-between gap-2";
+      selectBtn.className = "flex-1 min-w-0 py-2.5 ps-3 pe-1 text-start flex items-center justify-between gap-2";
       selectBtn.onclick = () => {
         if (item.system && activeSystem !== "integrated" && item.system !== activeSystem) {
           switchSystem(item.system);
@@ -1674,16 +1675,18 @@
       };
 
       selectBtn.innerHTML = `
-        <div class="flex items-start gap-2.5 min-w-0">
-          <span class="w-2 h-2 rounded-full mt-1.5 shrink-0" style="background-color: ${
-            isSelected ? "#38bdf8" : sysAccent
-          }"></span>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="idx-item-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: ${sysAccent}1c; color: ${sysAccent};">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="${iconPath}" />
+            </svg>
+          </span>
           <div class="min-w-0">
-            <div class="font-semibold text-xs text-slate-100 leading-snug truncate">${item.name}</div>
-            <div class="text-[10px] text-slate-400 truncate mt-0.5">${sysShortLabel} • ${sectionName.split("(")[0].trim()}</div>
+            <div class="idx-item-title font-bold text-xs text-slate-100 leading-snug truncate">${item.name}</div>
+            <div class="idx-item-meta text-[10.5px] text-slate-400 truncate mt-0.5">${sysShortLabel} · ${sectionName.split("(")[0].trim()}</div>
           </div>
         </div>
-        <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-950/90 text-sky-300/90 border border-slate-800 shrink-0 tabular-nums">
+        <span class="idx-item-count font-mono text-[10px] font-semibold text-sky-300/90 shrink-0 tabular-nums">
           ${fmtNum(item.count || 1)} ${unitLabel}
         </span>
       `;
@@ -1691,7 +1694,7 @@
       const removeFavBtn = document.createElement("button");
       removeFavBtn.type = "button";
       removeFavBtn.className =
-        "bookmark-heart-btn is-bookmarked w-7 h-7 me-2.5 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0";
+        "bookmark-heart-btn is-bookmarked w-8 h-8 me-2 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0";
       removeFavBtn.setAttribute("data-tip", tAtlas("sidebar.removeFavTip", null, "إزالة من المفضلة"));
       removeFavBtn.setAttribute("aria-label", tAtlas("sidebar.removeFavAria", { name: item.name }, `إزالة ${item.name} من المفضلة`));
       removeFavBtn.innerHTML = createHeartSvgMarkup(true, "w-3.5 h-3.5");
@@ -1705,8 +1708,46 @@
       listCard.appendChild(row);
     });
 
+    const collapseRow = document.getElementById("sidebar-collapse-controls");
+    if (collapseRow) collapseRow.classList.add("hidden");
     treeContainer.appendChild(listCard);
   }
+
+  const collapsedSidebarSections = new Set();
+
+  function getSystemIconSvgPath(sysKey) {
+    if (sysKey === "muscular") {
+      return "M13 10V3L4 14h7v7l9-11h-7z";
+    }
+    if (sysKey === "nervous") {
+      return "M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z";
+    }
+    return "M8.5 5.5a2.5 2.5 0 113.5 3.5l-3 3a2.5 2.5 0 11-3.5-3.5m10 7a2.5 2.5 0 11-3.5-3.5l3-3a2.5 2.5 0 113.5 3.5";
+  }
+
+  function setAllSidebarSectionsCollapsed(collapse) {
+    const treeContainer = document.getElementById("tree-container");
+    if (!treeContainer) return;
+    const isAr = getLang() === "ar";
+    treeContainer.querySelectorAll("[data-idx-sec-key]").forEach((card) => {
+      const key = card.getAttribute("data-idx-sec-key");
+      const list = card.querySelector("[data-idx-sec-list]");
+      const btn = card.querySelector("[data-idx-sec-toggle]");
+      const icon = btn ? btn.querySelector("svg.idx-chevron") : null;
+      if (collapse) {
+        collapsedSidebarSections.add(key);
+        if (list) list.classList.add("hidden");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+        if (icon) icon.style.transform = isAr ? "rotate(90deg)" : "rotate(-90deg)";
+      } else {
+        collapsedSidebarSections.delete(key);
+        if (list) list.classList.remove("hidden");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        if (icon) icon.style.transform = "rotate(0deg)";
+      }
+    });
+  }
+  window.setAllSidebarSectionsCollapsed = setAllSidebarSectionsCollapsed;
 
   function renderCurriculumSidebar(searchQuery) {
     const treeContainer = document.getElementById("tree-container");
@@ -1715,7 +1756,15 @@
     const sidebarDot = document.getElementById("sidebar-system-dot");
     const clearBtn = document.getElementById("btn-clear-search");
     const countLabel = document.getElementById("search-results-count");
+    const collapseRow = document.getElementById("sidebar-collapse-controls");
+    const sectionsMeta = document.getElementById("sidebar-sections-meta");
+    const expandAllBtn = document.getElementById("btn-sidebar-expand-all");
+    const collapseAllBtn = document.getElementById("btn-sidebar-collapse-all");
     if (!treeContainer) return;
+
+    const isAr = getLang() === "ar";
+    if (expandAllBtn) expandAllBtn.textContent = isAr ? "فتح الكل" : "Expand all";
+    if (collapseAllBtn) collapseAllBtn.textContent = isAr ? "طي الكل" : "Collapse all";
 
     updateFavoritesBadgesUI();
     treeContainer.innerHTML = "";
@@ -1729,6 +1778,8 @@
       renderFavoritesListInSidebar(q, treeContainer, subFilterContainer, sidebarTitle, sidebarDot, countLabel);
       return;
     }
+
+    if (collapseRow) collapseRow.classList.remove("hidden");
 
     // تحديد الأجهزة المعروضة في الفهرس
     const effectiveFilter =
@@ -1746,7 +1797,7 @@
         getLocalizedSystemObj("nervous")
       ].filter(Boolean);
       if (sidebarTitle) sidebarTitle.innerText = tAtlas("sidebar.allSystemsTitle", null, "جميع الأجهزة التشريحية");
-      if (sidebarDot) sidebarDot.style.backgroundColor = "#38bdf8";
+      if (sidebarDot) sidebarDot.style.backgroundColor = "#e8b84b";
       if (subFilterContainer) {
         subFilterContainer.innerHTML = `<button type="button" onclick="filterBySubGroup('all')" class="chip-btn is-active">${tAtlas("sidebar.allSectionsChip", null, "جميع الأقسام المنهجية")}</button>`;
       }
@@ -1769,8 +1820,14 @@
     }
 
     let totalMatches = 0;
+    let totalSectionsRendered = 0;
+    const showSystemHeaders = targetSystems.length > 1;
 
     targetSystems.forEach((sys) => {
+      const sysIconPath = getSystemIconSvgPath(sys.key);
+      let sysMatchCount = 0;
+      const sysCards = [];
+
       sys.sections.forEach((sec) => {
         if (effectiveFilter !== "all" && currentSubFilter !== "all" && sec.key !== currentSubFilter) {
           return;
@@ -1778,38 +1835,59 @@
 
         const filteredItems = sec.items.filter((item) => {
           if (!q) return true;
-          return (
-            item.name.toLowerCase().includes(q) ||
-            (item.englishName && item.englishName.toLowerCase().includes(q)) ||
-            (item.functionDesc && item.functionDesc.toLowerCase().includes(q)) ||
-            (item.examNote && item.examNote.toLowerCase().includes(q))
-          );
+          const haystack = [
+            item.name,
+            item.englishName,
+            item.latinName,
+            item.classification,
+            item.muscleType,
+            item.location,
+            item.landmarks,
+            item.structure,
+            item.functionDesc,
+            item.examNote
+          ].filter(Boolean).join(" ").toLowerCase();
+          return haystack.includes(q);
         });
 
         if (filteredItems.length === 0) return;
 
+        totalSectionsRendered++;
+        sysMatchCount += filteredItems.length;
+
+        const secCompositeKey = `${sys.key}:${sec.key}`;
+        const isCollapsed = !q && collapsedSidebarSections.has(secCompositeKey);
+
         const sectionCard = document.createElement("div");
-        sectionCard.className = "rounded-2xl bg-slate-900/75 border border-slate-800/90 overflow-hidden";
+        sectionCard.className = "idx-group-card rounded-2xl bg-slate-900/75 border border-slate-800/90 overflow-hidden";
+        sectionCard.setAttribute("data-idx-sec-key", secCompositeKey);
 
         const secHeader = document.createElement("button");
         secHeader.type = "button";
+        secHeader.setAttribute("data-idx-sec-toggle", "1");
+        secHeader.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
         secHeader.className =
-          "w-full px-3.5 py-2.5 bg-slate-900/95 border-b border-slate-800/80 flex items-center justify-between text-start hover:bg-slate-800/60 transition-colors";
+          "idx-sec-header w-full px-3 py-2.5 bg-slate-900/95 border-b border-slate-800/80 flex items-center justify-between gap-2 text-start hover:bg-slate-800/60 transition-colors min-h-[44px]";
         secHeader.innerHTML = `
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${sys.accent}"></span>
-            <span class="font-bold text-xs text-slate-100 truncate">${sec.name}</span>
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0" style="background: ${sys.accent}1f; color: ${sys.accent};">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="${sysIconPath}" />
+              </svg>
+            </span>
+            <span class="idx-sec-title font-bold text-xs text-slate-100 truncate">${sec.name}</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span class="text-[10px] font-mono text-slate-400 bg-slate-800/90 px-1.5 py-0.5 rounded tabular-nums">${fmtNum(filteredItems.length)}</span>
-            <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <span class="idx-sec-count text-[10.5px] font-mono text-slate-400 tabular-nums">${fmtNum(filteredItems.length)}</span>
+            <svg class="idx-chevron w-3.5 h-3.5 text-slate-400 transition-transform duration-200" style="transform: ${isCollapsed ? (isAr ? "rotate(90deg)" : "rotate(-90deg)") : "rotate(0deg)"}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </div>
         `;
 
         const itemsList = document.createElement("div");
-        itemsList.className = "divide-y divide-slate-800/60";
+        itemsList.setAttribute("data-idx-sec-list", "1");
+        itemsList.className = `divide-y divide-slate-800/60 ${isCollapsed ? "hidden" : ""}`;
 
         filteredItems.forEach((item) => {
           totalMatches++;
@@ -1817,16 +1895,18 @@
 
           const isSelected = Boolean(currentSelectedItem && currentSelectedItem.id === item.id);
           const bookmarked = isItemBookmarked(item.id);
+          const unitLabel = getUnitLabel(item.system);
+          const subTerm = item.englishName || item.latinName || "";
 
           const itemRow = document.createElement("div");
           itemRow.id = `tree-item-${item.id}`;
-          itemRow.className = `index-item-card w-full flex items-center justify-between gap-1.5 transition-all ${
+          itemRow.className = `index-item-card w-full flex items-center justify-between gap-1 transition-all ${
             isSelected ? "is-selected" : ""
           }`;
 
           const itemBtn = document.createElement("button");
           itemBtn.type = "button";
-          itemBtn.className = "flex-1 min-w-0 py-2.5 ps-3.5 pe-1 text-start flex items-center justify-between gap-2";
+          itemBtn.className = "flex-1 min-w-0 py-2.5 ps-3 pe-1 text-start flex items-center justify-between gap-2 min-h-[46px]";
           itemBtn.onclick = () => {
             if (item.system && activeSystem !== "integrated" && item.system !== activeSystem) {
               switchSystem(item.system);
@@ -1837,30 +1917,28 @@
             }
           };
 
-          const unitLabel = getUnitLabel(item.system);
-
           itemBtn.innerHTML = `
-            <div class="flex items-start gap-2.5 min-w-0">
-              <span class="w-2 h-2 rounded-full mt-1.5 shrink-0 transition-colors ${
-                isSelected ? "bg-sky-400 shadow-[0_0_8px_#38bdf8]" : "bg-slate-600"
-              }"></span>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="idx-item-dot w-2 h-2 rounded-full shrink-0 transition-colors" style="background-color: ${isSelected ? "#e8b84b" : sys.accent}; box-shadow: ${isSelected ? "0 0 8px rgba(232,184,75,0.7)" : "none"}"></span>
               <div class="min-w-0">
-                <div class="font-semibold text-xs text-slate-100 leading-snug">${item.name}</div>
+                <div class="idx-item-title font-semibold text-xs text-slate-100 leading-snug break-words">${item.name}</div>
                 ${
-                  q && item.functionDesc
-                    ? `<div class="text-[11px] text-slate-400 truncate mt-0.5">${item.functionDesc}</div>`
-                    : ""
+                  subTerm
+                    ? `<div class="idx-item-meta text-[10px] text-slate-400 truncate mt-0.5 font-mono" dir="ltr">${subTerm}</div>`
+                    : (q && item.functionDesc
+                        ? `<div class="idx-item-meta text-[10.5px] text-slate-400 truncate mt-0.5">${item.functionDesc}</div>`
+                        : "")
                 }
               </div>
             </div>
-            <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-950/90 text-sky-300/90 border border-slate-800 shrink-0 tabular-nums">
+            <span class="idx-item-count font-mono text-[10px] font-semibold text-sky-300/90 shrink-0 tabular-nums">
               ${fmtNum(item.count)} ${unitLabel}
             </span>
           `;
 
           const favBtn = document.createElement("button");
           favBtn.type = "button";
-          favBtn.className = `bookmark-heart-btn w-7 h-7 me-2.5 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0 ${
+          favBtn.className = `bookmark-heart-btn w-8 h-8 me-2 rounded-lg viewer-ctrl-btn flex items-center justify-center shrink-0 ${
             bookmarked ? "is-bookmarked" : ""
           }`;
           favBtn.setAttribute("data-tip", bookmarked ? tAtlas("sidebar.removeFavTip", null, "إزالة من المفضلة") : tAtlas("sidebar.saveFavTip", null, "حفظ في المفضلة"));
@@ -1884,28 +1962,58 @@
 
         secHeader.onclick = () => {
           const isHidden = itemsList.classList.toggle("hidden");
-          const icon = secHeader.querySelector("svg");
+          if (isHidden) collapsedSidebarSections.add(secCompositeKey);
+          else collapsedSidebarSections.delete(secCompositeKey);
+          secHeader.setAttribute("aria-expanded", isHidden ? "false" : "true");
+          const icon = secHeader.querySelector("svg.idx-chevron");
           if (icon) {
-            icon.style.transform = isHidden ? (getLang() === "ar" ? "rotate(90deg)" : "rotate(-90deg)") : "rotate(0deg)";
+            icon.style.transform = isHidden ? (isAr ? "rotate(90deg)" : "rotate(-90deg)") : "rotate(0deg)";
           }
         };
 
         sectionCard.appendChild(secHeader);
         sectionCard.appendChild(itemsList);
-        treeContainer.appendChild(sectionCard);
+        sysCards.push(sectionCard);
       });
+
+      if (sysCards.length > 0) {
+        if (showSystemHeaders) {
+          const sysHead = document.createElement("div");
+          sysHead.className = "idx-major-sys-header flex items-center justify-between gap-2 px-1.5 pt-2 pb-1";
+          sysHead.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0" style="background: ${sys.accent}22; color: ${sys.accent};">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="${sysIconPath}" />
+                </svg>
+              </span>
+              <span class="text-[11.5px] font-black truncate" style="color: ${sys.accent};">${sys.name}</span>
+            </div>
+            <span class="text-[10.5px] font-mono text-slate-400 tabular-nums shrink-0">${fmtNum(sysMatchCount)}</span>
+          `;
+          treeContainer.appendChild(sysHead);
+        }
+        sysCards.forEach((c) => treeContainer.appendChild(c));
+      }
     });
 
+    if (sectionsMeta) {
+      sectionsMeta.textContent = isAr
+        ? `${fmtNum(totalSectionsRendered)} أقسام فرعية · ${fmtNum(totalMatches)} عنصر`
+        : `${fmtNum(totalSectionsRendered)} sections · ${fmtNum(totalMatches)} items`;
+    }
+
     if (countLabel) {
-      countLabel.innerText = tAtlas("sidebar.countItemAnatomy", { count: fmtNum(totalMatches) }, `${totalMatches} عنصر تشريحي`);
+      countLabel.innerText = fmtNum(totalMatches);
     }
 
     if (totalMatches === 0) {
+      if (collapseRow) collapseRow.classList.add("hidden");
       treeContainer.innerHTML = `
-        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
-          <p class="text-xs font-bold text-slate-300">${tAtlas("sidebar.searchNoMatch", null, "لا توجد عناصر مطابقة لعبارة البحث")}</p>
-          <p class="text-[11px] text-slate-500">${tAtlas("sidebar.searchNoMatchHint", null, "جرّب البحث باسم العظمة أو العضلة أو العصب.")}</p>
-          <button type="button" onclick="clearCurriculumSearch()" class="mt-2 px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/40">${tAtlas("sidebar.showAllItemsBtn", null, "إظهار جميع العناصر")}</button>
+        <div class="idx-group-card p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
+          <p class="idx-item-title text-xs font-bold text-slate-300">${tAtlas("sidebar.searchNoMatch", null, "لا توجد عناصر مطابقة لعبارة البحث")}</p>
+          <p class="idx-item-meta text-[11px] text-slate-500">${tAtlas("sidebar.searchNoMatchHint", null, "جرّب البحث باسم العظمة أو العضلة أو العصب أو المصطلح الإنجليزي.")}</p>
+          <button type="button" onclick="clearCurriculumSearch()" class="mt-2 px-3.5 py-2 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/40">${tAtlas("sidebar.showAllItemsBtn", null, "إظهار جميع العناصر")}</button>
         </div>
       `;
     }
